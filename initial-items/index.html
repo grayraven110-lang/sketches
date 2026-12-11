@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>初始物資整理・互動草圖</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1D6A72}a:hover{color:#134A50}
+</style>
+<style>
+html,body{height:100%}
+body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-serif;-webkit-text-size-adjust:100%}
+.page{min-height:100%;box-sizing:border-box;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bar{width:100%;max-width:760px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px}
+.bar h1{margin:0;font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;white-space:nowrap}
+.seg{display:flex;align-items:center;gap:6px}
+.seg>span{font-size:12px;color:#5E544B;white-space:nowrap}
+.seg>div{display:flex;border:1px solid #8C7F6E;border-radius:10px;overflow:hidden;background:#FFFDF8}
+.seg button{height:40px;padding:0 12px;border:0;border-left:1px solid #CBBFAE;background:transparent;color:#2A2420;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:#1D6A72;color:#FFFFFF;font-weight:700}
+.seg button:focus-visible{outline:3px solid #C98A2E;outline-offset:-3px}
+.frame{position:relative;flex-shrink:0}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(42,36,32,0.28);-webkit-touch-callout:none}
+.note{margin:0;max-width:560px;font-size:12px;line-height:1.6;color:#5E544B;text-align:center}
+@media (max-width:560px){.bar h1,.seg>span{display:none}.seg button{padding:0 10px}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar">
+<h1>初始物資整理・互動草圖</h1>
+<div class="seg"><span id="bag-label">背包放哪</span><div role="group" aria-labelledby="bag-label">
+<button type="button" data-bag="C" aria-pressed="true">方案 C：憶痕下面一條</button>
+<button type="button" data-bag="B" aria-pressed="false">方案 B：背包分頁</button>
+</div></div>
+<div class="seg"><span id="who-label">角色</span><div role="group" aria-labelledby="who-label">
+<button type="button" data-who="mage" aria-pressed="true">術士</button>
+<button type="button" data-who="warrior" aria-pressed="false">戰士</button>
+</div></div>
+<div class="seg"><span id="tr-label">普通特質</span><div role="group" aria-labelledby="tr-label">
+<button type="button" data-traits="0" aria-pressed="true">沒有</button>
+<button type="button" data-traits="1" aria-pressed="false">快手、挑夫</button>
+</div></div>
+</div>
+<div class="frame" id="frame"><div class="phone" id="phone"></div></div>
+<p class="note">物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
+</div>
+<template id="tpl">
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420;user-select:none;-webkit-user-select:none" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" onPointerCancel="{{onLeave}}">
+<header style="position:absolute;left:0;top:0;width:390px;height:52px;box-sizing:border-box;padding:0 10px 0 4px;display:flex;align-items:center;gap:4px;background:#2A2420;color:#F6F0E4">
+<button type="button" aria-label="回到角色資訊" onClick="{{goBack}}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#F6F0E4;cursor:pointer;padding:0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<div style="display:flex;flex-direction:column;line-height:1.25">
+<h1 style="margin:0;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700">初始物資整理</h1>
+<span style="font-size:11px;color:#D9CDB8">角色資訊 › 初始物資整理</span>
+</div>
+<div style="margin-left:auto;display:flex;align-items:baseline;gap:4px;padding:6px 12px;border-radius:999px;background:{{ptsBg}};color:#FFFFFF;font-size:13px">點數<b style="font-size:17px;margin-left:2px">{{left}}</b>／10</div>
+</header>
+<div style="position:absolute;left:0;top:52px;width:390px;height:56px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #D9CFBF">
+<div aria-hidden="true" style="width:40px;height:40px;flex-shrink:0;border-radius:50%;background:#2A2420;color:#F6F0E4;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700">{{init}}</div>
+<div style="display:flex;flex-direction:column;line-height:{{crLh}}">
+<span style="font-size:15px;font-weight:700">{{charName}}<span style="font-size:12px;font-weight:500;color:#5E544B;margin-left:6px">{{seat}}</span></span>
+<span style="font-size:12px;color:#5E544B">特殊特質：{{trait}}</span>
+<sc-if value="{{hasTraits}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E544B">普通特質：{{traitsText}}</span></sc-if>
+</div>
+<button type="button" aria-label="{{gridAria}}" aria-haspopup="true" aria-expanded="{{pickExp}}" onClick="{{pickGrid}}" style="margin-left:auto;height:44px;padding:0 10px 0 12px;display:flex;align-items:center;gap:6px;border-radius:10px;border:1px solid #8C7F6E;background:{{gbBg}};color:#2A2420;font:inherit;cursor:pointer">
+<span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.25"><span style="font-size:11px;color:#5E544B">憶痕</span><span style="font-size:13px;font-weight:700">{{gridName}} Lv{{gridLv}}</span></span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</button>
+<sc-if value="{{layA}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{bagBtnAria}}" onClick="{{openBag}}" style="position:relative;width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:10px;border:2px solid {{bagBd}};background:{{bagBtnBg}};color:#2A2420;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M9 6V5a3 3 0 0 1 6 0v1"></path><path d="M8 14h8v4H8z"></path></svg>
+<span aria-hidden="true" style="position:absolute;right:-7px;top:-7px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:999px;background:#2A2420;color:#FFFFFF;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{bagCount}}</span>
+</button>
+</sc-if>
+</div>
+<div style="position:absolute;left:0;top:108px;width:390px;height:64px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px">
+<span style="font-size:12px;font-weight:700;color:#7A4510;width:26px;flex-shrink:0">誓約</span>
+<button type="button" aria-label="{{oathAria}}" onPointerDown="{{oathDown}}" onClick="{{oathClick}}" style="position:relative;width:48px;height:48px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:3px solid #C98A2E;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center;padding:0;cursor:grab;touch-action:none;font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;opacity:{{oathOp}}">{{init}}<span aria-hidden="true" style="position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:#7A4510;color:#F3D9A4;display:flex;align-items:center;justify-content:center"><sc-if value="{{isMage}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 3 4 0-4-1-6 0-9z"></path></svg></sc-if><sc-if value="{{isWarrior}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"></path></svg></sc-if></span></button>
+<div style="display:flex;flex-direction:column;line-height:1.4;width:150px;flex-shrink:0;margin-left:4px">
+<span style="font-size:12px;font-weight:700;color:{{oathC1}}">{{oathL1}}</span>
+<span style="font-size:12px;color:#5E544B">{{oathL2}}</span>
+</div>
+<div style="margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:3px">
+<div aria-hidden="true" style="display:flex;gap:8px">
+<div style="width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px dashed #8C7F6E;display:flex;align-items:center;justify-content:center;color:#8C7F6E;font-size:15px">＋</div>
+<div style="width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px dashed #8C7F6E;display:flex;align-items:center;justify-content:center;color:#8C7F6E;font-size:15px">＋</div>
+</div>
+<span style="font-size:11px;color:#5E544B">局內拿到的放這</span>
+</div>
+</div>
+<div role="group" aria-label="憶痕（10×10 的板子）" style="position:absolute;left:35px;top:172px;width:320px;height:320px;z-index:0">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="100">
+<div aria-hidden="true" style="position:absolute;left:{{c.l}}px;top:{{c.t}}px;width:32px;height:32px;box-sizing:border-box;background:{{c.bg}};border:{{c.bd}};display:flex;align-items:center;justify-content:center;color:{{c.mc}};font-size:11px;opacity:{{c.op}}">{{c.mark}}</div>
+</sc-for>
+<sc-for list="{{rowCells}}" as="w" hint-placeholder-count="0">
+<button type="button" aria-label="{{w.aria}}" onPointerDown="{{w.down}}" onClick="{{w.click}}" style="position:absolute;left:{{w.l}}px;top:{{w.t}}px;width:32px;height:32px;box-sizing:border-box;margin:0;padding:0;border:0;background:transparent;cursor:grab;touch-action:none"></button>
+</sc-for>
+<sc-for list="{{spCells}}" as="s" hint-placeholder-count="1">
+<button type="button" aria-label="{{s.aria}}" onPointerDown="{{s.down}}" onClick="{{s.click}}" style="position:absolute;left:{{s.l}}px;top:{{s.t}}px;width:32px;height:32px;box-sizing:border-box;margin:0;padding:0;border:2px {{s.bs}} {{s.bd}};border-radius:5px;background:{{s.bg}};color:{{s.c}};font:inherit;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;opacity:{{s.op}}">◆</button>
+</sc-for>
+<sc-for list="{{boardItems}}" as="it" hint-placeholder-count="3">
+<button type="button" aria-label="{{it.aria}}" onPointerDown="{{it.down}}" onClick="{{it.click}}" style="position:absolute;left:{{it.l}}px;top:{{it.t}}px;width:{{it.w}}px;height:{{it.h}}px;padding:0;margin:0;border:0;background:transparent;pointer-events:none;opacity:{{it.op}};transform:{{it.tf}};filter:{{it.fl}};z-index:{{it.z}};font:inherit">
+<sc-for list="{{it.cells}}" as="k" hint-placeholder-count="2">
+<span style="position:absolute;left:{{k.l}}px;top:{{k.t}}px;width:32px;height:32px;box-sizing:border-box;background:{{k.bg}};border-style:{{k.bs}};border-color:{{k.bd}};border-width:{{k.bw}};pointer-events:auto;cursor:grab;touch-action:none"></span>
+</sc-for>
+<span style="position:absolute;left:{{it.ll}}px;top:{{it.lt}}px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#2A2420;pointer-events:none">{{it.short}}</span>
+</button>
+</sc-for>
+<sc-for list="{{dots}}" as="b" hint-placeholder-count="0">
+<div aria-hidden="true" style="position:absolute;left:{{b.l}}px;top:{{b.t}}px;width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:2px solid {{b.c}};background:{{b.bg}};box-shadow:0 0 0 1.5px #FFFDF8,0 0 0 2.5px rgba(42,36,32,0.45);pointer-events:none;z-index:4"></div>
+</sc-for>
+<sc-for list="{{hl}}" as="h" hint-placeholder-count="0">
+<div aria-hidden="true" style="position:absolute;left:{{h.l}}px;top:{{h.t}}px;width:32px;height:32px;background:{{h.bg}};pointer-events:none;z-index:4"></div>
+</sc-for>
+<sc-if value="{{hasBadge}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="{{badgeAria}}" onPointerDown="{{badgeDown}}" onClick="{{oathClick}}" style="position:absolute;left:{{badgeL}}px;top:{{badgeT}}px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid #FFFDF8;background:#9A6418;color:#FFFFFF;font-family:'Noto Serif TC',serif;font-size:11px;font-weight:700;padding:0;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;z-index:5">{{init}}</button>
+</sc-if>
+</div>
+<div style="position:absolute;left:14px;top:494px;width:362px;display:flex;justify-content:space-between;font-size:11px;color:#5E544B">
+<span><span style="color:#1D6A72">◆</span> 特殊效果格：{{spText}}</span>
+<sc-if value="{{noTraits}}" hint-placeholder-val="{{ true }}"><span>{{capR}}</span></sc-if>
+<sc-if value="{{hasTraits}}" hint-placeholder-val="{{ false }}"><span>開局多的格子可以拖：<sc-if value="{{hasQuick}}" hint-placeholder-val="{{ true }}"><span style="color:#A23B72;margin-right:2px">◆</span>快手</sc-if><sc-if value="{{hasPorter}}" hint-placeholder-val="{{ true }}"><span style="color:#B4572E;margin:0 2px 0 8px">▨</span>挑夫</sc-if></span></sc-if>
+</div>
+<sc-if value="{{layC}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="背包" style="position:absolute;left:12px;top:512px;width:366px;height:60px;box-sizing:border-box;border-radius:12px;border:2px {{bagBs}} {{bagBd}};background:{{bagBg}};display:flex;align-items:center;gap:8px;padding:0 8px">
+<div style="display:flex;flex-direction:column;line-height:1.3;flex-shrink:0;width:40px">
+<span style="font-size:13px;font-weight:700">背包</span>
+<span style="font-size:11px;color:#5E544B">{{bagCount}} 件</span>
+</div>
+<div style="flex:1;min-width:0;height:48px;display:flex;align-items:center;gap:6px;overflow-x:auto">
+<sc-for list="{{bagItems}}" as="b" hint-placeholder-count="1">
+<button type="button" aria-label="{{b.aria}}" onPointerDown="{{b.down}}" onClick="{{b.click}}" onContextMenu="{{b.ctx}}" style="width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:8px;border:2px solid {{b.bd}};background:{{b.bg}};font:inherit;font-size:12px;font-weight:700;color:#2A2420;padding:0;cursor:grab;touch-action:pan-x;opacity:{{b.op}}">{{b.short}}</button>
+</sc-for>
+<sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E544B">拖到這裡放進背包</span></sc-if>
+</div>
+<span style="font-size:11px;color:#5E544B;line-height:1.35;text-align:right;flex-shrink:0">會帶，<br>不裝備</span>
+</div>
+</sc-if>
+<div style="position:absolute;left:0;top:{{listTop}}px;width:390px;height:{{listH}}px;box-sizing:border-box;background:{{listBg}};border-top:1px solid #CBBFAE">
+<sc-if value="{{notB}}" hint-placeholder-val="{{ true }}">
+<div style="height:28px;box-sizing:border-box;padding:7px 12px 0;display:flex;justify-content:space-between;font-size:12px">
+<span style="font-weight:700">初始物資池・照點數分</span>
+<span style="color:#5E544B">拖回這裡＝不帶</span>
+</div>
+</sc-if>
+<sc-if value="{{layB}}" hint-placeholder-val="{{ false }}">
+<div role="tablist" aria-label="物資" style="display:flex;height:44px;box-sizing:border-box;border-bottom:1px solid #CBBFAE">
+<button type="button" role="tab" aria-selected="{{tabPoolSel}}" onClick="{{tabPool}}" style="flex:1;height:44px;box-sizing:border-box;border:0;border-bottom:3px solid {{tpBd}};background:transparent;font:inherit;font-size:13px;font-weight:{{tpFw}};color:{{tpC}};cursor:pointer">初始物資池</button>
+<button type="button" role="tab" aria-selected="{{tabBagSel}}" onClick="{{tabBag}}" style="flex:1;height:44px;box-sizing:border-box;border:0;border-bottom:3px solid {{tbBd}};background:{{tbBg}};font:inherit;font-size:13px;font-weight:{{tbFw}};color:{{tbC}};cursor:pointer">背包・{{bagCount}} 件</button>
+</div>
+</sc-if>
+<sc-if value="{{showPool}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:8px;overflow-x:auto;padding:4px 12px 8px;box-sizing:border-box;height:168px;align-items:flex-start">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div style="flex-shrink:0;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;border:1px solid #B9AC98;background:#FFFDF8">
+<div style="display:flex;gap:2px;padding:4px">
+<sc-for list="{{g.tiles}}" as="t" hint-placeholder-count="2">
+<button type="button" aria-label="{{t.aria}}" onPointerDown="{{t.down}}" onClick="{{t.click}}" style="width:62px;height:108px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border:0;border-radius:8px;background:{{t.bg}};font:inherit;color:#2A2420;cursor:{{t.cur}};touch-action:pan-x;opacity:{{t.op}}">
+<span aria-hidden="true" style="height:58px;display:flex;align-items:center;justify-content:center"><span style="position:relative;display:block;width:{{t.iw}}px;height:{{t.ih}}px"><sc-for list="{{t.mini}}" as="m" hint-placeholder-count="1"><span style="position:absolute;left:{{m.l}}px;top:{{m.t}}px;width:11px;height:11px;box-sizing:border-box;background:{{m.bg}};border:1px solid {{m.bd}}"></span></sc-for></span></span>
+<span style="font-size:12px;font-weight:700;line-height:1.3">{{t.name}}</span>
+<span style="font-size:11px;line-height:1.3;color:{{t.ac}}">{{t.avail}}</span>
+</button>
+</sc-for>
+</div>
+<div style="text-align:center;font-size:12px;font-weight:700;padding:3px 0;background:{{g.lbg}};color:#FFFFFF">{{g.label}}</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{showBagTab}}" hint-placeholder-val="{{ false }}">
+<div style="padding:10px 12px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;color:#5E544B;line-height:1.5">會帶，但不裝備：要用的時候拖進憶痕。拖出背包或按右鍵＝不帶。</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{bagItems}}" as="b" hint-placeholder-count="1">
+<button type="button" aria-label="{{b.aria}}" onPointerDown="{{b.down}}" onClick="{{b.click}}" onContextMenu="{{b.ctx}}" style="width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:8px;border:2px solid {{b.bd}};background:{{b.bg}};font:inherit;font-size:12px;font-weight:700;color:#2A2420;padding:0;cursor:grab;touch-action:none;opacity:{{b.op}}">{{b.short}}</button>
+</sc-for>
+<sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E544B">背包是空的</span></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showPoolHint}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;padding:2px 12px 0;font-size:12px;color:#5E544B;line-height:1.5">{{poolHint}}</p>
+</sc-if>
+</div>
+<sc-if value="{{showDetail}}" hint-placeholder-val="{{ true }}">
+<section aria-label="{{sheetAria}}" onPointerDown="{{sheetDown}}" style="position:absolute;left:8px;top:{{sheetTop}}px;width:374px;height:{{sheetH}}px;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:#FFFDF8;border:1px solid #B9AC98;box-shadow:0 6px 18px rgba(42,36,32,0.18);display:flex;flex-direction:column;gap:6px;overflow-y:auto">
+<button type="button" aria-label="{{closeAria}}" onClick="{{closeDetail}}" style="position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;color:#5E544B;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+<sc-if value="{{dOath}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:8px;padding-right:40px">
+<span aria-hidden="true" style="width:26px;height:26px;box-sizing:border-box;border-radius:50%;border:2px solid #C98A2E;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:13px;font-weight:700">{{init}}</span>
+<h2 style="margin:0;font-size:16px">{{oathName}}</h2>
+</div>
+<p style="margin:0;font-size:12px;color:#5E544B">斬殺 cut-in 出現{{charName}}・能貼：帶「{{oathTag}}」的物資</p>
+<div style="display:grid;grid-template-columns:64px repeat(5, minmax(0, 1fr));font-size:12px;line-height:1.5;border:1px solid #D9CFBF;border-radius:8px;overflow:hidden">
+<span style="padding:2px 6px;background:#EFE7D8;font-weight:700">品級</span>
+<sc-for list="{{oathCols}}" as="o" hint-placeholder-count="5"><span style="padding:2px 0;text-align:center;background:{{o.hbg}};font-weight:700">{{o.g}}</span></sc-for>
+<span style="padding:2px 6px">斬殺</span>
+<sc-for list="{{oathCols}}" as="o" hint-placeholder-count="5"><span style="padding:2px 0;text-align:center;background:{{o.bg}};font-weight:{{o.fw}}">{{o.k}}</span></sc-for>
+<span style="padding:2px 6px">{{fxName}}</span>
+<sc-for list="{{oathCols}}" as="o" hint-placeholder-count="5"><span style="padding:2px 0;text-align:center;background:{{o.bg}};font-weight:{{o.fw}}">{{o.v}}</span></sc-for>
+</div>
+<p style="margin:0;font-size:12px;font-weight:700;color:{{oathC1}}">{{oathNow}}</p>
+<p style="margin:0;font-size:11px;line-height:1.5;color:#5E544B">誓約跟著角色：貼著的物資離開憶痕，誓約就回到上面那一排。局內拿到的也放那一排，拿到時決定給誰。數字都是舉例</p>
+</sc-if>
+<sc-if value="{{dItem}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:8px;padding-right:40px">
+<h2 style="margin:0;font-size:16px">{{dName}}</h2>
+<span style="font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:{{dGbg}};border:1px solid {{dGbd}}">{{dGrade}}</span>
+<span style="font-size:12px;font-weight:700;color:#1D6A72">{{dCost}}</span>
+</div>
+<sc-if value="{{dLock}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:{{dLockC}}">{{dLockText}}</p></sc-if>
+<p style="margin:0;font-size:12px;color:#5E544B">標籤：{{dTags}}</p>
+<p style="margin:0;font-size:12px;line-height:1.55">{{dFx}}</p>
+<sc-for list="{{dBonus}}" as="bn" hint-placeholder-count="0">
+<p style="margin:0;display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.5"><span aria-hidden="true" style="width:10px;height:10px;margin-top:4px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:2px solid {{bn.c}};background:{{bn.bg}}"></span><span>{{bn.text}}</span></p>
+</sc-for>
+<sc-if value="{{dShowWhere}}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:12px;font-weight:700">{{dWhere}}</p></sc-if>
+<sc-if value="{{dMatch}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12px;font-weight:700;color:#7A4510">{{dMatchText}}</p></sc-if>
+</sc-if>
+<sc-if value="{{dBag}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:baseline;gap:8px;padding-right:40px">
+<h2 style="margin:0;font-size:16px">背包</h2>
+<span style="font-size:12px;color:#5E544B">{{bagCount}} 件・會帶，但不裝備</span>
+</div>
+<p style="margin:0;font-size:12px;color:#5E544B;line-height:1.5">要用的時候拖進憶痕；把憶痕裡的物資拖到這裡，也會放進背包。拖出背包或按右鍵＝不帶。</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{bagItems}}" as="b" hint-placeholder-count="1">
+<button type="button" aria-label="{{b.aria}}" onPointerDown="{{b.down}}" onClick="{{b.click}}" onContextMenu="{{b.ctx}}" style="width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:8px;border:2px solid {{b.bd}};background:{{b.bg}};font:inherit;font-size:12px;font-weight:700;color:#2A2420;padding:0;cursor:grab;touch-action:none;opacity:{{b.op}}">{{b.short}}</button>
+</sc-for>
+<sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E544B">背包是空的</span></sc-if>
+</div>
+</sc-if>
+</section>
+</sc-if>
+<sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}">
+<section aria-label="換憶痕" style="position:absolute;right:8px;top:104px;width:322px;box-sizing:border-box;padding:10px;border-radius:14px;background:#FFFDF8;border:1px solid #B9AC98;box-shadow:0 8px 22px rgba(42,36,32,0.24);display:flex;flex-direction:column;gap:6px">
+<button type="button" aria-label="關閉" onClick="{{closePicker}}" style="position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;color:#5E544B;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+<div style="display:flex;align-items:baseline;gap:8px;padding-right:40px;min-height:26px"><h2 style="margin:0;font-size:15px">換憶痕</h2><span style="font-size:11px;color:#5E544B">帳號擁有的憶痕，哪個角色都能用</span></div>
+<p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#9B2C2C">換了會清空憶痕：物資放進背包，誓約回到誓約欄。</p>
+<sc-for list="{{gridOpts}}" as="g" hint-placeholder-count="4">
+<button type="button" aria-label="{{g.aria}}" aria-pressed="{{g.pressed}}" onClick="{{g.pick}}" style="display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 10px;box-sizing:border-box;border-radius:10px;border:2px solid {{g.bd}};background:{{g.bg}};font:inherit;color:#2A2420;text-align:left;cursor:pointer">
+<span aria-hidden="true" style="width:44px;flex-shrink:0;display:flex;justify-content:center"><span style="position:relative;display:block;width:{{g.iw}}px;height:{{g.ih}}px"><sc-for list="{{g.mini}}" as="m" hint-placeholder-count="1"><span style="position:absolute;left:{{m.l}}px;top:{{m.t}}px;width:7px;height:7px;box-sizing:border-box;background:{{m.bg}};border:1px solid {{m.bd}}"></span></sc-for></span></span>
+<span style="display:flex;flex-direction:column;line-height:1.4;flex:1;min-width:0"><span style="font-size:13px;font-weight:700">{{g.name}} Lv{{g.lv}}<span style="font-size:11px;color:#1D6A72;margin-left:6px">{{g.now}}</span></span><span style="font-size:11px;color:#5E544B">{{g.desc}}</span></span>
+</button>
+</sc-for>
+<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5">大小、形狀、效果都是舉例；按「回到預設」換回原本的憶痕。</p>
+</section>
+</sc-if>
+<sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position:absolute;left:16px;top:178px;width:358px;display:flex;justify-content:center;pointer-events:none">
+<span style="padding:8px 14px;border-radius:16px;background:#2A2420;color:#F6F0E4;font-size:12px;line-height:1.45;text-align:center;box-shadow:0 4px 12px rgba(42,36,32,0.25)">{{msg}}</span>
+</div>
+</sc-if>
+<div style="position:absolute;left:0;top:772px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#2A2420">
+<button type="button" onClick="{{goBack}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">角色資訊</button>
+<button type="button" onClick="{{ready}}" style="flex:1;height:48px;border-radius:10px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">完成</button>
+<button type="button" onClick="{{reset}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">回到預設</button>
+</div>
+<sc-if value="{{ghostItem}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position:absolute;left:{{gi.l}}px;top:{{gi.t}}px;width:{{gi.w}}px;height:{{gi.h}}px;pointer-events:none;opacity:0.85">
+<sc-for list="{{gi.cells}}" as="k" hint-placeholder-count="1">
+<div style="position:absolute;left:{{k.l}}px;top:{{k.t}}px;width:32px;height:32px;box-sizing:border-box;background:{{k.bg}};border:2px {{k.bs}} {{k.bd}}"></div>
+</sc-for>
+<div style="position:absolute;left:{{gi.ll}}px;top:{{gi.lt}}px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{gi.short}}</div>
+<sc-if value="{{gi.out}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;top:{{gi.ot}}px;white-space:nowrap;padding:3px 7px;border-radius:6px;background:#2A2420;color:#FFFDF8;font-size:11px;font-weight:700;line-height:1.3">{{gi.otx}}</span></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ghostOath}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position:absolute;left:{{go.l}}px;top:{{go.t}}px;width:40px;height:40px;box-sizing:border-box;border-radius:50%;border:3px solid #C98A2E;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;pointer-events:none">{{init}}</div>
+</sc-if>
+<sc-if value="{{ghostSp}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position:absolute;left:{{gs.l}}px;top:{{gs.t}}px;width:32px;height:32px;box-sizing:border-box;border:2px {{gs.bs}} {{gs.bd}};border-radius:5px;background:{{gs.bg}};color:{{gs.c}};font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 4px 10px rgba(42,36,32,0.25)">◆</div>
+</sc-if>
+</div>
+</template>
+<script>
+/* Mini template runtime for the interactive sketch.
+   Renders the same template and the same Component class as the design-canvas files:
+   {{path}} lookups, <sc-if value>, <sc-for list as>, on* handlers, DOM patched in place. */
+(function () {
+  'use strict';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var EXPR = /\{\{\s*([^}]*?)\s*\}\}/g;
+
+  function lookup(scope, path) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var parts = path.split('.');
+    var v;
+    for (var i = 0; i < scope.length; i += 1) {
+      if (scope[i] && Object.prototype.hasOwnProperty.call(scope[i], parts[0])) { v = scope[i][parts[0]]; break; }
+    }
+    for (var j = 1; j < parts.length && v !== undefined && v !== null; j += 1) v = v[parts[j]];
+    return v;
+  }
+  function show(v) { return (v === undefined || v === null || v === false) ? '' : String(v); }
+  function bare(s) { var m = /^\s*\{\{\s*([^}]*?)\s*\}\}\s*$/.exec(s || ''); return m ? m[1] : null; }
+
+  function compileText(str) {
+    var parts = []; var last = 0; var m;
+    EXPR.lastIndex = 0;
+    while ((m = EXPR.exec(str))) {
+      if (m.index > last) parts.push(str.slice(last, m.index));
+      parts.push({ e: m[1] });
+      last = EXPR.lastIndex;
+    }
+    if (last < str.length) parts.push(str.slice(last));
+    var dynamic = parts.some(function (p) { return typeof p !== 'string'; });
+    if (!dynamic) return function () { return str; };
+    return function (scope) {
+      var s = '';
+      for (var i = 0; i < parts.length; i += 1) s += typeof parts[i] === 'string' ? parts[i] : show(lookup(scope, parts[i].e));
+      return s;
+    };
+  }
+
+  function compileKids(node) {
+    var out = [];
+    node.childNodes.forEach(function (ch) { var f = compileNode(ch); if (f) out.push(f); });
+    return out;
+  }
+
+  function compileNode(node) {
+    if (node.nodeType === 3) {
+      var t = node.nodeValue;
+      if (!t.trim() && t.indexOf('\n') >= 0) return null;
+      var tf = compileText(t);
+      return function (scope, out) { out.push({ x: tf(scope) }); };
+    }
+    if (node.nodeType !== 1) return null;
+    var tag = node.localName;
+    if (tag === 'sc-if') {
+      var cond = bare(node.getAttribute('value'));
+      var ik = compileKids(node);
+      return function (scope, out) { if (lookup(scope, cond)) ik.forEach(function (k) { k(scope, out); }); };
+    }
+    if (tag === 'sc-for') {
+      var list = bare(node.getAttribute('list'));
+      var as = node.getAttribute('as');
+      var fk = compileKids(node);
+      return function (scope, out) {
+        var arr = lookup(scope, list) || [];
+        arr.forEach(function (item) {
+          var o = {}; o[as] = item;
+          var sc = [o].concat(scope);
+          fk.forEach(function (k) { k(sc, out); });
+        });
+      };
+    }
+    var ns = node.namespaceURI === SVG_NS ? SVG_NS : null;
+    var attrs = []; var evs = [];
+    Array.prototype.forEach.call(node.attributes, function (a) {
+      var n = a.name;
+      if (n.indexOf('hint-') === 0) return;
+      var b = bare(a.value);
+      if (n.indexOf('on') === 0 && b) { evs.push([n.slice(2).toLowerCase(), b]); return; }
+      attrs.push([n, compileText(a.value)]);
+    });
+    var kids = compileKids(node);
+    return function (scope, out) {
+      var a = {}; var on = {}; var c = [];
+      attrs.forEach(function (p) { a[p[0]] = p[1](scope); });
+      evs.forEach(function (p) { var fn = lookup(scope, p[1]); if (typeof fn === 'function') on[p[0]] = fn; });
+      kids.forEach(function (k) { k(scope, c); });
+      out.push({ t: tag, ns: ns, a: a, on: on, c: c });
+    };
+  }
+
+  function wrapEvent(e, el) {
+    return {
+      clientX: e.clientX, clientY: e.clientY, button: e.button, pointerId: e.pointerId, pointerType: e.pointerType,
+      target: e.target, currentTarget: el, nativeEvent: e, type: e.type,
+      preventDefault: function () { e.preventDefault(); }, stopPropagation: function () {}
+    };
+  }
+  var DIRECT = ['pointerleave', 'pointerenter'];
+
+  function kindOf(v) { return v.t + (v.ns ? '|svg' : ''); }
+  function createEl(v) {
+    if (v.x !== undefined) return document.createTextNode(v.x);
+    var el = v.ns ? document.createElementNS(v.ns, v.t) : document.createElement(v.t);
+    el.__k = kindOf(v);
+    Object.keys(v.a).forEach(function (k) { el.setAttribute(k, v.a[k]); });
+    el.__a = v.a; el.__on = v.on;
+    DIRECT.forEach(function (type) {
+      el.addEventListener(type, function (e) { var h = el.__on && el.__on[type]; if (h) h(wrapEvent(e, el)); });
+    });
+    v.c.forEach(function (ch) { el.appendChild(createEl(ch)); });
+    return el;
+  }
+  function same(d, v) { return v.x !== undefined ? d.nodeType === 3 : (d.nodeType === 1 && d.__k === kindOf(v)); }
+  function patchEl(el, v) {
+    if (v.x !== undefined) { if (el.nodeValue !== v.x) el.nodeValue = v.x; return; }
+    var old = el.__a || {};
+    Object.keys(v.a).forEach(function (k) { if (old[k] !== v.a[k]) el.setAttribute(k, v.a[k]); });
+    Object.keys(old).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(v.a, k)) el.removeAttribute(k); });
+    el.__a = v.a; el.__on = v.on;
+    patchKids(el, v.c);
+  }
+  function patchKids(el, vc) {
+    var dc = el.childNodes;
+    for (var i = 0; i < vc.length; i += 1) {
+      var d = dc[i];
+      if (d && same(d, vc[i])) patchEl(d, vc[i]);
+      else { var n = createEl(vc[i]); if (d) el.replaceChild(n, d); else el.appendChild(n); }
+    }
+    while (dc.length > vc.length) el.removeChild(el.lastChild);
+  }
+
+  function Mount(host, templateRoot, make) {
+    var fns = compileKids(templateRoot);
+    var comp = null; var pending = false;
+    function render() {
+      pending = false;
+      var vals = comp.renderVals();
+      var out = [];
+      fns.forEach(function (f) { f([vals], out); });
+      patchKids(host, out);
+    }
+    function schedule() { if (!pending) { pending = true; requestAnimationFrame(render); } }
+    ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click', 'contextmenu'].forEach(function (type) {
+      host.addEventListener(type, function (e) {
+        var el = e.target;
+        while (el && el !== host) {
+          var h = el.__on && el.__on[type];
+          if (h) h(wrapEvent(e, el));
+          el = el.parentNode;
+        }
+      });
+    });
+    return {
+      use: function (c) {
+        if (comp && comp._timer) { clearTimeout(comp._timer); comp._timer = null; }
+        comp = c; comp.__render = schedule; render();
+      },
+      get: function () { return comp; },
+      render: render
+    };
+  }
+
+  window.MiniDC = {
+    DCLogic: (function () {
+      function DCLogic() { this.state = undefined; }
+      DCLogic.prototype.setState = function (patch) {
+        this.state = Object.assign({}, this.state || {}, patch);
+        if (this.__render) this.__render();
+      };
+      return DCLogic;
+    })(),
+    Mount: Mount
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var DCLogic = window.MiniDC.DCLogic;
+class Component extends DCLogic {
+  who() { return 'mage'; }
+  lay() { return 'C'; }
+  openFirst() { return 'oath'; }
+  traits() { return []; }
+
+  db() {
+    if (this._db) return this._db;
+    const V = (n) => { const a = []; for (let i = 0; i < n; i += 1) a.push([0, i]); return a; };
+    const SQ = (w, h) => { const a = []; for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) a.push([x, y]); return a; };
+    const items = {
+      staff: { name: '法杖', short: '法杖', g: 0, tags: ['武器', '近戰', '觸媒'], cost: 0, max: 1, shape: V(3), free: true, fx: '每 3 秒造成 20 物理傷害；攻擊時觸發「術式」效果。', bonus: [{ tag: '術式', pts: [[0, -1], [-1, 0], [1, 0]], fx: '法杖攻擊時觸發蓋到的術式' }] },
+      sword: { name: '長劍', short: '長劍', g: 0, tags: ['武器', '近戰', '劍'], cost: 0, max: 1, shape: V(3), free: true, fx: '每 2 秒造成 13 物理傷害。標籤和形狀還沒定，先當成劍、1×3。' },
+      water: { name: '礦泉水', short: '水', g: 0, tags: [], cost: 1, max: 3, shape: [[0, 0]], fx: '每 5 秒獲得 10 點體力。形狀還沒定，先畫 1 格。' },
+      greenherb: { name: '綠色草藥', short: '綠草', g: 0, tags: ['素材'], cost: 1, max: 1, shape: [[0, 0]], fx: '每 4 秒恢復 20 體力。' },
+      redherb: { name: '紅色草藥', short: '紅草', g: 0, tags: ['素材'], cost: 2, max: 1, shape: [[0, 0]], fx: '每 4 秒恢復 10 體力；戰鬥外使用：恢復 1 生命。' },
+      poison: { name: '毒藥', short: '毒藥', g: 0, tags: ['藥劑'], cost: 2, max: 1, shape: [[0, 0]], fx: '每 4 秒對敵方施加劇毒 3。' },
+      robe: { name: '法袍', short: '法袍', g: 0, tags: ['防具'], cost: 3, max: 1, shape: V(2), fx: '受到的魔法傷害減少 10%。', bonus: [{ tag: '術式', pts: [[-1, 1], [1, 1]], fx: '術式＋10 魔法傷害' }, { tag: '武器', pts: [[-1, 0], [1, 0]], fx: '武器攻擊時額外 20 魔法傷害' }] },
+      gloves: { name: '精製手套', short: '手套', g: 1, tags: ['防具'], cost: 3, max: 1, shape: [[0, 0]], fx: '加成點上的武器冷卻加快 12%。', bonus: [{ tag: '武器', pts: [[-1, 0], [1, 0]], fx: '武器冷卻加快 12%' }] },
+      ironshield: { name: '鐵盾', short: '鐵盾', g: 1, tags: ['防具'], cost: 3, max: 1, shape: V(2), fx: '受到的武器傷害減少 20%。' },
+      greatsword: { name: '巨劍', short: '巨劍', g: 1, tags: ['武器', '近戰', '劍', '重型'], cost: 4, max: 1, shape: V(5), fx: '每 4 秒造成 50 物理傷害；命中時移除對方 50 物理護甲。' },
+      boulder: { name: '巨石崩落', short: '巨石', g: 2, tags: ['遠程', '術式'], cost: 4, max: 1, shape: SQ(2, 2), fx: '被觸發時造成 80 物理傷害。' },
+      towershield: { name: '塔盾', short: '塔盾', g: 2, tags: ['防具', '重型'], cost: 5, max: 1, shape: SQ(2, 3), fx: '受到的物理傷害減少 20%、遠程傷害減少 10%；戰鬥開始時獲得 100 物理護甲。' },
+      windscar: { name: '風之傷', short: '風傷', g: 3, tags: ['武器', '近戰', '劍'], cost: 7, max: 1, shape: [[0, 0], [0, 1], [1, 1], [2, 1], [0, 2], [0, 3], [2, 3], [2, 4]], fx: '每 1 秒造成 15 魔法傷害；攻擊時 20% 機率攻擊次數變兩倍。' },
+      starbook: { name: '星海之書（暫稱）', tname: '星海之書', short: '星海', g: 4, tags: ['觸媒'], cost: 8, max: 1, shape: SQ(2, 2), exclusive: true, fx: '術士的專屬傳說物資：星數或突破次數夠才帶得了。效果、形狀都還沒定。' },
+      unbending: { name: '不屈之劍（暫稱）', tname: '不屈之劍', short: '不屈', g: 4, tags: ['武器', '近戰', '劍'], cost: 8, max: 1, shape: V(4), exclusive: true, fx: '戰士的專屬傳說物資：星數或突破次數夠才帶得了，放進憶痕時誓約自動貼上。效果、形狀都還沒定。' }
+    };
+    const pool = ['water', 'greenherb', 'redherb', 'poison', 'robe', 'gloves', 'ironshield', 'greatsword', 'boulder', 'towershield', 'windscar'];
+    const grids = {
+      nameless: { name: '無名憶痕', lv: 1, rows: ['.####.', '######', '##**##', '######', '######'], sp: '冷卻加快 10%' },
+      warrior: { name: '戰士憶痕', lv: 1, rows: ['.###.', '#####', '#*#*#', '#####', '#####'], sp: '武器傷害 +20%' },
+      mage: { name: '術士憶痕', lv: 1, rows: ['#####', '#####', '#*#*#', '#####', '.###.'], sp: '術式傷害 +20%' },
+      traveler: { name: '旅人憶痕', lv: 1, rows: ['.####.', '######', '######', '######', '######', '.####.'], sp: '' }
+    };
+    const gridOrder = ['nameless', 'warrior', 'mage', 'traveler'];
+    const chars = {
+      mage: {
+        name: '術士', seat: 'P1', trait: '術士', init: '術', gridId: 'nameless',
+        oath: { name: '術士的誓約', tag: '觸媒', kill: [1, 2, 3, 4, 5], fxName: '灼燒', vals: ['2 層', '4 層', '6 層', '8 層', '10 層'], pre: '開戰給敵人 ', post: '灼燒' },
+        free: 'staff', ex: 'starbook', exOpen: false, stars: '3／5', pool: pool,
+        preset: { board: [['staff', 4, 2], ['robe', 5, 2], ['poison', 6, 4]], bag: ['water'], oath: 'staff' }
+      },
+      warrior: {
+        name: '戰士', seat: 'P2', trait: '戰士（假設）', init: '戰', gridId: 'warrior',
+        oath: { name: '戰士的誓約', tag: '劍', kill: [1, 2, 3, 4, 5], fxName: '物理抗性', vals: ['+3%', '+5%', '+8%', '+12%', '+16%'], pre: '物理抗性 ', post: '' },
+        free: 'sword', ex: 'unbending', exOpen: true, stars: '5／5', pool: pool,
+        preset: { board: [['sword', 3, 2], ['water', 6, 6]], bag: ['water'], oath: 'sword' }
+      }
+    };
+    const G = ['普通', '稀有', '高級', '史詩', '傳說'];
+    const GC = [
+      { bg: '#DCD3C4', bd: '#8C7F6E' },
+      { bg: '#CFE3C8', bd: '#5E8752' },
+      { bg: '#C9DCEF', bd: '#4F739B' },
+      { bg: '#DCCDEB', bd: '#76599A' },
+      { bg: '#F3D9A4', bd: '#9A6418' }
+    ];
+    const BC = ['#D99A00', '#2E8B57', '#2F6DB5'];
+    const CELL = [
+      { bg: 'transparent', bd: '0', mc: '#A89A86' },
+      { bg: '#FBF6EC', bd: '1px solid #CBBFAE', mc: '#A89A86' },
+      { bg: '#DCEBEC', bd: '1px solid #CBBFAE', mc: '#1D6A72' },
+      { bg: '#F6DDEA', bd: '1px dashed #A23B72', mc: '#A23B72' },
+      { bg: 'repeating-linear-gradient(135deg,#F0CDB6 0 4px,#FBF6EC 4px 8px)', bd: '1px dashed #B4572E', mc: '#A89A86' }
+    ];
+    this._db = { items: items, c: chars[this.who()], grids: grids, gridOrder: gridOrder, G: G, GC: GC, BC: BC, CELL: CELL };
+    return this._db;
+  }
+
+  // ---- the 10×10 board: base cells of a 憶痕, ◆, and the cells 快手 / 挑夫 add ----
+  gridBox(gid) {
+    const rows = this.db().grids[gid].rows;
+    const gw = rows[0].length; const gh = rows.length;
+    return { rows: rows, gw: gw, gh: gh, ox: Math.floor((10 - gw) / 2), oy: Math.floor((10 - gh) / 2) };
+  }
+
+  blank() { const m = []; for (let y = 0; y < 10; y += 1) { const r = []; for (let x = 0; x < 10; x += 1) r.push(0); m.push(r); } return m; }
+
+  baseOf(gid) {
+    const b = this.gridBox(gid); const m = this.blank();
+    for (let ry = 0; ry < b.gh; ry += 1) for (let rx = 0; rx < b.gw; rx += 1) if (b.rows[ry].charAt(rx) !== '.') m[b.oy + ry][b.ox + rx] = 1;
+    return m;
+  }
+
+  spsOf(gid) {
+    const b = this.gridBox(gid); const out = [];
+    for (let ry = 0; ry < b.gh; ry += 1) for (let rx = 0; rx < b.gw; rx += 1) if (b.rows[ry].charAt(rx) === '*') out.push([b.ox + rx, b.oy + ry]);
+    return out;
+  }
+
+  rowW(gid) {
+    const r0 = this.gridBox(gid).rows[0];
+    let a = -1; let z = -1;
+    for (let i = 0; i < r0.length; i += 1) if (r0.charAt(i) !== '.') { if (a < 0) a = i; z = i; }
+    return { a: a, w: z - a + 1 };
+  }
+
+  rowAt(gid, x, y) { const w = this.rowW(gid).w; const out = []; for (let i = 0; i < w; i += 1) out.push([x + i, y]); return out; }
+
+  rowAdded(st) {
+    if (!st.porter) return [];
+    const base = this.baseOf(st.gid);
+    return this.rowAt(st.gid, st.porter[0], st.porter[1]).filter((p) => p[0] >= 0 && p[0] < 10 && p[1] >= 0 && p[1] < 10 && !base[p[1]][p[0]]);
+  }
+
+  rowWhy(gid, x, y) {
+    const base = this.baseOf(gid); const cs = this.rowAt(gid, x, y);
+    if (cs.some((p) => p[0] < 0 || p[1] < 0 || p[0] > 9 || p[1] > 9)) return '不能超出 10×10 的板子';
+    let add = 0; let touch = false;
+    cs.forEach((p) => {
+      if (base[p[1]][p[0]]) touch = true; else add += 1;
+      [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach((dd) => { const nx = p[0] + dd[0]; const ny = p[1] + dd[1]; if (nx >= 0 && ny >= 0 && nx < 10 && ny < 10 && base[ny][nx]) touch = true; });
+    });
+    if (!add) return '至少要多出一格：這裡整排本來就是憶痕';
+    if (!touch) return '要貼著憶痕放';
+    return null;
+  }
+
+  rowDefault(gid) {
+    const b = this.gridBox(gid); const rw = this.rowW(gid);
+    if (!this.rowWhy(gid, b.ox + rw.a, b.oy - 1)) return [b.ox + rw.a, b.oy - 1];
+    for (let y = 0; y < 10; y += 1) for (let x = 0; x < 10; x += 1) if (!this.rowWhy(gid, x, y)) return [x, y];
+    return null;
+  }
+
+  // 0 not in the 憶痕, 1 normal, 2 ◆ of the 憶痕, 3 快手's ◆, 4 a cell 挑夫 added
+  kinds(st, skip) {
+    const K = this.baseOf(st.gid);
+    if (st.porter && !(skip && skip.row)) this.rowAdded(st).forEach((p) => { K[p[1]][p[0]] = 4; });
+    st.sps.forEach((p) => { if (!(skip && skip.sp && skip.sp[0] === p[0] && skip.sp[1] === p[1])) K[p[1]][p[0]] = 2; });
+    if (st.quick && !(skip && skip.q)) K[st.quick[1]][st.quick[0]] = 3;
+    return K;
+  }
+
+  mem(st) { return this.kinds(st).map((r) => r.map((k) => (k ? 1 : 0))); }
+
+  quickDefault(st) {
+    const K = this.kinds(Object.assign({}, st, { quick: null })); const o = this.occ(st.inst, null);
+    for (let y = 0; y < 10; y += 1) for (let x = 0; x < 10; x += 1) if (K[y][x] === 1 && !o[x + ',' + y]) return [x, y];
+    return null;
+  }
+
+  setTraitCells(st) {
+    const T = this.traits();
+    st.porter = T.indexOf('porter') >= 0 ? this.rowDefault(st.gid) : null;
+    st.quick = T.indexOf('quick') >= 0 ? this.quickDefault(st) : null;
+    return st;
+  }
+
+  rowBusy(st) {
+    const o = this.occ(st.inst, null); const K = this.kinds(st);
+    return this.rowAdded(st).some((p) => o[p[0] + ',' + p[1]] || K[p[1]][p[0]] === 2 || K[p[1]][p[0]] === 3);
+  }
+
+  geo() {
+    const top = this.lay() === 'C' ? 574 : 512;
+    return { listTop: top, listH: 772 - top, sheetTop: top + 4, sheetH: 772 - top - 8 };
+  }
+
+  // ---- shapes, turning (clockwise: x,y -> -y,x) and 加成點 ----
+  turn(pts, r) {
+    let out = pts.map((s) => [s[0], s[1]]);
+    const k = (((r || 0) % 4) + 4) % 4;
+    for (let i = 0; i < k; i += 1) out = out.map((s) => [-s[1], s[0]]);
+    return out;
+  }
+
+  shapeR(id, r) {
+    const t = this.turn(this.db().items[id].shape, r);
+    let mx = 99; let my = 99;
+    t.forEach((s) => { if (s[0] < mx) mx = s[0]; if (s[1] < my) my = s[1]; });
+    return { sh: t.map((s) => [s[0] - mx, s[1] - my]), mx: mx, my: my };
+  }
+
+  shp(id, r) { return this.shapeR(id, r).sh; }
+
+  bonusR(id, r) {
+    const it = this.db().items[id];
+    if (!it.bonus) return [];
+    const R = this.shapeR(id, r);
+    return it.bonus.map((g) => ({ tag: g.tag, fx: g.fx, pts: this.turn(g.pts, r).map((p) => [p[0] - R.mx, p[1] - R.my]) }));
+  }
+
+  bbox(sh) {
+    let x0 = 99; let y0 = 99; let x1 = -1; let y1 = -1;
+    sh.forEach((s) => { if (s[0] < x0) x0 = s[0]; if (s[1] < y0) y0 = s[1]; if (s[0] > x1) x1 = s[0]; if (s[1] > y1) y1 = s[1]; });
+    return { x0: x0, y0: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  }
+
+  labelCell(sh) {
+    const bb = this.bbox(sh);
+    const cx = bb.x0 + (bb.w - 1) / 2;
+    const cy = bb.y0 + (bb.h - 1) / 2;
+    let best = sh[0]; let bd = 1e9;
+    sh.forEach((s) => { const dd = Math.abs(s[0] - cx) + Math.abs(s[1] - cy); if (dd < bd) { bd = dd; best = s; } });
+    return best;
+  }
+
+  occ(inst, ignore) {
+    const o = {}; const ig = ignore || [];
+    inst.forEach((it) => {
+      if (it.where !== 'board' || ig.indexOf(it.uid) >= 0) return;
+      this.shp(it.id, it.r).forEach((s) => { o[(it.x + s[0]) + ',' + (it.y + s[1])] = it.uid; });
+    });
+    return o;
+  }
+
+  canPlace(mem, inst, id, x, y, r, ignore) {
+    const o = this.occ(inst, ignore); const sh = this.shp(id, r);
+    for (let i = 0; i < sh.length; i += 1) {
+      const bx = x + sh[i][0]; const by = y + sh[i][1];
+      if (bx < 0 || by < 0 || bx > 9 || by > 9) return false;
+      if (!mem[by][bx]) return false;
+      if (o[bx + ',' + by]) return false;
+    }
+    return true;
+  }
+
+  // where a board item is drawn: a picked item that was turned into a spot it does not fit stays red at the new spot
+  shown(st, x) {
+    const lk = st.lock;
+    if (lk && lk.uid === x.uid) return { x: lk.x, y: lk.y, r: lk.r, lock: true, bad: lk.bad };
+    return { x: x.x, y: x.y, r: x.r || 0, lock: false, bad: false };
+  }
+
+  bonusState(st) {
+    const IT = this.db().items; const out = {}; const body = {};
+    const board = st.inst.filter((x) => x.where === 'board');
+    board.forEach((x) => { const v = this.shown(st, x); this.shp(x.id, v.r).forEach((s) => { body[(v.x + s[0]) + ',' + (v.y + s[1])] = x.uid; }); });
+    board.forEach((x) => {
+      if (!IT[x.id].bonus) return;
+      const v = this.shown(st, x);
+      out[x.uid] = this.bonusR(x.id, v.r).map((g) => {
+        const pts = g.pts.map((p) => {
+          const ax = v.x + p[0]; const ay = v.y + p[1];
+          const u = body[ax + ',' + ay];
+          const h = (u && u !== x.uid) ? board.find((q) => q.uid === u) : null;
+          const ok = !!(h && IT[h.id].tags.indexOf(g.tag) >= 0);
+          return { x: ax, y: ay, ok: ok, by: ok ? h.uid : null };
+        });
+        const sat = pts.filter((p) => p.ok);
+        return { tag: g.tag, fx: g.fx, pts: pts, ok: sat.length > 0, by: sat.length ? sat[0].by : null };
+      });
+    });
+    return out;
+  }
+
+  ignoreFor(st, id, uid) {
+    const c = this.db().c; const ig = [];
+    if (uid) ig.push(uid);
+    if (id === c.ex) { const fr = st.inst.find((x) => x.id === c.free); if (fr) ig.push(fr.uid); }
+    return ig;
+  }
+
+  used(inst) { const IT = this.db().items; return inst.reduce((s, x) => s + IT[x.id].cost, 0); }
+
+  initial(first) {
+    const c = this.db().c; const gid = c.gridId;
+    const inst = []; let n = 1; let oathOn = null;
+    c.preset.board.forEach((p) => { const uid = 'u' + n; n += 1; inst.push({ uid: uid, id: p[0], where: 'board', x: p[1], y: p[2], r: 0 }); if (p[0] === c.preset.oath && !oathOn) oathOn = uid; });
+    c.preset.bag.forEach((id) => { inst.push({ uid: 'u' + n, id: id, where: 'bag' }); n += 1; });
+    const st = { ok: true, gid: gid, sps: this.spsOf(gid), quick: null, porter: null, inst: inst, oathOn: oathOn, n: n, drag: null, lock: null, msg: null, tab: 'pool', detail: (first && this.openFirst() === 'oath') ? { kind: 'oath' } : null };
+    return this.setTraitCells(st);
+  }
+
+  cur() { return (this.state && this.state.ok) ? this.state : this.initial(true); }
+
+  put(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
+
+  later() {
+    if (this._timer) clearTimeout(this._timer);
+    this._timer = setTimeout(() => { this._timer = null; if (this.state && this.state.ok) this.put({ msg: null }); }, 2800);
+  }
+
+  note(msg) { this.put({ msg: msg }); this.later(); }
+
+  componentWillUnmount() { if (this._timer) clearTimeout(this._timer); }
+
+  begin(e, info) {
+    if (e && typeof e.button === 'number' && e.button !== 0) {
+      if (e.button === 2 && info.kind === 'item' && info.from === 'bag') this.takeOut(info.uid);
+      return;
+    }
+    this._took = true;
+    try { if (e.target && e.target.releasePointerCapture && e.pointerId !== undefined) e.target.releasePointerCapture(e.pointerId); } catch (err) { /* nothing to release */ }
+    const st = this.cur(); const lk = st.lock;
+    const patch = { drag: Object.assign({ sx: e.clientX, sy: e.clientY, px: null, py: null, moved: false }, info) };
+    if (lk && !(info.kind === 'item' && info.uid === lk.uid)) {
+      patch.lock = null;
+      if (st.detail && st.detail.kind === 'item' && st.detail.uid === lk.uid) patch.detail = null;
+    }
+    this.put(patch);
+  }
+
+  // a press that no piece took: drop the picked item (a red turn goes back)
+  rootDown() {
+    if (this._took) { this._took = false; return; }
+    const st = this.state;
+    if (st && st.ok && st.lock) this.unlock();
+  }
+
+  unlock() {
+    const st = this.cur(); const lk = st.lock;
+    if (!lk) return;
+    const close = !!(st.detail && st.detail.kind === 'item' && st.detail.uid === lk.uid);
+    this.put({ lock: null, detail: close ? null : st.detail });
+  }
+
+  grabCell(e, S) {
+    const bb = this.bbox(S);
+    const el = e.currentTarget;
+    const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    if (!r || !r.width) return { gx: S[0][0] - bb.x0, gy: S[0][1] - bb.y0 };
+    let gx = Math.floor((e.clientX - r.left) / r.width * bb.w);
+    let gy = Math.floor((e.clientY - r.top) / r.height * bb.h);
+    gx = Math.max(0, Math.min(bb.w - 1, gx)); gy = Math.max(0, Math.min(bb.h - 1, gy));
+    return { gx: gx, gy: gy };
+  }
+
+  pt(e) {
+    const el = e.currentTarget;
+    const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    if (!r || !r.width) return { x: -1, y: -1 };
+    const s = r.width / 390;
+    return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s };
+  }
+
+  zone(p, st) {
+    const L = this.lay(); const g = this.geo();
+    if (p.x >= 35 && p.x < 355 && p.y >= 172 && p.y < 492) return { type: 'board', cx: Math.floor((p.x - 35) / 32), cy: Math.floor((p.y - 172) / 32) };
+    if (L === 'A' && p.x >= 326 && p.y >= 52 && p.y < 108) return { type: 'bag' };
+    if (p.y >= 108 && p.y < 172) return { type: 'slots' };
+    if (L === 'C' && p.y >= 506 && p.y < 574) return { type: 'bag' };
+    if (L === 'A' && st.detail && st.detail.kind === 'bag' && p.y >= g.sheetTop && p.y < g.sheetTop + g.sheetH) return { type: 'bag' };
+    if (L === 'B' && p.y >= 512 && p.y < 556) return { type: p.x >= 195 ? 'bag' : 'list' };
+    if (L === 'B' && p.y >= 556 && p.y < 772) return { type: st.tab === 'bag' ? 'bag' : 'list' };
+    if (p.y >= g.listTop && p.y < 772) return { type: 'list' };
+    return { type: 'none' };
+  }
+
+  move(e) {
+    const st = this.state;
+    if (!st || !st.ok || !st.drag) return;
+    const d = st.drag; const p = this.pt(e);
+    const moved = d.moved || (Math.abs(e.clientX - d.sx) + Math.abs(e.clientY - d.sy) > 6);
+    const patch = { drag: Object.assign({}, d, { px: p.x, py: p.y, moved: moved }) };
+    if (moved && !d.moved && st.detail && st.detail.kind !== 'bag') patch.detail = null;
+    this.put(patch);
+  }
+
+  up(e) {
+    const st = this.state;
+    if (!st || !st.ok || !st.drag) return;
+    const d = st.drag;
+    this.blockClick();
+    if (!d.moved) {
+      const inBag = !!(st.detail && st.detail.kind === 'bag');
+      if (d.kind === 'sp' || d.kind === 'row' || d.kind === 'rowx') {
+        this.put({ drag: null, detail: inBag ? st.detail : null, msg: d.kind === 'sp' ? this.spTip(st, d.q) : this.rowTip() });
+        this.later();
+        return;
+      }
+      const back = inBag ? 'bag' : null;
+      if (d.kind === 'item' && d.from === 'board') {
+        const det = { kind: 'item', id: d.id, uid: d.uid, back: back };
+        if (st.lock && st.lock.uid === d.uid) { this.put(Object.assign({ drag: null, detail: det }, this.turnAt(st, d))); return; }
+        const x = st.inst.find((q) => q.uid === d.uid);
+        this.put({ drag: null, detail: det, lock: { uid: d.uid, x: x.x, y: x.y, r: x.r || 0, bad: false } });
+        return;
+      }
+      this.put({ drag: null, detail: d.kind === 'oath' ? { kind: 'oath', back: back } : { kind: 'item', id: d.id, uid: d.uid || null, back: back } });
+      return;
+    }
+    if (d.kind === 'info') {
+      const why = this.whyNot(st, d.id);
+      this.put({ drag: null, msg: why });
+      if (why) this.later();
+      return;
+    }
+    if (d.kind === 'rowx') { this.put({ drag: null, msg: '這一排上面有物資或 ◆：先拿開才能拖' }); this.later(); return; }
+    const p = this.pt(e);
+    let res;
+    if (d.kind === 'oath') res = this.dropOath(st, p);
+    else if (d.kind === 'sp') res = this.dropSp(st, d, p);
+    else if (d.kind === 'row') res = this.dropRow(st, d, p);
+    else res = this.dropItem(st, d, p);
+    this.put(Object.assign({ drag: null, lock: null, msg: null }, res));
+    if (res.msg) this.later();
+  }
+
+  leave() { const st = this.state; if (st && st.ok && st.drag) this.put({ drag: null }); }
+
+  blockClick() { this._block = true; setTimeout(() => { this._block = false; }, 80); }
+
+  // turn the picked item 90° clockwise around the cell that was tapped
+  turnAt(st, d) {
+    const lk = st.lock; const S = this.shp(d.id, lk.r);
+    let i = S.findIndex((s) => s[0] === d.gx && s[1] === d.gy);
+    if (i < 0) { let bd = 1e9; S.forEach((s, j) => { const dd = Math.abs(s[0] - d.gx) + Math.abs(s[1] - d.gy); if (dd < bd) { bd = dd; i = j; } }); }
+    const px = lk.x + S[i][0]; const py = lk.y + S[i][1];
+    const r2 = (lk.r + 1) % 4; const S2 = this.shp(d.id, r2);
+    const nx = px - S2[i][0]; const ny = py - S2[i][1];
+    if (this.canPlace(this.mem(st), st.inst, d.id, nx, ny, r2, [d.uid])) {
+      return { inst: st.inst.map((q) => (q.uid === d.uid ? Object.assign({}, q, { x: nx, y: ny, r: r2 }) : q)), lock: { uid: d.uid, x: nx, y: ny, r: r2, bad: false } };
+    }
+    return { lock: { uid: d.uid, x: nx, y: ny, r: r2, bad: true } };
+  }
+
+  showItem(id, uid, onBoard) {
+    return () => {
+      if (this._block) return;
+      const st = this.cur();
+      const patch = { detail: { kind: 'item', id: id, uid: uid || null, back: (st.detail && st.detail.kind === 'bag') ? 'bag' : null } };
+      const x = onBoard ? st.inst.find((q) => q.uid === uid) : null;
+      patch.lock = x ? { uid: uid, x: x.x, y: x.y, r: x.r || 0, bad: false } : null;
+      this.put(patch);
+    };
+  }
+
+  whyNot(st, id) {
+    const D = this.db(); const it = D.items[id]; const c = D.c;
+    if (it.exclusive && !c.exOpen) return '星數 ' + c.stars + '，專屬傳說物資還沒解鎖';
+    if (it.free) return st.inst.some((x) => x.id === id) ? it.name + '已經帶了，是送的' : '帶了專屬傳說物資，' + it.name + '這次不帶';
+    const count = st.inst.filter((x) => x.id === id).length;
+    if (count >= it.max) return it.max > 1 ? it.name + '最多帶 ' + it.max + ' 個' : (it.tname || it.name) + '已經帶了';
+    const left = 10 - this.used(st.inst);
+    if (it.cost > left) return '點數不夠：' + (it.tname || it.name) + '要 ' + it.cost + ' 點，只剩 ' + left + ' 點';
+    return null;
+  }
+
+  outMsg(it) { return (it.tname || it.name) + '移出背包：這次不帶'; }
+
+  // right-click on a bag item takes it out of the bag (12/11 evening: dragging it out of the bag or right-clicking it = not taken)
+  takeOut(uid) {
+    const st = this.cur();
+    const x = st.inst.find((q) => q.uid === uid && q.where === 'bag');
+    if (!x) return;
+    const it = this.db().items[x.id];
+    if (it.free) { this.put({ drag: null, msg: it.name + '是送的，一定會帶：可以放憶痕或背包' }); this.later(); return; }
+    const res = this.settle({ mem: this.mem(st), inst: st.inst.filter((q) => q.uid !== uid), oathOn: st.oathOn, n: st.n }, uid, 'bag', 'gone');
+    const det = st.detail;
+    const patch = Object.assign({ drag: null, lock: null }, res);
+    if (det && det.kind === 'item' && det.uid === uid) patch.detail = det.back ? { kind: det.back } : null;
+    patch.msg = this.outMsg(it) + (res.msg ? '；' + res.msg : '');
+    this.put(patch);
+    this.later();
+  }
+
+  dropItem(st, d, p) {
+    const it = this.db().items[d.id]; const nm = it.tname || it.name;
+    const z = this.zone(p, st); const mem = this.mem(st);
+    let inst = st.inst.slice(); let n = st.n;
+    if (z.type === 'board') {
+      const r = d.from === 'board' ? (d.r || 0) : 0;
+      const ax = z.cx - d.gx; const ay = z.cy - d.gy;
+      if (d.from === 'list') { const why = this.whyNot(st, d.id); if (why) return { msg: why }; }
+      if (!this.canPlace(mem, inst, d.id, ax, ay, r, this.ignoreFor(st, d.id, d.from === 'list' ? null : d.uid))) return { msg: '這裡放不下' + nm };
+      if (d.from === 'list') {
+        const uid = 'u' + n; n += 1;
+        inst.push({ uid: uid, id: d.id, where: 'board', x: ax, y: ay, r: 0 });
+        return this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, uid, 'list', 'board');
+      }
+      inst = inst.map((x) => (x.uid === d.uid ? { uid: x.uid, id: x.id, where: 'board', x: ax, y: ay, r: r } : x));
+      return this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, d.uid, d.from, 'board');
+    }
+    if (z.type === 'bag') {
+      if (d.from === 'bag') return {};
+      if (d.from === 'list') {
+        const why = this.whyNot(st, d.id);
+        if (why) return { msg: why };
+        const uid = 'u' + n; n += 1;
+        inst.push({ uid: uid, id: d.id, where: 'bag' });
+        return this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, uid, 'list', 'bag');
+      }
+      inst = inst.map((x) => (x.uid === d.uid ? { uid: x.uid, id: x.id, where: 'bag' } : x));
+      return this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, d.uid, d.from, 'bag');
+    }
+    if (z.type === 'list' || d.from === 'bag') {
+      if (d.from === 'list') return {};
+      if (it.free) return { msg: it.name + '是送的，一定會帶：可以放憶痕或背包' };
+      inst = inst.filter((x) => x.uid !== d.uid);
+      const res = this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, d.uid, d.from, 'gone');
+      if (d.from === 'bag') res.msg = this.outMsg(it) + (res.msg ? '；' + res.msg : '');
+      return res;
+    }
+    return {};
+  }
+
+  settle(s, uid, from, to) {
+    const D = this.db(); const IT = D.items; const c = D.c;
+    let inst = s.inst; let oathOn = s.oathOn; let n = s.n; const notes = [];
+    if (to === 'bag' && from !== 'bag' && this.lay() !== 'C') notes.push('放進背包了：會帶，但不裝備');
+    const ex = inst.find((x) => x.id === c.ex);
+    const fr = inst.find((x) => x.id === c.free);
+    if (ex && fr) {
+      inst = inst.filter((x) => x.uid !== fr.uid);
+      if (oathOn === fr.uid) oathOn = null;
+      notes.push(IT[c.free].name + '這次不帶');
+    }
+    if (!ex && !fr) {
+      const fuid = 'u' + n; n += 1;
+      const p = c.preset.board.find((b) => b[0] === c.free);
+      if (p && this.canPlace(s.mem, inst, c.free, p[1], p[2], 0, null)) inst = inst.concat([{ uid: fuid, id: c.free, where: 'board', x: p[1], y: p[2], r: 0 }]);
+      else inst = inst.concat([{ uid: fuid, id: c.free, where: 'bag' }]);
+      const back = inst.find((x) => x.uid === fuid);
+      const hostAlive = !!(oathOn && inst.some((x) => x.uid === oathOn && x.where === 'board'));
+      if (!hostAlive && back.where === 'board') { oathOn = fuid; notes.push(IT[c.free].name + '回來了，誓約也貼回去'); }
+      else notes.push(IT[c.free].name + '回來了（在' + (back.where === 'board' ? '憶痕' : '背包') + '）');
+    }
+    const exNow = inst.find((x) => x.id === c.ex);
+    if (exNow && exNow.uid === uid && to === 'board' && from !== 'board' && oathOn !== uid) {
+      oathOn = uid;
+      notes.unshift('誓約自動貼到' + IT[c.ex].tname + '上（傳說・斬殺 ' + c.oath.kill[4] + '%）');
+    } else if (exNow && exNow.uid === uid && to === 'bag' && from === 'list') {
+      notes.push('放進憶痕時，誓約會自動貼上');
+    }
+    if (oathOn) {
+      const h = inst.find((x) => x.uid === oathOn);
+      if (!h || h.where !== 'board') { oathOn = null; notes.push('誓約回到誓約欄：要貼在憶痕裡的物資上才會生效'); }
+    }
+    return { inst: inst, oathOn: oathOn, n: n, msg: notes.length ? notes.join('；') : null };
+  }
+
+  fxNow(g) { const o = this.db().c.oath; return '斬殺 ' + o.kill[g] + '%、' + o.pre + o.vals[g] + o.post; }
+
+  dropOath(st, p) {
+    const D = this.db(); const IT = D.items; const c = D.c;
+    const z = this.zone(p, st);
+    if (z.type === 'board') {
+      const u = this.occ(st.inst, null)[z.cx + ',' + z.cy];
+      if (!u) return { msg: '誓約要拖到憶痕裡的物資上' };
+      const h = st.inst.find((x) => x.uid === u); const it = IT[h.id];
+      if (it.tags.indexOf(c.oath.tag) < 0) return { msg: c.oath.name + '只能貼在帶「' + c.oath.tag + '」的物資上，' + (it.tname || it.name) + '沒有' };
+      if (st.oathOn === u) return {};
+      return { oathOn: u, msg: '貼到' + (it.tname || it.name) + '上：' + this.fxNow(it.g) };
+    }
+    if (z.type === 'slots') return st.oathOn ? { oathOn: null, msg: '拿下來了：沒貼的誓約不會生效' } : {};
+    if (z.type === 'bag') return { msg: '背包裡的物資不會生效，誓約要貼在憶痕裡的物資上' };
+    return {};
+  }
+
+  spTip(st, q) {
+    if (q) return '快手多的特殊效果格：上面的武器冷卻加快 20%。上面沒有物資時，可以拖到憶痕裡別的空格';
+    const g = this.db().grids[st.gid];
+    return '特殊效果格：' + g.sp + '，物資蓋到就生效。上面沒有物資時，可以拖到憶痕裡別的空格';
+  }
+
+  rowTip() { return '挑夫多的一排（代價：總傷害降低 5%）：上面沒有東西時可以拖到別的位置，要貼著憶痕、不能轉、至少多出一格'; }
+
+  spWhy(st, d, cx, cy) {
+    if (cx === d.fx && cy === d.fy) return '';
+    const k = this.kinds(st)[cy][cx];
+    if (!k) return '特殊效果格只能移到憶痕裡的格子';
+    if (k === 2 || k === 3) return '那一格已經是特殊效果格';
+    if (this.occ(st.inst, null)[cx + ',' + cy]) return '那一格上面有物資：特殊效果格只能移到沒放物資的格子';
+    return null;
+  }
+
+  dropSp(st, d, p) {
+    const z = this.zone(p, st);
+    if (z.type !== 'board') return {};
+    const why = this.spWhy(st, d, z.cx, z.cy);
+    if (why === '') return {};
+    if (why) return { msg: why };
+    if (d.q) return { quick: [z.cx, z.cy] };
+    return { sps: st.sps.map((s) => ((s[0] === d.fx && s[1] === d.fy) ? [z.cx, z.cy] : s)) };
+  }
+
+  dropRow(st, d, p) {
+    const z = this.zone(p, st);
+    if (z.type !== 'board' || !st.porter) return {};
+    const nx = z.cx - d.gx; const ny = z.cy;
+    if (nx === st.porter[0] && ny === st.porter[1]) return {};
+    const why = this.rowWhy(st.gid, nx, ny);
+    if (why) return { msg: why };
+    return { porter: [nx, ny] };
+  }
+
+  switchGrid(gid) {
+    if (this._block) return;
+    const st = this.cur(); const g = this.db().grids[gid];
+    if (gid === st.gid) { this.put({ detail: null }); return; }
+    const had = st.inst.filter((x) => x.where === 'board').length;
+    const inst = st.inst.map((x) => (x.where === 'board' ? { uid: x.uid, id: x.id, where: 'bag' } : x));
+    const notes = ['換成' + g.name + ' Lv' + g.lv];
+    if (had) notes.push('憶痕清空了：' + had + ' 件物資放進背包');
+    if (st.oathOn) notes.push('誓約回到誓約欄');
+    const T = this.traits(); const tn = [];
+    if (T.indexOf('quick') >= 0) tn.push('快手的 ◆');
+    if (T.indexOf('porter') >= 0) tn.push('挑夫的一排');
+    if (tn.length) notes.push(tn.join('、') + '回到預設位置');
+    const nx = this.setTraitCells({ gid: gid, sps: this.spsOf(gid), inst: inst, quick: null, porter: null });
+    this.put({ gid: gid, sps: nx.sps, quick: nx.quick, porter: nx.porter, inst: inst, oathOn: null, lock: null, detail: (this.lay() === 'A' && had) ? { kind: 'bag' } : null, tab: (this.lay() === 'B' && had) ? 'bag' : st.tab, msg: notes.join('；') });
+    this.later();
+  }
+
+  tile(st, id, left) {
+    const D = this.db(); const it = D.items[id]; const c = D.c; const gc = D.GC[it.g];
+    const count = st.inst.filter((x) => x.id === id).length;
+    const exIn = st.inst.some((x) => x.id === c.ex);
+    let avail = ''; let ac = '#5E544B'; let op = 1; let cur = 'grab'; let canDrag = true;
+    if (it.free) { canDrag = false; cur = 'pointer'; if (exIn) { avail = '這次不帶'; op = 0.55; } else avail = '一定會帶'; }
+    else if (it.exclusive && !c.exOpen) { canDrag = false; cur = 'pointer'; avail = '星數 ' + c.stars; ac = '#7A4510'; op = 0.6; }
+    else if (count >= it.max) { avail = it.max > 1 ? '帶了 ' + count + '／' + it.max : '已帶'; op = 0.55; }
+    else if (it.cost > left) { avail = '點數不夠'; ac = '#9B2C2C'; }
+    else if (it.max > 1) avail = '還能帶 ' + (it.max - count);
+    else avail = it.exclusive ? '星數 ' + c.stars : '可以帶';
+    const bb = this.bbox(it.shape);
+    const dr = st.drag;
+    const isSrc = !!(dr && dr.moved && dr.from === 'list' && dr.id === id);
+    const name = it.tname || it.name;
+    return {
+      name: name, avail: avail, ac: ac, op: op, cur: cur, bg: isSrc ? '#EFE7D8' : '#FFFDF8',
+      iw: bb.w * 11, ih: bb.h * 11,
+      mini: it.shape.map((s) => ({ l: (s[0] - bb.x0) * 11, t: (s[1] - bb.y0) * 11, bg: gc.bg, bd: gc.bd })),
+      aria: name + '，' + D.G[it.g] + '，' + (it.free ? '免費' : it.cost + ' 點') + '，' + avail,
+      down: canDrag
+        ? (e) => this.begin(e, { kind: 'item', from: 'list', id: id, gx: it.shape[0][0] - bb.x0, gy: it.shape[0][1] - bb.y0 })
+        : (e) => this.begin(e, { kind: 'info', from: 'list', id: id }),
+      click: this.showItem(id, null, false)
+    };
+  }
+
+  renderVals() {
+    const D = this.db(); const IT = D.items; const c = D.c; const G = D.G; const GC = D.GC; const BC = D.BC; const CELL = D.CELL;
+    const L = this.lay(); const geo = this.geo(); const T = this.traits();
+    const st = this.cur(); const d = st.drag; const lk = st.lock;
+    const GR = D.grids[st.gid];
+    const left = 10 - this.used(st.inst);
+    const occ = this.occ(st.inst, null);
+    const dragging = !!(d && d.moved && d.px !== null);
+    const spDrag = !!(dragging && d.kind === 'sp');
+    const rowDrag = !!(dragging && d.kind === 'row');
+    const K = this.kinds(st);
+    const KL = spDrag ? this.kinds(st, d.q ? { q: true } : { sp: [d.fx, d.fy] }) : K;
+    const added = {}; this.rowAdded(st).forEach((p) => { added[p[0] + ',' + p[1]] = true; });
+    const busy = st.porter ? this.rowBusy(st) : false;
+    const green = 'rgba(29,106,114,0.42)'; const red = 'rgba(155,44,44,0.42)';
+
+    const cells = []; const spCells = []; const rowCells = []; let hasSp = false;
+    for (let y = 0; y < 10; y += 1) {
+      for (let x = 0; x < 10; x += 1) {
+        const key = x + ',' + y; const k = KL[y][x]; const kk = K[y][x];
+        if (kk === 2) hasSp = true;
+        cells.push({ l: x * 32, t: y * 32, bg: CELL[k].bg, bd: CELL[k].bd, mark: (k === 2 || k === 3) ? '◆' : (k ? '' : '·'), mc: CELL[k].mc, op: (rowDrag && added[key]) ? 0.35 : 1 });
+        if ((kk === 2 || kk === 3) && !occ[key]) {
+          const q = kk === 3; const lifted = spDrag && x === d.fx && y === d.fy;
+          spCells.push({
+            l: x * 32, t: y * 32, op: lifted ? 0.25 : 1, q: q,
+            bd: q ? '#A23B72' : '#1D6A72', bg: q ? '#F6DDEA' : '#DCEBEC', c: q ? '#A23B72' : '#1D6A72', bs: q ? 'dashed' : 'solid',
+            aria: q ? '快手多的特殊效果格（上面的武器冷卻加快 20%），上面沒有物資：可以拖到憶痕裡別的空格' : '特殊效果格（' + GR.sp + '），上面沒有物資：可以拖到憶痕裡別的空格',
+            down: (e) => this.begin(e, { kind: 'sp', fx: x, fy: y, q: q }),
+            click: () => { if (this._block) return; this.note(this.spTip(this.cur(), q)); }
+          });
+        }
+        if (added[key] && kk === 4 && !occ[key]) {
+          const i = x - st.porter[0];
+          rowCells.push({
+            l: x * 32, t: y * 32,
+            aria: '挑夫多的一排' + (busy ? '，上面有東西，要先拿開才能拖' : '，可以拖到別的位置'),
+            down: (e) => this.begin(e, busy ? { kind: 'rowx' } : { kind: 'row', gx: i }),
+            click: () => { if (this._block) return; this.note(this.rowTip()); }
+          });
+        }
+      }
+    }
+
+    const bst = this.bonusState(st);
+    const boardItems = []; const dots = []; let badge = null;
+    st.inst.forEach((x) => {
+      if (x.where !== 'board') return;
+      const it = IT[x.id]; const v = this.shown(st, x); const S = this.shp(x.id, v.r); const bb = this.bbox(S); const gc = GC[it.g];
+      const host = st.oathOn === x.uid;
+      const cand = !!(dragging && d.kind === 'oath' && it.tags.indexOf(c.oath.tag) >= 0);
+      let bdc = host ? '#9A6418' : (cand ? '#1D6A72' : gc.bd);
+      let bs = (cand && !host) ? 'dashed' : 'solid';
+      let w = host ? 3 : 2; let fill = gc.bg;
+      if (v.lock) { bdc = v.bad ? '#9B2C2C' : '#FFFFFF'; bs = 'solid'; w = 3; if (v.bad) fill = '#EBB4B4'; }
+      const set = {}; S.forEach((s) => { set[s[0] + ',' + s[1]] = true; });
+      const ks = S.map((s) => ({
+        l: (s[0] - bb.x0) * 32, t: (s[1] - bb.y0) * 32, bg: fill, bd: bdc, bs: bs,
+        bw: (set[s[0] + ',' + (s[1] - 1)] ? 0 : w) + 'px ' + (set[(s[0] + 1) + ',' + s[1]] ? 0 : w) + 'px ' + (set[s[0] + ',' + (s[1] + 1)] ? 0 : w) + 'px ' + (set[(s[0] - 1) + ',' + s[1]] ? 0 : w) + 'px'
+      }));
+      const lab = this.labelCell(S);
+      const isDragged = !!(dragging && d.kind === 'item' && d.uid === x.uid);
+      boardItems.push({
+        l: (v.x + bb.x0) * 32, t: (v.y + bb.y0) * 32, w: bb.w * 32, h: bb.h * 32, cells: ks,
+        short: it.short, ll: (lab[0] - bb.x0) * 32, lt: (lab[1] - bb.y0) * 32, op: isDragged ? 0.3 : 1,
+        tf: v.lock ? 'scale(1.06)' : 'none', z: v.lock ? 3 : 'auto',
+        fl: v.lock ? 'drop-shadow(0 0 1px rgba(42,36,32,0.9)) drop-shadow(0 4px 8px rgba(42,36,32,0.35))' : 'none',
+        aria: (it.tname || it.name) + '，' + G[it.g] + (host ? '，貼著' + c.oath.name : '') + (v.lock ? (v.bad ? '，選取中，轉到這裡放不下' : '，選取中，點它的一格就以那格為中心轉 90 度') : '') + '，在憶痕裡',
+        down: (e) => { const g = this.grabCell(e, S); this.begin(e, { kind: 'item', from: 'board', uid: x.uid, id: x.id, gx: g.gx, gy: g.gy, r: v.r }); },
+        click: this.showItem(x.id, x.uid, true)
+      });
+      if (host) { let f = S[0]; S.forEach((s) => { if (s[1] * 10 + s[0] > f[1] * 10 + f[0]) f = s; }); badge = { l: (v.x + f[0]) * 32 + 13, t: (v.y + f[1]) * 32 + 13 }; }
+      if (bst[x.uid] && !isDragged) {
+        bst[x.uid].forEach((g, gi) => {
+          g.pts.forEach((p) => {
+            if (p.x < 0 || p.y < 0 || p.x > 9 || p.y > 9) return;
+            let best = S[0]; let bd = 1e9;
+            S.forEach((s) => { const dd = Math.abs(v.x + s[0] - p.x) + Math.abs(v.y + s[1] - p.y); if (dd < bd) { bd = dd; best = s; } });
+            const dx = Math.sign(v.x + best[0] - p.x); const dy = Math.sign(v.y + best[1] - p.y);
+            let ox = dx > 0 ? 21 : 2; let oy = dy > 0 ? 21 : 2;
+            if (dx === 0) ox = dy > 0 ? 2 : 12;
+            dots.push({ l: p.x * 32 + ox, t: p.y * 32 + oy, c: BC[gi], bg: p.ok ? BC[gi] : '#FFFDF8', ok: p.ok });
+          });
+        });
+      }
+    });
+
+    const hl = []; let gi = null; let go = null; let gs = null; let bagOver = false; let listOver = false;
+    if (dragging) {
+      const z = this.zone({ x: d.px, y: d.py }, st);
+      if (d.kind === 'item') {
+        const it = IT[d.id]; const r = d.from === 'board' ? (d.r || 0) : 0; const S = this.shp(d.id, r);
+        const bb = this.bbox(S); const gc = GC[it.g]; const lab = this.labelCell(S);
+        gi = {
+          l: d.px - d.gx * 32 - 16, t: d.py - d.gy * 32 - 16, w: bb.w * 32, h: bb.h * 32, short: it.short,
+          ll: (lab[0] - bb.x0) * 32, lt: (lab[1] - bb.y0) * 32,
+          cells: S.map((s) => ({ l: (s[0] - bb.x0) * 32, t: (s[1] - bb.y0) * 32, bg: gc.bg, bd: gc.bd, bs: 'solid' }))
+        };
+        if (z.type === 'board') {
+          const ax = z.cx - d.gx; const ay = z.cy - d.gy;
+          const ok = (d.from === 'list' ? !this.whyNot(st, d.id) : true) && this.canPlace(this.mem(st), st.inst, d.id, ax, ay, r, this.ignoreFor(st, d.id, d.from === 'list' ? null : d.uid));
+          S.forEach((s) => {
+            const bx = ax + s[0] - bb.x0; const by = ay + s[1] - bb.y0;
+            if (bx >= 0 && by >= 0 && bx < 10 && by < 10) hl.push({ l: bx * 32, t: by * 32, bg: ok ? green : red });
+          });
+        }
+        if (d.from === 'bag' && z.type !== 'bag' && z.type !== 'board') {
+          gi.out = true;
+          gi.otx = it.free ? '送的，放開會回到背包' : '放開＝移出背包';
+          gi.ot = gi.t < 30 ? bb.h * 32 + 4 : -24;
+        }
+        bagOver = z.type === 'bag' && d.from !== 'bag';
+        listOver = z.type === 'list' && d.from !== 'list';
+      } else if (d.kind === 'oath') {
+        go = { l: d.px - 20, t: d.py - 20 };
+        if (z.type === 'board') {
+          const u = occ[z.cx + ',' + z.cy];
+          if (u) {
+            const h = st.inst.find((x) => x.uid === u); const it = IT[h.id];
+            const ok = it.tags.indexOf(c.oath.tag) >= 0;
+            this.shp(h.id, h.r).forEach((s) => hl.push({ l: (h.x + s[0]) * 32, t: (h.y + s[1]) * 32, bg: ok ? green : red }));
+          }
+        }
+      } else if (d.kind === 'sp') {
+        gs = { l: d.px - 16, t: d.py - 16, bd: d.q ? '#A23B72' : '#1D6A72', bg: d.q ? '#F6DDEA' : '#DCEBEC', c: d.q ? '#A23B72' : '#1D6A72', bs: d.q ? 'dashed' : 'solid' };
+        if (z.type === 'board') {
+          const why = this.spWhy(st, d, z.cx, z.cy);
+          if (why !== '') hl.push({ l: z.cx * 32, t: z.cy * 32, bg: why ? red : green });
+        }
+      } else if (d.kind === 'row' && st.porter) {
+        const W = this.rowW(st.gid).w; const rc = [];
+        for (let i = 0; i < W; i += 1) rc.push({ l: i * 32, t: 0, bg: CELL[4].bg, bd: '#B4572E', bs: 'dashed' });
+        gi = { l: d.px - d.gx * 32 - 16, t: d.py - 16, w: W * 32, h: 32, short: '挑夫', ll: Math.floor((W - 1) / 2) * 32, lt: 0, cells: rc };
+        if (z.type === 'board') {
+          const nx = z.cx - d.gx; const ny = z.cy;
+          if (!(nx === st.porter[0] && ny === st.porter[1])) {
+            const ok = !this.rowWhy(st.gid, nx, ny);
+            for (let i = 0; i < W; i += 1) { const bx = nx + i; if (bx >= 0 && bx < 10) hl.push({ l: bx * 32, t: ny * 32, bg: ok ? green : red }); }
+          }
+        }
+      }
+    }
+
+    const bagList = st.inst.filter((x) => x.where === 'bag');
+    const bagItems = bagList.map((x) => {
+      const it = IT[x.id]; const gc = GC[it.g];
+      const isDragged = !!(dragging && d.kind === 'item' && d.uid === x.uid);
+      return {
+        short: it.short, bg: gc.bg, bd: gc.bd, op: isDragged ? 0.3 : 1,
+        aria: (it.tname || it.name) + '，' + G[it.g] + '，在背包裡',
+        down: (e) => this.begin(e, { kind: 'item', from: 'bag', uid: x.uid, id: x.id, gx: 0, gy: 0 }),
+        click: this.showItem(x.id, x.uid, false),
+        ctx: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+      };
+    });
+
+    const costs = [];
+    c.pool.forEach((id) => { const k = IT[id].cost; if (costs.indexOf(k) < 0) costs.push(k); });
+    costs.sort((a, b) => a - b);
+    const groups = [{ label: '免費・送的', lbg: '#1D6A72', tiles: [this.tile(st, c.free, left)] }];
+    costs.forEach((k) => { groups.push({ label: k + ' 點', lbg: '#2A2420', tiles: c.pool.filter((id) => IT[id].cost === k).map((id) => this.tile(st, id, left)) }); });
+    groups.push({ label: IT[c.ex].cost + ' 點・專屬', lbg: '#7A4510', tiles: [this.tile(st, c.ex, left)] });
+
+    const host = st.oathOn ? st.inst.find((x) => x.uid === st.oathOn) : null;
+    const hg = host ? IT[host.id].g : -1;
+    const hostName = host ? (IT[host.id].tname || IT[host.id].name) : '';
+    const oathCols = G.map((g, i) => ({ g: g, k: c.oath.kill[i] + '%', v: c.oath.vals[i], bg: i === hg ? '#FBEBD0' : 'transparent', hbg: i === hg ? '#F3D9A4' : '#EFE7D8', fw: i === hg ? '700' : '400' }));
+
+    const det = st.detail;
+    let dName = ''; let dGrade = ''; let dGbg = '#FFFDF8'; let dGbd = '#CBBFAE'; let dCost = ''; let dTags = ''; let dFx = ''; let dWhere = ''; let dMatch = false; let dMatchText = '';
+    let dBonus = []; let dLock = false; let dLockText = ''; let dLockC = '#1D6A72';
+    if (det && det.kind === 'item' && IT[det.id]) {
+      const it = IT[det.id];
+      dName = it.name; dGrade = G[it.g]; dGbg = GC[it.g].bg; dGbd = GC[it.g].bd;
+      dCost = it.free ? '免費・送的' : it.cost + ' 點';
+      dTags = it.tags.length ? it.tags.join('、') : '—（還沒定）'; dFx = it.fx;
+      const one = det.uid ? st.inst.find((x) => x.uid === det.uid) : st.inst.find((x) => x.id === det.id);
+      dWhere = one ? (one.where === 'board' ? '在憶痕裡：戰鬥中會生效' : ('在背包裡：會帶，但不裝備' + (it.free ? '' : '。拖出背包或按右鍵＝不帶'))) : '這次沒帶';
+      dMatch = it.tags.indexOf(c.oath.tag) >= 0;
+      dMatchText = '帶「' + c.oath.tag + '」：能貼' + c.oath.name + '（' + G[it.g] + '是斬殺 ' + c.oath.kill[it.g] + '%）';
+      if (it.bonus) {
+        const bs = (one && one.where === 'board') ? bst[one.uid] : null;
+        dBonus = it.bonus.map((g, i) => {
+          const b = bs ? bs[i] : null;
+          const by = (b && b.by) ? st.inst.find((q) => q.uid === b.by) : null;
+          const status = !b ? '放進憶痕才算' : (b.ok ? '成立（' + (IT[by.id].tname || IT[by.id].name) + '）' : '還沒成立');
+          return { c: BC[i], bg: (b && b.ok) ? BC[i] : '#FFFDF8', text: '加成點（' + g.tag + '）：' + g.fx + '・' + status };
+        });
+      }
+      if (lk && det.uid === lk.uid) {
+        dLock = true;
+        dLockText = lk.bad ? '紅色＝轉到這裡放不下（只有你看得到）：再點一次繼續轉、拖到空位，或點別處復原' : '選取中：點它的一格＝以那格為中心順時針轉 90 度；拖＝移動；點別處＝放開';
+        dLockC = lk.bad ? '#9B2C2C' : '#1D6A72';
+      }
+    }
+    const kind = det ? det.kind : '';
+    const tabBagOn = L === 'B' && st.tab === 'bag';
+
+    const gridOpts = D.gridOrder.map((gid) => {
+      const g = D.grids[gid]; const now = gid === st.gid;
+      let cnt = 0; let sp = 0; const mini = [];
+      g.rows.forEach((r, ry) => {
+        for (let rx = 0; rx < r.length; rx += 1) {
+          const ch = r.charAt(rx);
+          if (ch === '.') continue;
+          cnt += 1; if (ch === '*') sp += 1;
+          mini.push({ l: rx * 7, t: ry * 7, bg: ch === '*' ? '#1D6A72' : '#FBF6EC', bd: ch === '*' ? '#1D6A72' : '#8C7F6E' });
+        }
+      });
+      const desc = g.rows[0].length + '×' + g.rows.length + '・' + cnt + ' 格・' + (sp ? '◆ ' + sp + ' 格：' + g.sp : '沒有特殊效果格');
+      return {
+        name: g.name, lv: g.lv, now: now ? '使用中' : '', desc: desc, mini: mini, iw: g.rows[0].length * 7, ih: g.rows.length * 7,
+        bd: now ? '#1D6A72' : '#D9CFBF', bg: now ? '#EEF5F5' : '#FFFDF8', pressed: now ? 'true' : 'false',
+        aria: g.name + ' Lv' + g.lv + '，' + desc + (now ? '，使用中' : '，換成這個會清空憶痕'),
+        pick: () => this.switchGrid(gid)
+      };
+    });
+
+    return {
+      onDown: () => this.rootDown(),
+      onMove: (e) => this.move(e),
+      onUp: (e) => this.up(e),
+      onLeave: () => this.leave(),
+      sheetDown: () => { this._took = true; },
+      goBack: () => this.note('草圖沒畫角色資訊頁：這裡會回到編輯角色資訊'),
+      pickGrid: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'grid') ? null : { kind: 'grid' }, msg: null, lock: null }); },
+      closePicker: () => this.put({ detail: null }),
+      ready: () => this.note('整理好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改'),
+      reset: () => { this.setState(Object.assign(this.initial(false), { msg: '回到預設的憶痕、挑法和擺法（之後進房間，會照上次出發的樣子）' })); this.later(); },
+      closeDetail: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.back) ? { kind: dt.back } : null, lock: null }); },
+      closeAria: (det && det.back) ? '回到背包' : '關閉',
+      openBag: () => this.put({ detail: { kind: 'bag' }, lock: null }),
+      tabPool: () => this.put({ tab: 'pool', lock: null }),
+      tabBag: () => this.put({ tab: 'bag', lock: null }),
+      layA: L === 'A', layB: L === 'B', layC: L === 'C', notB: L !== 'B',
+      listTop: geo.listTop, listH: geo.listH, sheetTop: geo.sheetTop, sheetH: geo.sheetH,
+      showPool: !tabBagOn, showBagTab: tabBagOn,
+      showPoolHint: L !== 'C' && !tabBagOn,
+      poolHint: L === 'A' ? '背包在上面角色那一排右邊：物資拖到背包按鈕上就放進背包，按一下打開看裡面。' : '拖回這裡＝不帶；拖到上面的「背包」分頁＝放進背包。',
+      tabPoolSel: tabBagOn ? 'false' : 'true', tabBagSel: tabBagOn ? 'true' : 'false',
+      tpBd: tabBagOn ? 'transparent' : '#1D6A72', tpFw: tabBagOn ? '500' : '700', tpC: tabBagOn ? '#5E544B' : '#2A2420',
+      tbBd: tabBagOn ? '#1D6A72' : 'transparent', tbFw: tabBagOn ? '700' : '500', tbC: tabBagOn ? '#2A2420' : '#5E544B', tbBg: bagOver ? '#DCEBEC' : 'transparent',
+      left: left, ptsBg: left === 0 ? '#7A4510' : '#1D6A72',
+      init: c.init, charName: c.name, seat: c.seat, trait: c.trait,
+      hasTraits: T.length > 0, noTraits: T.length === 0, hasQuick: T.indexOf('quick') >= 0, hasPorter: T.indexOf('porter') >= 0,
+      traitsText: T.map((t) => (t === 'quick' ? '快手' : '挑夫')).join('、'), crLh: T.length ? '1.25' : '1.35',
+      gridName: GR.name, gridLv: GR.lv, spText: GR.sp || '沒有',
+      gridAria: '憶痕：' + GR.name + ' Lv' + GR.lv + '。按一下換成帳號擁有的其他憶痕，換了會清空憶痕',
+      pickExp: kind === 'grid' ? 'true' : 'false', gbBg: kind === 'grid' ? '#DCEBEC' : '#FFFDF8',
+      capR: hasSp ? '空著的 ◆ 可以拖到別格' : '點點是 10×10 的板子',
+      isMage: this.who() === 'mage', isWarrior: this.who() === 'warrior',
+      oathAria: c.oath.name + '：' + (host ? '貼在' + hostName : '還沒貼') + '。拖到憶痕裡帶「' + c.oath.tag + '」的物資上，點一下看效果',
+      oathDown: (e) => this.begin(e, { kind: 'oath', from: 'slot' }),
+      oathClick: () => { if (this._block) return; this.put({ detail: { kind: 'oath' }, lock: null }); },
+      oathOp: (dragging && d.kind === 'oath') ? 0.4 : 1,
+      oathC1: host ? '#7A4510' : '#9B2C2C',
+      oathL1: host ? '貼在' + hostName + '・' + G[hg] : '還沒貼，不會生效',
+      oathL2: host ? '斬殺 ' + c.oath.kill[hg] + '%・' + c.oath.fxName + ' ' + c.oath.vals[hg] : '拖到帶「' + c.oath.tag + '」的物資上',
+      cells: cells, rowCells: rowCells, spCells: spCells, boardItems: boardItems, dots: dots, hl: hl,
+      hasBadge: !!badge, badgeL: badge ? badge.l : 0, badgeT: badge ? badge.t : 0,
+      badgeAria: c.oath.name + '，貼在' + hostName + '，可以拖到別的物資上',
+      badgeDown: (e) => this.begin(e, { kind: 'oath', from: 'host' }),
+      bagItems: bagItems, bagCount: bagList.length, bagEmpty: bagList.length === 0,
+      bagBtnAria: '背包，' + bagList.length + ' 件。把物資拖到這裡放進背包，按一下打開',
+      bagBtnBg: bagOver ? '#DCEBEC' : '#FFFDF8',
+      bagBs: bagOver ? 'solid' : 'dashed', bagBd: bagOver ? '#1D6A72' : '#8C7F6E', bagBg: bagOver ? '#DCEBEC' : '#F7F1E6',
+      listBg: listOver ? '#D6CBB8' : '#E4DACA',
+      groups: groups,
+      showDetail: !!det && kind !== 'grid', dOath: kind === 'oath', dItem: kind === 'item', dBag: kind === 'bag',
+      sheetAria: kind === 'oath' ? '誓約說明' : (kind === 'bag' ? '背包' : '物資說明'),
+      oathName: c.oath.name, oathTag: c.oath.tag, fxName: c.oath.fxName, oathCols: oathCols,
+      oathNow: host ? '現在：貼在' + hostName + '（' + G[hg] + '），' + this.fxNow(hg) : '現在：還沒貼，拖到憶痕裡帶「' + c.oath.tag + '」的物資上才會生效',
+      dName: dName, dGrade: dGrade, dGbg: dGbg, dGbd: dGbd, dCost: dCost, dTags: dTags, dFx: dFx, dWhere: dWhere, dMatch: dMatch, dMatchText: dMatchText,
+      dBonus: dBonus, dLock: dLock, dLockText: dLockText, dLockC: dLockC, dShowWhere: !dLock,
+      showPicker: kind === 'grid', gridOpts: gridOpts,
+      hasMsg: !!st.msg, msg: st.msg || '',
+      ghostItem: !!gi, gi: gi ? Object.assign({ out: false, ot: 0, otx: '' }, gi) : { l: 0, t: 0, w: 0, h: 0, short: '', ll: 0, lt: 0, cells: [], out: false, ot: 0, otx: '' },
+      ghostOath: !!go, go: go || { l: 0, t: 0 },
+      ghostSp: !!gs, gs: gs || { l: 0, t: 0, bd: '#1D6A72', bg: '#DCEBEC', c: '#1D6A72', bs: 'solid' }
+    };
+  }
+}
+  var phone = document.getElementById('phone');
+  var frame = document.getElementById('frame');
+  var app = window.MiniDC.Mount(phone, document.getElementById('tpl').content, null);
+  var q = new URLSearchParams(location.search);
+  var cfg = { who: q.get('who') === 'warrior' ? 'warrior' : 'mage', bag: ['A', 'B', 'C'].indexOf(q.get('bag')) >= 0 ? q.get('bag') : 'C', traits: q.get('traits') === '1' ? '1' : '0' };
+  var saved = {};
+  function key(who, traits) { return who + '|' + traits; }
+  function make(who, bag, traits) {
+    class Live extends Component {
+      who() { return who; }
+      lay() { return bag; }
+      openFirst() { return null; }
+      traits() { return traits === '1' ? ['quick', 'porter'] : []; }
+    }
+    return new Live();
+  }
+  function go() {
+    var old = app.get();
+    if (old && old.state && old.state.ok) saved[key(old.who(), old.traits().length ? '1' : '0')] = old.state;
+    var c = make(cfg.who, cfg.bag, cfg.traits);
+    var prev = saved[key(cfg.who, cfg.traits)];
+    if (prev) c.state = Object.assign({}, prev, { drag: null, lock: null, detail: null, msg: null, tab: 'pool' });
+    app.use(c);
+    document.querySelectorAll('[data-bag]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-bag') === cfg.bag)); });
+    document.querySelectorAll('[data-who]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-who') === cfg.who)); });
+    document.querySelectorAll('[data-traits]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-traits') === cfg.traits)); });
+  }
+  document.querySelectorAll('[data-bag]').forEach(function (b) { b.addEventListener('click', function () { cfg.bag = b.getAttribute('data-bag'); go(); }); });
+  document.querySelectorAll('[data-who]').forEach(function (b) { b.addEventListener('click', function () { cfg.who = b.getAttribute('data-who'); go(); }); });
+  document.querySelectorAll('[data-traits]').forEach(function (b) { b.addEventListener('click', function () { cfg.traits = b.getAttribute('data-traits'); go(); }); });
+  function fit() {
+    var bar = document.querySelector('.bar');
+    var note = document.querySelector('.note');
+    var h = window.innerHeight - bar.offsetHeight - note.offsetHeight - 42;
+    var vw = document.documentElement.clientWidth;
+    var w = vw - 16;
+    var s = vw < 560 ? Math.min(1.2, w / 390) : Math.max(0.5, Math.min(1.2, w / 390, h / 844));
+    frame.style.width = Math.round(390 * s) + 'px';
+    frame.style.height = Math.round(844 * s) + 'px';
+    phone.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+  go();
+})();
+</script>
+</body>
+</html>

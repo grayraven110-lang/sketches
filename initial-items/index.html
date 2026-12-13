@@ -41,7 +41,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 <div class="seg"><span id="who-label">角色</span><div role="group" aria-labelledby="who-label">
 <button type="button" data-who="mage" aria-pressed="true">術士</button>
-<button type="button" data-who="warrior" aria-pressed="false">戰士</button>
+<button type="button" data-who="warrior" aria-pressed="false">巨劍士</button>
 </div></div>
 <div class="seg"><span id="tr-label">普通特質</span><div role="group" aria-labelledby="tr-label">
 <button type="button" data-traits="0" aria-pressed="true">沒有</button>
@@ -49,7 +49,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"></div></div>
-<p class="note">物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
+<p class="note">物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上，沒貼就按「完成」會提醒一次。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
 </div>
 <template id="tpl">
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420;user-select:none;-webkit-user-select:none" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" onPointerCancel="{{onLeave}}">
@@ -219,7 +219,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <sc-for list="{{oathCols}}" as="o" hint-placeholder-count="5"><span style="padding:2px 0;text-align:center;background:{{o.bg}};font-weight:{{o.fw}}">{{o.v}}</span></sc-for>
 </div>
 <p style="margin:0;font-size:12px;font-weight:700;color:{{oathC1}}">{{oathNow}}</p>
-<p style="margin:0;font-size:11px;line-height:1.5;color:#5E544B">不會自動貼，要自己拖上去。貼著的物資離開憶痕，誓約就回到上面那一排；局內拿到的也放那一排，拿到時決定給誰。數字都是舉例</p>
+<p style="margin:0;font-size:11px;line-height:1.5;color:#5E544B">不會自動貼，要自己拖上去；隨時可以拆下來改貼，品級比較低的也行。貼著的物資離開憶痕，誓約就回到上面那一排；局內的誓約由劇本事件給，也放這一排，事件結束時決定給誰。數字都是舉例</p>
 </sc-if>
 <sc-if value="{{dItem}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;align-items:center;gap:8px;padding-right:40px">
@@ -262,7 +262,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <span style="display:flex;flex-direction:column;line-height:1.4;flex:1;min-width:0"><span style="font-size:13px;font-weight:700">{{g.name}} Lv{{g.lv}}<span style="font-size:11px;color:#1D6A72;margin-left:6px">{{g.now}}</span></span><span style="font-size:11px;color:#5E544B">{{g.desc}}</span></span>
 </button>
 </sc-for>
-<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5">大小、形狀、效果都是舉例；按「回到預設」換回原本的憶痕。</p>
+<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5">大小、形狀、效果都是舉例；按「重設」換回原本的憶痕。</p>
 </section>
 </sc-if>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}">
@@ -273,7 +273,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <div style="position:absolute;left:0;top:772px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#2A2420">
 <button type="button" onClick="{{goBack}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">角色資訊</button>
 <button type="button" onClick="{{ready}}" style="flex:1;height:48px;border-radius:10px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">完成</button>
-<button type="button" onClick="{{reset}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">回到預設</button>
+<button type="button" onClick="{{reset}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">重設</button>
 </div>
 <sc-if value="{{ghostItem}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position:absolute;left:{{gi.l}}px;top:{{gi.t}}px;width:{{gi.w}}px;height:{{gi.h}}px;pointer-events:none;opacity:0.85;transform:{{gi.tf}};transform-origin:100% 100%">
@@ -487,7 +487,7 @@ class Component extends DCLogic {
     const SQ = (w, h) => { const a = []; for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) a.push([x, y]); return a; };
     const items = {
       staff: { name: '法杖', short: '法杖', g: 0, tags: ['武器', '近戰', '觸媒'], cost: 0, max: 1, shape: V(3), free: true, fx: '每 3 秒造成 20 物理傷害；攻擊時觸發「術式」效果。', bonus: [{ tag: '術式', pts: [[0, -1], [-1, 0], [1, 0]], fx: '法杖攻擊時觸發蓋到的術式' }] },
-      sword: { name: '長劍', short: '長劍', g: 0, tags: ['武器', '近戰', '劍'], cost: 0, max: 1, shape: V(3), free: true, fx: '每 2 秒造成 13 物理傷害。標籤和形狀還沒定，先當成劍、1×3。' },
+      hammer: { name: '重錘（暫稱）', tname: '重錘', short: '重錘', g: 0, tags: ['武器', '近戰', '重型'], cost: 0, max: 1, shape: V(3), free: true, fx: '巨劍士的誓約配的免費物資，舉例用的新物資：物資清單裡還沒有普通的重型物資，要配哪件還沒定。效果、形狀都還沒定，先畫 1×3。' },
       water: { name: '礦泉水', short: '水', g: 0, tags: [], cost: 1, max: 3, shape: [[0, 0]], fx: '每 5 秒獲得 10 點體力。形狀還沒定，先畫 1 格。' },
       greenherb: { name: '綠色草藥', short: '綠草', g: 0, tags: ['素材'], cost: 1, max: 1, shape: [[0, 0]], fx: '每 4 秒恢復 20 體力。' },
       redherb: { name: '紅色草藥', short: '紅草', g: 0, tags: ['素材'], cost: 2, max: 1, shape: [[0, 0]], fx: '每 4 秒恢復 10 體力；戰鬥外使用：恢復 1 生命。' },
@@ -500,9 +500,9 @@ class Component extends DCLogic {
       towershield: { name: '塔盾', short: '塔盾', g: 2, tags: ['防具', '重型'], cost: 5, max: 1, shape: SQ(2, 3), fx: '受到的物理傷害減少 20%、遠程傷害減少 10%；戰鬥開始時獲得 100 物理護甲。' },
       windscar: { name: '風之傷', short: '風傷', g: 3, tags: ['武器', '近戰', '劍'], cost: 7, max: 1, shape: [[0, 0], [0, 1], [1, 1], [2, 1], [0, 2], [0, 3], [2, 3], [2, 4]], fx: '每 1 秒造成 15 魔法傷害；攻擊時 20% 機率攻擊次數變兩倍。' },
       starbook: { name: '星海之書（暫稱）', tname: '星海之書', short: '星海', g: 4, tags: ['觸媒'], cost: 8, max: 1, shape: SQ(2, 2), exclusive: true, fx: '術士的專屬傳說物資：星數或突破次數夠才帶得了。效果、形狀都還沒定。' },
-      unbending: { name: '不屈之劍（暫稱）', tname: '不屈之劍', short: '不屈', g: 4, tags: ['武器', '近戰', '劍'], cost: 8, max: 1, shape: V(4), exclusive: true, fx: '戰士的專屬傳說物資：星數或突破次數夠才帶得了。效果、形狀都還沒定。' }
+      unbending: { name: '不屈之劍（暫稱）', tname: '不屈之劍', short: '不屈', g: 4, tags: ['武器', '近戰', '劍', '重型'], cost: 8, max: 1, shape: V(4), exclusive: true, fx: '巨劍士的專屬傳說物資：星數或突破次數夠才帶得了。效果、形狀都還沒定。' }
     };
-    const pool = ['staff', 'sword', 'water', 'greenherb', 'redherb', 'poison', 'robe', 'gloves', 'ironshield', 'greatsword', 'boulder', 'towershield', 'windscar'];
+    const pool = ['staff', 'hammer', 'water', 'greenherb', 'redherb', 'poison', 'robe', 'gloves', 'ironshield', 'greatsword', 'boulder', 'towershield', 'windscar'];
     const grids = {
       nameless: { name: '無名憶痕', lv: 1, rows: ['.####.', '######', '##**##', '######', '######'], sp: '冷卻加快 10%' },
       warrior: { name: '戰士憶痕', lv: 1, rows: ['.###.', '#####', '#*#*#', '#####', '#####'], sp: '武器傷害 +20%' },
@@ -518,8 +518,8 @@ class Component extends DCLogic {
         preset: { board: [['water', 7, 6]], bag: ['water'] }
       },
       warrior: {
-        name: '戰士', seat: 'P2', trait: '戰士（假設）', init: '戰', gridId: 'warrior',
-        oath: { name: '戰士的誓約', tag: '劍', kill: [1, 2, 3, 4, 5], fxName: '物理抗性', vals: ['+3%', '+5%', '+8%', '+12%', '+16%'], pre: '物理抗性 ', post: '' },
+        name: '巨劍士', seat: 'P2', trait: '巨劍士', init: '巨', gridId: 'warrior',
+        oath: { name: '巨劍士的誓約', tag: '重型', kill: [1, 2, 3, 4, 5], fxName: '增傷', vals: ['+3%', '+5%', '+8%', '+12%', '+16%'], pre: '造成的傷害 ', post: '' },
         ex: 'unbending', exOpen: true, stars: '5／5', pool: pool,
         preset: { board: [['water', 6, 6]], bag: ['water'] }
       }
@@ -738,7 +738,7 @@ class Component extends DCLogic {
     c.preset.board.forEach((p) => { inst.push({ uid: 'u' + n, id: p[0], where: 'board', x: p[1], y: p[2], r: 0 }); n += 1; });
     c.preset.bag.forEach((id) => { inst.push({ uid: 'u' + n, id: id, where: 'bag' }); n += 1; });
     // 12/13: the oath never sticks by itself, so it starts in its row
-    const st = { ok: true, gid: gid, sps: this.spsOf(gid), quick: null, porter: null, inst: inst, oathOn: null, n: n, drag: null, lock: null, msg: null, tab: 'pool', detail: (first && this.openFirst() === 'oath') ? { kind: 'oath' } : null };
+    const st = { ok: true, gid: gid, sps: this.spsOf(gid), quick: null, porter: null, inst: inst, oathOn: null, warned: false, n: n, drag: null, lock: null, msg: null, tab: 'pool', detail: (first && this.openFirst() === 'oath') ? { kind: 'oath' } : null };
     return this.setTraitCells(st);
   }
 
@@ -1309,8 +1309,13 @@ class Component extends DCLogic {
       goBack: () => this.note('草圖沒畫角色資訊頁：這裡會回到編輯角色資訊'),
       pickGrid: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'grid') ? null : { kind: 'grid' }, msg: null, lock: null }); },
       closePicker: () => this.put({ detail: null }),
-      ready: () => this.note('整理好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改'),
-      reset: () => { this.setState(Object.assign(this.initial(false), { msg: '回到預設的憶痕、挑法和擺法（之後進房間，會照上次出發的樣子）' })); this.later(); },
+      // 12/14 第 36 題: 完成 with the oath not stuck reminds once; pressing again goes on
+      ready: () => {
+        const st = this.cur(); const o = this.db().c.oath;
+        if (!st.oathOn && !st.warned) { this.put({ warned: true, msg: o.name + '還沒貼，這一局不會生效：要生效就拖到帶「' + o.tag + '」的物資上；不貼也行，再按一次「完成」' }); this.later(); return; }
+        this.note('整理好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改');
+      },
+      reset: () => { this.setState(Object.assign(this.initial(false), { msg: '重設了：回到預設的憶痕、挑法和擺法（之後進房間，會照上次出發的樣子）' })); this.later(); },
       closeDetail: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.back) ? { kind: dt.back } : null, lock: null }); },
       closeAria: (det && det.back) ? '回到背包' : '關閉',
       openBag: () => this.put({ detail: { kind: 'bag' }, lock: null }),

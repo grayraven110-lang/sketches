@@ -26,7 +26,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 .frame{position:relative;flex-shrink:0}
 .phone{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(42,36,32,0.28);-webkit-touch-callout:none}
 .note{margin:0;max-width:560px;font-size:12px;line-height:1.6;color:#5E544B;text-align:center}
-@media (max-width:560px){.bar h1,.seg>span,.seg .lg{display:none}.seg button{padding:0 10px}}
+@media (max-width:720px){.bar h1,.seg>span,.seg .lg{display:none}.seg button{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -37,6 +37,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <button type="button" data-bag="C" aria-pressed="true">方案 C<span class="lg">：憶痕下面一條</span></button>
 <button type="button" data-bag="B" aria-pressed="false">方案 B<span class="lg">：背包分頁</span></button>
 <button type="button" data-bag="A" aria-pressed="false">方案 A<span class="lg">：角色那排的按鈕</span></button>
+<button type="button" data-bag="D" aria-pressed="false">方案 D<span class="lg">：分頁那排的圖示</span></button>
 </div></div>
 <div class="seg"><span id="who-label">角色</span><div role="group" aria-labelledby="who-label">
 <button type="button" data-who="mage" aria-pressed="true">術士</button>
@@ -48,7 +49,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"></div></div>
-<p class="note">物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
+<p class="note">物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
 </div>
 <template id="tpl">
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420;user-select:none;-webkit-user-select:none" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" onPointerCancel="{{onLeave}}">
@@ -144,10 +145,21 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div>
 </sc-if>
 <div style="position:absolute;left:0;top:{{listTop}}px;width:390px;height:{{listH}}px;box-sizing:border-box;background:{{listBg}};border-top:1px solid #CBBFAE">
-<sc-if value="{{notB}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{showHdr}}" hint-placeholder-val="{{ true }}">
 <div style="height:28px;box-sizing:border-box;padding:7px 12px 0;display:flex;justify-content:space-between;font-size:12px">
 <span style="font-weight:700">初始物資池・照點數分</span>
 <span style="color:#5E544B">拖回這裡＝不帶</span>
+</div>
+</sc-if>
+<sc-if value="{{layD}}" hint-placeholder-val="{{ false }}">
+<div style="height:52px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:12px">
+<span style="font-weight:700">初始物資池・照點數分</span>
+<span style="color:#5E544B">拖回這裡＝不帶</span>
+<button type="button" aria-label="{{bagIconAria}}" aria-expanded="{{bagIconExp}}" onClick="{{toggleBag}}" style="position:relative;margin-left:auto;width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:10px;border:2px solid {{bagIconBd}};background:{{bagIconBg}};color:#2A2420;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<sc-if value="{{bagIconShut}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M9 6V5a3 3 0 0 1 6 0v1"></path><path d="M8 14h8v4H8z"></path></svg></sc-if>
+<sc-if value="{{bagIconOpen}}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path><ellipse cx="12" cy="12" rx="7" ry="2" fill="currentColor" fill-opacity="0.35"></ellipse><path d="M17.6 10.6 20.6 5a1.6 1.6 0 0 0-.9-2.2l-5.6-2a1.6 1.6 0 0 0-2 .9L9.8 8.4"></path><path d="M16.3 3.7l1.1-2.4"></path><path d="M8 15.5h8v3H8z"></path></svg></sc-if>
+<span aria-hidden="true" style="position:absolute;right:-7px;top:-5px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:999px;background:#2A2420;color:#FFFFFF;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{bagCount}}</span>
+</button>
 </div>
 </sc-if>
 <sc-if value="{{layB}}" hint-placeholder-val="{{ false }}">
@@ -207,7 +219,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <sc-for list="{{oathCols}}" as="o" hint-placeholder-count="5"><span style="padding:2px 0;text-align:center;background:{{o.bg}};font-weight:{{o.fw}}">{{o.v}}</span></sc-for>
 </div>
 <p style="margin:0;font-size:12px;font-weight:700;color:{{oathC1}}">{{oathNow}}</p>
-<p style="margin:0;font-size:11px;line-height:1.5;color:#5E544B">誓約跟著角色：貼著的物資離開憶痕，誓約就回到上面那一排。局內拿到的也放那一排，拿到時決定給誰。數字都是舉例</p>
+<p style="margin:0;font-size:11px;line-height:1.5;color:#5E544B">不會自動貼，要自己拖上去。貼著的物資離開憶痕，誓約就回到上面那一排；局內拿到的也放那一排，拿到時決定給誰。數字都是舉例</p>
 </sc-if>
 <sc-if value="{{dItem}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;align-items:center;gap:8px;padding-right:40px">
@@ -264,7 +276,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <button type="button" onClick="{{reset}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">回到預設</button>
 </div>
 <sc-if value="{{ghostItem}}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position:absolute;left:{{gi.l}}px;top:{{gi.t}}px;width:{{gi.w}}px;height:{{gi.h}}px;pointer-events:none;opacity:0.85">
+<div aria-hidden="true" style="position:absolute;left:{{gi.l}}px;top:{{gi.t}}px;width:{{gi.w}}px;height:{{gi.h}}px;pointer-events:none;opacity:0.85;transform:{{gi.tf}};transform-origin:100% 100%">
 <sc-for list="{{gi.cells}}" as="k" hint-placeholder-count="1">
 <div style="position:absolute;left:{{k.l}}px;top:{{k.t}}px;width:32px;height:32px;box-sizing:border-box;background:{{k.bg}};border:2px {{k.bs}} {{k.bd}}"></div>
 </sc-for>
@@ -488,9 +500,9 @@ class Component extends DCLogic {
       towershield: { name: '塔盾', short: '塔盾', g: 2, tags: ['防具', '重型'], cost: 5, max: 1, shape: SQ(2, 3), fx: '受到的物理傷害減少 20%、遠程傷害減少 10%；戰鬥開始時獲得 100 物理護甲。' },
       windscar: { name: '風之傷', short: '風傷', g: 3, tags: ['武器', '近戰', '劍'], cost: 7, max: 1, shape: [[0, 0], [0, 1], [1, 1], [2, 1], [0, 2], [0, 3], [2, 3], [2, 4]], fx: '每 1 秒造成 15 魔法傷害；攻擊時 20% 機率攻擊次數變兩倍。' },
       starbook: { name: '星海之書（暫稱）', tname: '星海之書', short: '星海', g: 4, tags: ['觸媒'], cost: 8, max: 1, shape: SQ(2, 2), exclusive: true, fx: '術士的專屬傳說物資：星數或突破次數夠才帶得了。效果、形狀都還沒定。' },
-      unbending: { name: '不屈之劍（暫稱）', tname: '不屈之劍', short: '不屈', g: 4, tags: ['武器', '近戰', '劍'], cost: 8, max: 1, shape: V(4), exclusive: true, fx: '戰士的專屬傳說物資：星數或突破次數夠才帶得了，放進憶痕時誓約自動貼上。效果、形狀都還沒定。' }
+      unbending: { name: '不屈之劍（暫稱）', tname: '不屈之劍', short: '不屈', g: 4, tags: ['武器', '近戰', '劍'], cost: 8, max: 1, shape: V(4), exclusive: true, fx: '戰士的專屬傳說物資：星數或突破次數夠才帶得了。效果、形狀都還沒定。' }
     };
-    const pool = ['water', 'greenherb', 'redherb', 'poison', 'robe', 'gloves', 'ironshield', 'greatsword', 'boulder', 'towershield', 'windscar'];
+    const pool = ['staff', 'sword', 'water', 'greenherb', 'redherb', 'poison', 'robe', 'gloves', 'ironshield', 'greatsword', 'boulder', 'towershield', 'windscar'];
     const grids = {
       nameless: { name: '無名憶痕', lv: 1, rows: ['.####.', '######', '##**##', '######', '######'], sp: '冷卻加快 10%' },
       warrior: { name: '戰士憶痕', lv: 1, rows: ['.###.', '#####', '#*#*#', '#####', '#####'], sp: '武器傷害 +20%' },
@@ -502,14 +514,14 @@ class Component extends DCLogic {
       mage: {
         name: '術士', seat: 'P1', trait: '術士', init: '術', gridId: 'nameless',
         oath: { name: '術士的誓約', tag: '觸媒', kill: [1, 2, 3, 4, 5], fxName: '灼燒', vals: ['2 層', '4 層', '6 層', '8 層', '10 層'], pre: '開戰給敵人 ', post: '灼燒' },
-        free: 'staff', ex: 'starbook', exOpen: false, stars: '3／5', pool: pool,
-        preset: { board: [['staff', 4, 2], ['robe', 5, 2], ['poison', 6, 4]], bag: ['water'], oath: 'staff' }
+        ex: 'starbook', exOpen: true, stars: '5／5', pool: pool,
+        preset: { board: [['water', 7, 6]], bag: ['water'] }
       },
       warrior: {
         name: '戰士', seat: 'P2', trait: '戰士（假設）', init: '戰', gridId: 'warrior',
         oath: { name: '戰士的誓約', tag: '劍', kill: [1, 2, 3, 4, 5], fxName: '物理抗性', vals: ['+3%', '+5%', '+8%', '+12%', '+16%'], pre: '物理抗性 ', post: '' },
-        free: 'sword', ex: 'unbending', exOpen: true, stars: '5／5', pool: pool,
-        preset: { board: [['sword', 3, 2], ['water', 6, 6]], bag: ['water'], oath: 'sword' }
+        ex: 'unbending', exOpen: true, stars: '5／5', pool: pool,
+        preset: { board: [['water', 6, 6]], bag: ['water'] }
       }
     };
     const G = ['普通', '稀有', '高級', '史詩', '傳說'];
@@ -617,9 +629,12 @@ class Component extends DCLogic {
     return this.rowAdded(st).some((p) => o[p[0] + ',' + p[1]] || K[p[1]][p[0]] === 2 || K[p[1]][p[0]] === 3);
   }
 
+  // D (12/13): the list starts where B's does, with a 52px row on top that holds the bag icon; sheets open under that row so the icon stays in reach
   geo() {
-    const top = this.lay() === 'C' ? 574 : 512;
-    return { listTop: top, listH: 772 - top, sheetTop: top + 4, sheetH: 772 - top - 8 };
+    const L = this.lay();
+    const top = L === 'C' ? 574 : 512;
+    const sTop = L === 'D' ? 566 : top + 4;
+    return { listTop: top, listH: 772 - top, sheetTop: sTop, sheetH: 772 - sTop - 4 };
   }
 
   // ---- shapes, turning (clockwise: x,y -> -y,x) and 加成點 ----
@@ -710,21 +725,20 @@ class Component extends DCLogic {
     return out;
   }
 
-  ignoreFor(st, id, uid) {
-    const c = this.db().c; const ig = [];
-    if (uid) ig.push(uid);
-    if (id === c.ex) { const fr = st.inst.find((x) => x.id === c.free); if (fr) ig.push(fr.uid); }
-    return ig;
-  }
+  ignoreFor(st, id, uid) { return uid ? [uid] : []; }
+
+  // 12/13: free items are picked like the 1-point ones, but only one at a time
+  freeIn(inst) { const IT = this.db().items; return inst.find((x) => IT[x.id].free) || null; }
 
   used(inst) { const IT = this.db().items; return inst.reduce((s, x) => s + IT[x.id].cost, 0); }
 
   initial(first) {
     const c = this.db().c; const gid = c.gridId;
-    const inst = []; let n = 1; let oathOn = null;
-    c.preset.board.forEach((p) => { const uid = 'u' + n; n += 1; inst.push({ uid: uid, id: p[0], where: 'board', x: p[1], y: p[2], r: 0 }); if (p[0] === c.preset.oath && !oathOn) oathOn = uid; });
+    const inst = []; let n = 1;
+    c.preset.board.forEach((p) => { inst.push({ uid: 'u' + n, id: p[0], where: 'board', x: p[1], y: p[2], r: 0 }); n += 1; });
     c.preset.bag.forEach((id) => { inst.push({ uid: 'u' + n, id: id, where: 'bag' }); n += 1; });
-    const st = { ok: true, gid: gid, sps: this.spsOf(gid), quick: null, porter: null, inst: inst, oathOn: oathOn, n: n, drag: null, lock: null, msg: null, tab: 'pool', detail: (first && this.openFirst() === 'oath') ? { kind: 'oath' } : null };
+    // 12/13: the oath never sticks by itself, so it starts in its row
+    const st = { ok: true, gid: gid, sps: this.spsOf(gid), quick: null, porter: null, inst: inst, oathOn: null, n: n, drag: null, lock: null, msg: null, tab: 'pool', detail: (first && this.openFirst() === 'oath') ? { kind: 'oath' } : null };
     return this.setTraitCells(st);
   }
 
@@ -796,7 +810,8 @@ class Component extends DCLogic {
     if (L === 'A' && p.x >= 326 && p.y >= 52 && p.y < 108) return { type: 'bag' };
     if (p.y >= 108 && p.y < 172) return { type: 'slots' };
     if (L === 'C' && p.y >= 506 && p.y < 574) return { type: 'bag' };
-    if (L === 'A' && st.detail && st.detail.kind === 'bag' && p.y >= g.sheetTop && p.y < g.sheetTop + g.sheetH) return { type: 'bag' };
+    if (L === 'D' && p.x >= 300 && p.y >= 506 && p.y < g.listTop + 52) return { type: 'bag' };
+    if ((L === 'A' || L === 'D') && st.detail && st.detail.kind === 'bag' && p.y >= g.sheetTop && p.y < g.sheetTop + g.sheetH) return { type: 'bag' };
     if (L === 'B' && p.y >= 512 && p.y < 556) return { type: p.x >= 195 ? 'bag' : 'list' };
     if (L === 'B' && p.y >= 556 && p.y < 772) return { type: st.tab === 'bag' ? 'bag' : 'list' };
     if (p.y >= g.listTop && p.y < 772) return { type: 'list' };
@@ -885,9 +900,10 @@ class Component extends DCLogic {
   whyNot(st, id) {
     const D = this.db(); const it = D.items[id]; const c = D.c;
     if (it.exclusive && !c.exOpen) return '星數 ' + c.stars + '，專屬傳說物資還沒解鎖';
-    if (it.free) return st.inst.some((x) => x.id === id) ? it.name + '已經帶了，是送的' : '帶了專屬傳說物資，' + it.name + '這次不帶';
     const count = st.inst.filter((x) => x.id === id).length;
     if (count >= it.max) return it.max > 1 ? it.name + '最多帶 ' + it.max + ' 個' : (it.tname || it.name) + '已經帶了';
+    const fo = it.free ? this.freeIn(st.inst) : null;
+    if (fo) return '免費物資一次只能帶一件：已經帶了' + D.items[fo.id].name + '，要換的話先把它拿掉';
     const left = 10 - this.used(st.inst);
     if (it.cost > left) return '點數不夠：' + (it.tname || it.name) + '要 ' + it.cost + ' 點，只剩 ' + left + ' 點';
     return null;
@@ -901,7 +917,6 @@ class Component extends DCLogic {
     const x = st.inst.find((q) => q.uid === uid && q.where === 'bag');
     if (!x) return;
     const it = this.db().items[x.id];
-    if (it.free) { this.put({ drag: null, msg: it.name + '是送的，一定會帶：可以放憶痕或背包' }); this.later(); return; }
     const res = this.settle({ mem: this.mem(st), inst: st.inst.filter((q) => q.uid !== uid), oathOn: st.oathOn, n: st.n }, uid, 'bag', 'gone');
     const det = st.detail;
     const patch = Object.assign({ drag: null, lock: null }, res);
@@ -942,7 +957,6 @@ class Component extends DCLogic {
     }
     if (z.type === 'list' || d.from === 'bag') {
       if (d.from === 'list') return {};
-      if (it.free) return { msg: it.name + '是送的，一定會帶：可以放憶痕或背包' };
       inst = inst.filter((x) => x.uid !== d.uid);
       const res = this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, d.uid, d.from, 'gone');
       if (d.from === 'bag') res.msg = this.outMsg(it) + (res.msg ? '；' + res.msg : '');
@@ -953,37 +967,18 @@ class Component extends DCLogic {
 
   settle(s, uid, from, to) {
     const D = this.db(); const IT = D.items; const c = D.c;
-    let inst = s.inst; let oathOn = s.oathOn; let n = s.n; const notes = [];
+    const inst = s.inst; let oathOn = s.oathOn; const notes = [];
     if (to === 'bag' && from !== 'bag' && this.lay() !== 'C') notes.push('放進背包了：會帶，但不裝備');
-    const ex = inst.find((x) => x.id === c.ex);
-    const fr = inst.find((x) => x.id === c.free);
-    if (ex && fr) {
-      inst = inst.filter((x) => x.uid !== fr.uid);
-      if (oathOn === fr.uid) oathOn = null;
-      notes.push(IT[c.free].name + '這次不帶');
-    }
-    if (!ex && !fr) {
-      const fuid = 'u' + n; n += 1;
-      const p = c.preset.board.find((b) => b[0] === c.free);
-      if (p && this.canPlace(s.mem, inst, c.free, p[1], p[2], 0, null)) inst = inst.concat([{ uid: fuid, id: c.free, where: 'board', x: p[1], y: p[2], r: 0 }]);
-      else inst = inst.concat([{ uid: fuid, id: c.free, where: 'bag' }]);
-      const back = inst.find((x) => x.uid === fuid);
-      const hostAlive = !!(oathOn && inst.some((x) => x.uid === oathOn && x.where === 'board'));
-      if (!hostAlive && back.where === 'board') { oathOn = fuid; notes.push(IT[c.free].name + '回來了，誓約也貼回去'); }
-      else notes.push(IT[c.free].name + '回來了（在' + (back.where === 'board' ? '憶痕' : '背包') + '）');
-    }
-    const exNow = inst.find((x) => x.id === c.ex);
-    if (exNow && exNow.uid === uid && to === 'board' && from !== 'board' && oathOn !== uid) {
-      oathOn = uid;
-      notes.unshift('誓約自動貼到' + IT[c.ex].tname + '上（傳說・斬殺 ' + c.oath.kill[4] + '%）');
-    } else if (exNow && exNow.uid === uid && to === 'bag' && from === 'list') {
-      notes.push('放進憶痕時，誓約會自動貼上');
-    }
     if (oathOn) {
       const h = inst.find((x) => x.uid === oathOn);
       if (!h || h.where !== 'board') { oathOn = null; notes.push('誓約回到誓約欄：要貼在憶痕裡的物資上才會生效'); }
     }
-    return { inst: inst, oathOn: oathOn, n: n, msg: notes.length ? notes.join('；') : null };
+    // 12/13: the oath does not stick by itself, not even on the exclusive legendary item; say where it could go
+    const me = inst.find((x) => x.uid === uid);
+    if (!oathOn && me && to === 'board' && from !== 'board' && IT[me.id].tags.indexOf(c.oath.tag) >= 0) {
+      notes.push('誓約不會自動貼：要生效就把' + c.oath.name + '拖到' + (IT[me.id].tname || IT[me.id].name) + '上');
+    }
+    return { inst: inst, oathOn: oathOn, n: s.n, msg: notes.length ? notes.join('；') : null };
   }
 
   fxNow(g) { const o = this.db().c.oath; return '斬殺 ' + o.kill[g] + '%、' + o.pre + o.vals[g] + o.post; }
@@ -1055,18 +1050,18 @@ class Component extends DCLogic {
     if (T.indexOf('porter') >= 0) tn.push('挑夫的一排');
     if (tn.length) notes.push(tn.join('、') + '回到預設位置');
     const nx = this.setTraitCells({ gid: gid, sps: this.spsOf(gid), inst: inst, quick: null, porter: null });
-    this.put({ gid: gid, sps: nx.sps, quick: nx.quick, porter: nx.porter, inst: inst, oathOn: null, lock: null, detail: (this.lay() === 'A' && had) ? { kind: 'bag' } : null, tab: (this.lay() === 'B' && had) ? 'bag' : st.tab, msg: notes.join('；') });
+    this.put({ gid: gid, sps: nx.sps, quick: nx.quick, porter: nx.porter, inst: inst, oathOn: null, lock: null, detail: ((this.lay() === 'A' || this.lay() === 'D') && had) ? { kind: 'bag' } : null, tab: (this.lay() === 'B' && had) ? 'bag' : st.tab, msg: notes.join('；') });
     this.later();
   }
 
   tile(st, id, left) {
     const D = this.db(); const it = D.items[id]; const c = D.c; const gc = D.GC[it.g];
     const count = st.inst.filter((x) => x.id === id).length;
-    const exIn = st.inst.some((x) => x.id === c.ex);
+    const fo = it.free ? this.freeIn(st.inst) : null;
     let avail = ''; let ac = '#5E544B'; let op = 1; let cur = 'grab'; let canDrag = true;
-    if (it.free) { canDrag = false; cur = 'pointer'; if (exIn) { avail = '這次不帶'; op = 0.55; } else avail = '一定會帶'; }
-    else if (it.exclusive && !c.exOpen) { canDrag = false; cur = 'pointer'; avail = '星數 ' + c.stars; ac = '#7A4510'; op = 0.6; }
+    if (it.exclusive && !c.exOpen) { canDrag = false; cur = 'pointer'; avail = '星數 ' + c.stars; ac = '#7A4510'; op = 0.6; }
     else if (count >= it.max) { avail = it.max > 1 ? '帶了 ' + count + '／' + it.max : '已帶'; op = 0.55; }
+    else if (fo) { avail = '帶了別件'; ac = '#9B2C2C'; }
     else if (it.cost > left) { avail = '點數不夠'; ac = '#9B2C2C'; }
     else if (it.max > 1) avail = '還能帶 ' + (it.max - count);
     else avail = it.exclusive ? '星數 ' + c.stars : '可以帶';
@@ -1194,11 +1189,13 @@ class Component extends DCLogic {
         }
         if (d.from === 'bag' && z.type !== 'bag' && z.type !== 'board') {
           gi.out = true;
-          gi.otx = it.free ? '送的，放開會回到背包' : '放開＝移出背包';
+          gi.otx = '放開＝移出背包';
           gi.ot = gi.t < 30 ? bb.h * 32 + 4 : -24;
         }
         bagOver = z.type === 'bag' && d.from !== 'bag';
         listOver = z.type === 'list' && d.from !== 'list';
+        // D: over the small bag icon the item shrinks up and to the left, so the icon is not hidden and you can see it open
+        if (L === 'D' && bagOver && d.py < geo.listTop + 52) { gi.l = d.px - 20 - gi.w; gi.t = d.py - 24 - gi.h; gi.tf = 'scale(0.5)'; }
       } else if (d.kind === 'oath') {
         go = { l: d.px - 20, t: d.py - 20 };
         if (z.type === 'board') {
@@ -1245,8 +1242,7 @@ class Component extends DCLogic {
     const costs = [];
     c.pool.forEach((id) => { const k = IT[id].cost; if (costs.indexOf(k) < 0) costs.push(k); });
     costs.sort((a, b) => a - b);
-    const groups = [{ label: '免費・送的', lbg: '#1D6A72', tiles: [this.tile(st, c.free, left)] }];
-    costs.forEach((k) => { groups.push({ label: k + ' 點', lbg: '#2A2420', tiles: c.pool.filter((id) => IT[id].cost === k).map((id) => this.tile(st, id, left)) }); });
+    const groups = costs.map((k) => ({ label: k ? k + ' 點' : '免費・一次一件', lbg: k ? '#2A2420' : '#1D6A72', tiles: c.pool.filter((id) => IT[id].cost === k).map((id) => this.tile(st, id, left)) }));
     groups.push({ label: IT[c.ex].cost + ' 點・專屬', lbg: '#7A4510', tiles: [this.tile(st, c.ex, left)] });
 
     const host = st.oathOn ? st.inst.find((x) => x.uid === st.oathOn) : null;
@@ -1260,10 +1256,10 @@ class Component extends DCLogic {
     if (det && det.kind === 'item' && IT[det.id]) {
       const it = IT[det.id];
       dName = it.name; dGrade = G[it.g]; dGbg = GC[it.g].bg; dGbd = GC[it.g].bd;
-      dCost = it.free ? '免費・送的' : it.cost + ' 點';
+      dCost = it.free ? '免費（一次只能帶一件）' : it.cost + ' 點';
       dTags = it.tags.length ? it.tags.join('、') : '—（還沒定）'; dFx = it.fx;
       const one = det.uid ? st.inst.find((x) => x.uid === det.uid) : st.inst.find((x) => x.id === det.id);
-      dWhere = one ? (one.where === 'board' ? '在憶痕裡：戰鬥中會生效' : ('在背包裡：會帶，但不裝備' + (it.free ? '' : '。拖出背包或按右鍵＝不帶'))) : '這次沒帶';
+      dWhere = one ? (one.where === 'board' ? '在憶痕裡：戰鬥中會生效' : '在背包裡：會帶，但不裝備。拖出背包或按右鍵＝不帶') : '這次沒帶';
       dMatch = it.tags.indexOf(c.oath.tag) >= 0;
       dMatchText = '帶「' + c.oath.tag + '」：能貼' + c.oath.name + '（' + G[it.g] + '是斬殺 ' + c.oath.kill[it.g] + '%）';
       if (it.bonus) {
@@ -1318,13 +1314,14 @@ class Component extends DCLogic {
       closeDetail: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.back) ? { kind: dt.back } : null, lock: null }); },
       closeAria: (det && det.back) ? '回到背包' : '關閉',
       openBag: () => this.put({ detail: { kind: 'bag' }, lock: null }),
+      toggleBag: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'bag') ? null : { kind: 'bag' }, lock: null }); },
       tabPool: () => this.put({ tab: 'pool', lock: null }),
       tabBag: () => this.put({ tab: 'bag', lock: null }),
-      layA: L === 'A', layB: L === 'B', layC: L === 'C', notB: L !== 'B',
+      layA: L === 'A', layB: L === 'B', layC: L === 'C', layD: L === 'D', showHdr: L === 'A' || L === 'C',
       listTop: geo.listTop, listH: geo.listH, sheetTop: geo.sheetTop, sheetH: geo.sheetH,
       showPool: !tabBagOn, showBagTab: tabBagOn,
       showPoolHint: L !== 'C' && !tabBagOn,
-      poolHint: L === 'A' ? '背包在上面角色那一排右邊：物資拖到背包按鈕上就放進背包，按一下打開看裡面。' : '拖回這裡＝不帶；拖到上面的「背包」分頁＝放進背包。',
+      poolHint: L === 'A' ? '背包在上面角色那一排右邊：物資拖到背包按鈕上就放進背包，按一下打開看裡面。' : (L === 'D' ? '背包在右上角：物資拖到背包圖示上就放進背包，點一下打開。' : '拖回這裡＝不帶；拖到上面的「背包」分頁＝放進背包。'),
       tabPoolSel: tabBagOn ? 'false' : 'true', tabBagSel: tabBagOn ? 'true' : 'false',
       tpBd: tabBagOn ? 'transparent' : '#1D6A72', tpFw: tabBagOn ? '500' : '700', tpC: tabBagOn ? '#5E544B' : '#2A2420',
       tbBd: tabBagOn ? '#1D6A72' : 'transparent', tbFw: tabBagOn ? '700' : '500', tbC: tabBagOn ? '#2A2420' : '#5E544B', tbBg: bagOver ? '#DCEBEC' : 'transparent',
@@ -1351,6 +1348,10 @@ class Component extends DCLogic {
       bagItems: bagItems, bagCount: bagList.length, bagEmpty: bagList.length === 0,
       bagBtnAria: '背包，' + bagList.length + ' 件。把物資拖到這裡放進背包，按一下打開',
       bagBtnBg: bagOver ? '#DCEBEC' : '#FFFDF8',
+      bagIconOpen: bagOver || kind === 'bag', bagIconShut: !(bagOver || kind === 'bag'),
+      bagIconBg: bagOver ? '#DCEBEC' : (kind === 'bag' ? '#EEF5F5' : '#FFFDF8'), bagIconBd: (bagOver || kind === 'bag') ? '#1D6A72' : '#8C7F6E',
+      bagIconExp: kind === 'bag' ? 'true' : 'false',
+      bagIconAria: '背包，' + bagList.length + ' 件。把物資拖到這裡放進背包，點一下' + (kind === 'bag' ? '關上' : '打開'),
       bagBs: bagOver ? 'solid' : 'dashed', bagBd: bagOver ? '#1D6A72' : '#8C7F6E', bagBg: bagOver ? '#DCEBEC' : '#F7F1E6',
       listBg: listOver ? '#D6CBB8' : '#E4DACA',
       groups: groups,
@@ -1362,7 +1363,7 @@ class Component extends DCLogic {
       dBonus: dBonus, dLock: dLock, dLockText: dLockText, dLockC: dLockC, dShowWhere: !dLock,
       showPicker: kind === 'grid', gridOpts: gridOpts,
       hasMsg: !!st.msg, msg: st.msg || '',
-      ghostItem: !!gi, gi: gi ? Object.assign({ out: false, ot: 0, otx: '' }, gi) : { l: 0, t: 0, w: 0, h: 0, short: '', ll: 0, lt: 0, cells: [], out: false, ot: 0, otx: '' },
+      ghostItem: !!gi, gi: gi ? Object.assign({ out: false, ot: 0, otx: '', tf: 'none' }, gi) : { l: 0, t: 0, w: 0, h: 0, short: '', ll: 0, lt: 0, cells: [], out: false, ot: 0, otx: '', tf: 'none' },
       ghostOath: !!go, go: go || { l: 0, t: 0 },
       ghostSp: !!gs, gs: gs || { l: 0, t: 0, bd: '#1D6A72', bg: '#DCEBEC', c: '#1D6A72', bs: 'solid' }
     };
@@ -1372,7 +1373,7 @@ class Component extends DCLogic {
   var frame = document.getElementById('frame');
   var app = window.MiniDC.Mount(phone, document.getElementById('tpl').content, null);
   var q = new URLSearchParams(location.search);
-  var cfg = { who: q.get('who') === 'warrior' ? 'warrior' : 'mage', bag: ['A', 'B', 'C'].indexOf(q.get('bag')) >= 0 ? q.get('bag') : 'C', traits: q.get('traits') === '1' ? '1' : '0' };
+  var cfg = { who: q.get('who') === 'warrior' ? 'warrior' : 'mage', bag: ['A', 'B', 'C', 'D'].indexOf(q.get('bag')) >= 0 ? q.get('bag') : 'C', traits: q.get('traits') === '1' ? '1' : '0' };
   var saved = {};
   function key(who, traits) { return who + '|' + traits; }
   function make(who, bag, traits) {

@@ -238,10 +238,10 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 
 <sc-if value="{{isSetup}}">
 <div data-k="setup" class="dmk dk" style="position:absolute;left:0;top:52px;width:390px;height:792px;background-color:#15110e;color:#eee2c8;font-family:'Noto Serif TC',serif">
-<section aria-label="劇本書架" style="position:absolute;left:0;top:0;width:390px;height:232px;overflow:hidden">
+<section aria-label="劇本書架" style="position:absolute;left:0;top:10px;width:390px;height:330px;overflow:hidden">
 <div aria-hidden="true" style="position:absolute;left:0;top:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 85%,{{shelfGlow}},transparent 62%)"></div>
 <sc-for list="{{books}}" as="b">
-<button type="button" onClick="{{b.pick}}" aria-label="{{b.aria}}" aria-pressed="{{b.pressed}}" tabindex="{{b.tab}}" style="position:absolute;left:{{b.left}}px;top:-64px;width:200px;height:278px;padding:0;border:none;background:none;font:inherit;transform:scale({{b.scale}});transform-origin:50% 100%;z-index:{{b.z}};opacity:{{b.opacity}};display:{{b.display}};filter:{{b.filter}};cursor:pointer">
+<button type="button" onClick="{{b.pick}}" aria-label="{{b.aria}}" aria-pressed="{{b.pressed}}" tabindex="{{b.tab}}" style="position:absolute;left:{{b.left}}px;top:14px;width:200px;height:278px;padding:0;border:none;background:none;font:inherit;transform:scale({{b.scale}});transform-origin:50% 100%;z-index:{{b.z}};opacity:{{b.opacity}};display:{{b.display}};filter:{{b.filter}};cursor:pointer">
 <span aria-hidden="true" style="position:absolute;top:6px;bottom:6px;right:-7px;width:9px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(0deg,#efe4c8 0 1px,#b9a780 1px 2px)"></span>
 <span aria-hidden="true" style="position:absolute;left:0;top:0;right:0;bottom:0;border-radius:3px 8px 8px 3px;background:linear-gradient(90deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.15) 14px,rgba(255,255,255,.06) 17px,transparent 22px),{{b.leather}};box-shadow:10px 12px 20px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,220,150,.18)"></span>
 <span aria-hidden="true" style="position:absolute;top:12px;bottom:12px;left:26px;right:12px;border:3px double {{b.trim}};border-radius:2px"></span>
@@ -256,16 +256,16 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 </button>
 </sc-for>
-<button type="button" onClick="{{bookPrev}}" aria-label="上一本劇本" style="position:absolute;left:4px;top:84px;z-index:9;width:34px;height:56px;border:1px solid #6b5230;background:rgba(20,16,12,.8);border-radius:4px;color:#e2c27f;font:inherit;font-size:20px;cursor:pointer;padding:0">‹</button>
-<button type="button" onClick="{{bookNext}}" aria-label="下一本劇本" style="position:absolute;right:4px;top:84px;z-index:9;width:34px;height:56px;border:1px solid #6b5230;background:rgba(20,16,12,.8);border-radius:4px;color:#e2c27f;font:inherit;font-size:20px;cursor:pointer;padding:0">›</button>
-<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:20px;background:linear-gradient(180deg,#6b4a2a 0,#4a321c 30%,#2a1c10 100%);box-shadow:0 -2px 0 #8a6a40 inset,0 6px 12px rgba(0,0,0,.6)"></div>
+<button type="button" onClick="{{bookPrev}}" aria-label="上一本劇本" style="position:absolute;left:4px;top:120px;z-index:9;width:34px;height:56px;border:1px solid #6b5230;background:rgba(20,16,12,.8);border-radius:4px;color:#e2c27f;font:inherit;font-size:20px;cursor:pointer;padding:0">‹</button>
+<button type="button" onClick="{{bookNext}}" aria-label="下一本劇本" style="position:absolute;right:4px;top:120px;z-index:9;width:34px;height:56px;border:1px solid #6b5230;background:rgba(20,16,12,.8);border-radius:4px;color:#e2c27f;font:inherit;font-size:20px;cursor:pointer;padding:0">›</button>
+<div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:24px;background:linear-gradient(180deg,#6b4a2a 0,#4a321c 30%,#2a1c10 100%);box-shadow:0 -2px 0 #8a6a40 inset,0 6px 12px rgba(0,0,0,.6)"></div>
 </section>
-<div aria-live="polite" style="position:absolute;left:0;top:232px;width:390px;height:130px;box-sizing:border-box;padding:8px 14px 0;text-align:center">
+<div aria-live="polite" style="position:absolute;left:0;top:340px;width:390px;height:142px;box-sizing:border-box;padding:10px 14px 0;text-align:center">
 <div style="display:flex;justify-content:center;gap:6px"><sc-for list="{{dots}}" as="d"><span aria-hidden="true" style="width:{{d.w}}px;height:6px;border-radius:3px;background:{{d.c}}"></span></sc-for></div>
-<h2 style="margin:6px 0 0;font-size:19px;font-weight:900;letter-spacing:3px;color:{{bk.titleColor}}">{{bk.name}}</h2>
-<p style="margin:3px 0 0;font-size:12px;line-height:1.6;color:#e4d6c0">{{bk.hook}}</p>
+<h2 style="margin:10px 0 0;font-size:20px;font-weight:900;letter-spacing:3px;color:{{bk.titleColor}}">{{bk.name}}</h2>
+<p style="margin:6px 0 0;font-size:12px;line-height:1.6;color:#e4d6c0">{{bk.hook}}</p>
 <sc-if value="{{bk.open}}">
-<div style="display:flex;margin-top:6px;border-top:1px solid #3e342a;border-bottom:1px solid #3e342a">
+<div style="display:flex;margin-top:10px;border-top:1px solid #3e342a;border-bottom:1px solid #3e342a">
 <div style="flex:0 0 78px;padding:5px 0"><div style="font-size:10px;color:#8a7a62">劇本難度</div><div style="font-size:13px;color:#f3c56b">{{bk.stars}}</div></div>
 <div style="flex:0 0 86px;padding:5px 0;border-left:1px solid #3e342a"><div style="font-size:10px;color:#8a7a62">已解開結局</div><div style="font-family:Cinzel,serif;font-size:13px;color:#e4d6c0">{{bk.ends}}</div></div>
 <div style="flex:1;min-width:0;padding:5px 4px;border-left:1px solid #3e342a"><div style="font-size:10px;color:#8a7a62">推薦特質</div><div style="font-size:12px;color:#f3dcaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{bk.tags}}</div></div>
@@ -273,7 +273,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 <sc-if value="{{bk.closed}}"><p style="margin:8px 0 0;font-size:12px;font-weight:700;color:#cbb0ea">還沒解鎖，不能選這本</p></sc-if>
 </div>
-<div class="scr" style="position:absolute;left:0;top:362px;width:390px;height:358px;overflow-y:auto;box-sizing:border-box;padding:10px 12px 16px;display:flex;flex-direction:column;gap:12px;border-top:1px solid #3e342a">
+<div class="scr" style="position:absolute;left:0;top:482px;width:390px;height:238px;overflow-y:auto;box-sizing:border-box;padding:10px 12px 16px;display:flex;flex-direction:column;gap:12px;border-top:1px solid #3e342a">
 <div style="display:flex;flex-direction:column;gap:6px">
 <h3 style="margin:0;font-size:13px;letter-spacing:2px;color:#e4d6c0">難度</h3>
 <div style="display:flex;gap:8px">

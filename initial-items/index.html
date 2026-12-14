@@ -34,10 +34,10 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <div class="bar">
 <h1>初始物資整理・互動草圖</h1>
 <div class="seg"><span id="bag-label">背包放哪</span><div role="group" aria-labelledby="bag-label">
-<button type="button" data-bag="C" aria-pressed="true">方案 C<span class="lg">：憶痕下面一條</span></button>
+<button type="button" data-bag="D" aria-pressed="true">方案 D<span class="lg">（定案）：清單那排的圖示</span></button>
+<button type="button" data-bag="C" aria-pressed="false">方案 C<span class="lg">：憶痕下面一條</span></button>
 <button type="button" data-bag="B" aria-pressed="false">方案 B<span class="lg">：背包分頁</span></button>
 <button type="button" data-bag="A" aria-pressed="false">方案 A<span class="lg">：角色那排的按鈕</span></button>
-<button type="button" data-bag="D" aria-pressed="false">方案 D<span class="lg">：分頁那排的圖示</span></button>
 </div></div>
 <div class="seg"><span id="who-label">角色</span><div role="group" aria-labelledby="who-label">
 <button type="button" data-who="mage" aria-pressed="true">術士</button>
@@ -49,7 +49,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"></div></div>
-<p class="note">每次進來都從 0 開始：空的無名憶痕、什麼都沒挑。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上，沒貼就按「完成」會提醒一次。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
+<p class="note">背包定案用方案 D：清單上面那排的右邊是背包圖示，點數放在圖示旁邊；C、B、A 留著對照。每次進來都從 0 開始：空的無名憶痕、什麼都沒挑。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上，沒貼就按「完成」會提醒一次。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
 </div>
 <template id="tpl">
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420;user-select:none;-webkit-user-select:none" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" onPointerCancel="{{onLeave}}">
@@ -61,7 +61,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <h1 style="margin:0;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700">初始物資整理</h1>
 <span style="font-size:11px;color:#D9CDB8">角色資訊 › 初始物資整理</span>
 </div>
-<div style="margin-left:auto;display:flex;align-items:baseline;gap:4px;padding:6px 12px;border-radius:999px;background:{{ptsBg}};color:#FFFFFF;font-size:13px">點數<b style="font-size:17px;margin-left:2px">{{left}}</b>／10</div>
+<sc-if value="{{ptsInHdr}}" hint-placeholder-val="{{ true }}"><div style="margin-left:auto;display:flex;align-items:baseline;gap:4px;padding:6px 12px;border-radius:999px;background:{{ptsBg}};color:#FFFFFF;font-size:13px">點數<b style="font-size:17px;margin-left:2px">{{left}}</b>／10</div></sc-if>
 </header>
 <div style="position:absolute;left:0;top:52px;width:390px;height:56px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #D9CFBF">
 <div aria-hidden="true" style="width:40px;height:40px;flex-shrink:0;border-radius:50%;background:#2A2420;color:#F6F0E4;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700">{{init}}</div>
@@ -154,8 +154,8 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <sc-if value="{{layD}}" hint-placeholder-val="{{ false }}">
 <div style="height:52px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:12px">
 <span style="font-weight:700">初始物資池・照點數分</span>
-<span style="color:#5E544B">拖回這裡＝不帶</span>
-<button type="button" aria-label="{{bagIconAria}}" aria-expanded="{{bagIconExp}}" onClick="{{toggleBag}}" style="position:relative;margin-left:auto;width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:10px;border:2px solid {{bagIconBd}};background:{{bagIconBg}};color:#2A2420;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<div style="margin-left:auto;display:flex;align-items:baseline;gap:3px;padding:5px 10px;border-radius:999px;background:{{ptsBg}};color:#FFFFFF;font-size:12px;flex-shrink:0">點數<b style="font-size:16px;margin-left:2px">{{left}}</b>／10</div>
+<button type="button" aria-label="{{bagIconAria}}" aria-expanded="{{bagIconExp}}" onClick="{{toggleBag}}" style="position:relative;width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:10px;border:2px solid {{bagIconBd}};background:{{bagIconBg}};color:#2A2420;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer">
 <sc-if value="{{bagIconShut}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M9 6V5a3 3 0 0 1 6 0v1"></path><path d="M8 14h8v4H8z"></path></svg></sc-if>
 <sc-if value="{{bagIconOpen}}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path><ellipse cx="12" cy="12" rx="7" ry="2" fill="currentColor" fill-opacity="0.35"></ellipse><path d="M17.6 10.6 20.6 5a1.6 1.6 0 0 0-.9-2.2l-5.6-2a1.6 1.6 0 0 0-2 .9L9.8 8.4"></path><path d="M16.3 3.7l1.1-2.4"></path><path d="M8 15.5h8v3H8z"></path></svg></sc-if>
 <span aria-hidden="true" style="position:absolute;right:-7px;top:-5px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:999px;background:#2A2420;color:#FFFFFF;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{bagCount}}</span>
@@ -630,7 +630,7 @@ class Component extends DCLogic {
     return this.rowAdded(st).some((p) => o[p[0] + ',' + p[1]] || K[p[1]][p[0]] === 2 || K[p[1]][p[0]] === 3);
   }
 
-  // D (12/13): the list starts where B's does, with a 52px row on top that holds the bag icon; sheets open under that row so the icon stays in reach
+  // D (12/13, chosen 12/14): the list starts where B's does, with a 52px row on top that holds the points and the bag icon; sheets open under that row so the icon stays in reach
   geo() {
     const L = this.lay();
     const top = L === 'C' ? 574 : 512;
@@ -811,7 +811,7 @@ class Component extends DCLogic {
     if (L === 'A' && p.x >= 326 && p.y >= 52 && p.y < 108) return { type: 'bag' };
     if (p.y >= 108 && p.y < 172) return { type: 'slots' };
     if (L === 'C' && p.y >= 506 && p.y < 574) return { type: 'bag' };
-    if (L === 'D' && p.x >= 300 && p.y >= 506 && p.y < g.listTop + 52) return { type: 'bag' };
+    if (L === 'D' && p.x >= 328 && p.y >= 506 && p.y < g.listTop + 52) return { type: 'bag' };
     if ((L === 'A' || L === 'D') && st.detail && st.detail.kind === 'bag' && p.y >= g.sheetTop && p.y < g.sheetTop + g.sheetH) return { type: 'bag' };
     if (L === 'B' && p.y >= 512 && p.y < 556) return { type: p.x >= 195 ? 'bag' : 'list' };
     if (L === 'B' && p.y >= 556 && p.y < 772) return { type: st.tab === 'bag' ? 'bag' : 'list' };
@@ -1327,11 +1327,11 @@ class Component extends DCLogic {
       listTop: geo.listTop, listH: geo.listH, sheetTop: geo.sheetTop, sheetH: geo.sheetH,
       showPool: !tabBagOn, showBagTab: tabBagOn,
       showPoolHint: L !== 'C' && !tabBagOn,
-      poolHint: L === 'A' ? '背包在上面角色那一排右邊：物資拖到背包按鈕上就放進背包，按一下打開看裡面。' : (L === 'D' ? '背包在右上角：物資拖到背包圖示上就放進背包，點一下打開。' : '拖回這裡＝不帶；拖到上面的「背包」分頁＝放進背包。'),
+      poolHint: L === 'A' ? '背包在上面角色那一排右邊：物資拖到背包按鈕上就放進背包，按一下打開看裡面。' : (L === 'D' ? '拖回這裡＝不帶。物資拖到右上角的背包圖示上就放進背包，點一下打開；點數在圖示左邊。' : '拖回這裡＝不帶；拖到上面的「背包」分頁＝放進背包。'),
       tabPoolSel: tabBagOn ? 'false' : 'true', tabBagSel: tabBagOn ? 'true' : 'false',
       tpBd: tabBagOn ? 'transparent' : '#1D6A72', tpFw: tabBagOn ? '500' : '700', tpC: tabBagOn ? '#5E544B' : '#2A2420',
       tbBd: tabBagOn ? '#1D6A72' : 'transparent', tbFw: tabBagOn ? '700' : '500', tbC: tabBagOn ? '#2A2420' : '#5E544B', tbBg: bagOver ? '#DCEBEC' : 'transparent',
-      left: left, ptsBg: left === 0 ? '#7A4510' : '#1D6A72',
+      left: left, ptsBg: left === 0 ? '#7A4510' : '#1D6A72', ptsInHdr: L !== 'D',
       init: c.init, charName: c.name, seat: c.seat, trait: c.trait,
       hasTraits: T.length > 0, noTraits: T.length === 0, hasQuick: T.indexOf('quick') >= 0, hasPorter: T.indexOf('porter') >= 0,
       traitsText: T.map((t) => (t === 'quick' ? '快手' : '挑夫')).join('、'), crLh: T.length ? '1.25' : '1.35',
@@ -1379,7 +1379,7 @@ class Component extends DCLogic {
   var frame = document.getElementById('frame');
   var app = window.MiniDC.Mount(phone, document.getElementById('tpl').content, null);
   var q = new URLSearchParams(location.search);
-  var cfg = { who: q.get('who') === 'warrior' ? 'warrior' : 'mage', bag: ['A', 'B', 'C', 'D'].indexOf(q.get('bag')) >= 0 ? q.get('bag') : 'C', traits: q.get('traits') === '1' ? '1' : '0' };
+  var cfg = { who: q.get('who') === 'warrior' ? 'warrior' : 'mage', bag: ['A', 'B', 'C', 'D'].indexOf(q.get('bag')) >= 0 ? q.get('bag') : 'D', traits: q.get('traits') === '1' ? '1' : '0' };
   var saved = {};
   function key(who, traits) { return who + '|' + traits; }
   function make(who, bag, traits) {

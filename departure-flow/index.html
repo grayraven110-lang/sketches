@@ -593,7 +593,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <sc-for list="{{oathCols}}" as="o" hint-placeholder-count="5"><span style="padding:2px 0;text-align:center;background:{{o.bg}};font-weight:{{o.fw}}">{{o.v}}</span></sc-for>
 </div>
 <p style="margin:0;font-size:12px;font-weight:700;color:{{oathC1}}">{{oathNow}}</p>
-<sc-if value="{{oathNote}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#9B2C2C">{{oathNote}}</p></sc-if>
+<sc-if value="{{hasOathNote}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#9B2C2C">{{oathNote}}</p></sc-if>
 <p style="margin:0;font-size:11px;line-height:1.5;color:#5E544B">不會自動貼，要自己拖上去；隨時可以拆下來改貼，品級比較低的也行。貼著的物資離開憶痕，誓約就回到上面那一排；局內的誓約由劇本事件給，也放這一排，事件結束時決定給誰。數字都是舉例</p>
 </sc-if>
 <sc-if value="{{dItem}}" hint-placeholder-val="{{ false }}">
@@ -1762,6 +1762,7 @@ class ItemsComponent extends DCLogic {
       showDetail: !!det && kind !== 'grid', dOath: kind === 'oath', dItem: kind === 'item', dBag: kind === 'bag',
       sheetAria: kind === 'oath' ? '誓約說明' : (kind === 'bag' ? '背包' : '物資說明'),
       oathNote: c.pool.concat(c.ex ? [c.ex] : []).some((id) => IT[id].tags.indexOf(c.oath.tag) >= 0) ? '' : '初始物資池裡還沒有帶「' + c.oath.tag + '」的物資，出發時貼不上（配的免費物資還沒定）',
+      hasOathNote: !c.pool.concat(c.ex ? [c.ex] : []).some((id) => IT[id].tags.indexOf(c.oath.tag) >= 0),
       oathName: c.oath.name, oathTag: c.oath.tag, fxName: c.oath.fxName, oathCols: oathCols,
       oathNow: host ? '現在：貼在' + hostName + '（' + G[hg] + '），' + this.fxNow(hg) : '現在：還沒貼，拖到憶痕裡帶「' + c.oath.tag + '」的物資上才會生效',
       dName: dName, dGrade: dGrade, dGbg: dGbg, dGbd: dGbd, dCost: dCost, dTags: dTags, dFx: dFx, dWhere: dWhere, dMatch: dMatch, dMatchText: dMatchText,
@@ -2367,7 +2368,7 @@ class FlowComponent extends DCLogic {
       v.dlgLines = [
         this.line('現在 ' + n + ' 個角色：敵人體力 ×' + this.fmt(E.hp) + '、護甲 ×' + this.fmt(E.arm) + '、抗性 +' + E.res + '%。', true),
         this.line('難度' + df.name + (df.mul === 1 ? '：不變。' : '：體力、護甲、造成的傷害再 ×' + df.mul + '（跟人數倍率相乘），體力合計 ×' + this.fmt(E.tot) + '。')),
-        this.line('角色越多敵人越強，一個人多開的角色也算。公式見 09 的人數縮放：體力 ×(1＋0.8×(n−1))、護甲 ×(1＋0.15×(n−1))、抗性 ＋12%×(n−1)（最多 75%）；n 是開戰時參戰的角色數，戰鬥中不重算。'),
+        this.line('角色越多敵人越強；多操作的角色、瀕死與失控的角色都算。公式見 09 的人數縮放：體力 ×(1＋0.8×(n−1))、護甲 ×(1＋0.15×(n−1))、抗性 ＋12%×(n−1)（最多 75%）；n 是開戰時參戰的角色數，戰鬥中不重算。'),
         this.line('讀取畫面會再提示一次。')
       ];
       v.dlgHasActs = true; v.dlgActs = [act('知道了', close, 'main')];

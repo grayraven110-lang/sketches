@@ -57,7 +57,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"><div class="host" id="flow"></div><div class="host" id="items" hidden></div></div></div>
-<p class="note">出發的整個流程：從大廳（標題畫面）的「新旅途」選模式，畫到讀取畫面。大廳、書房設定的劇本書架和故事卡、角色資訊照介面示意圖①～③的樣子畫，規則照現在的企劃文件；示意圖跟企劃文件不一樣的地方先照企劃文件。個人書頁和共寫篇章兩條都能走；共寫篇章的書友都是假的示意，會自己加入、選角色、整理、準備。初始物資整理就是<a href="../initial-items/">另一份草圖</a>的方案 D，每次進來都從 0 開始。劇本、故事卡、房間、角色的名字、數字和特質都是舉例。</p>
+<p class="note">出發的整個流程：從大廳（標題畫面）的「新旅途」選模式，畫到讀取畫面。書房設定分三步：房間條件（只有共寫篇章）、劇本和難度、故事卡（故事卡就是支線）。大廳、劇本書架、故事卡、角色資訊照介面示意圖①～③的樣子畫，規則照現在的企劃文件；示意圖跟企劃文件不一樣的地方先照企劃文件。個人書頁和共寫篇章兩條都能走；共寫篇章的書友都是假的示意，會自己加入、選角色、整理、準備。初始物資整理就是<a href="../initial-items/">另一份草圖</a>的方案 D，每次進來都從 0 開始。劇本、故事卡、房間、角色的名字、數字和特質都是舉例。</p>
 </div>
 <template id="tpl-flow">
 <div class="fl" style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420">
@@ -208,6 +208,34 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div>
 </sc-if>
 
+<sc-if value="{{isCond}}">
+<div data-k="cond" class="dmk dk" style="position:absolute;left:0;top:52px;width:390px;height:792px;background-color:#15110e;color:#eee2c8;font-family:'Noto Serif TC',serif">
+<div class="scr" style="position:absolute;left:0;top:0;width:390px;height:720px;overflow-y:auto;box-sizing:border-box;padding:16px 14px;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:12px;line-height:1.6;color:#a8977a">{{condIntro}}</p>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:13px;letter-spacing:2px;color:#e4d6c0">房間條件</h3>
+<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#d9c3a0"><span style="width:64px;flex-shrink:0">房間名稱</span><input type="text" maxlength="12" value="{{roomName}}" onInput="{{nameInput}}" style="flex:1;min-width:0;height:42px;box-sizing:border-box;padding:0 10px;border-radius:3px;border:1px solid #8a6d3b;background:#120f0c;color:#f3dcaa;font:inherit;font-size:14px"></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#d9c3a0"><span style="width:64px;flex-shrink:0">密碼</span><input type="text" maxlength="8" autocomplete="off" placeholder="選填：有密碼就是私人房" value="{{roomPass}}" onInput="{{passInput}}" style="flex:1;min-width:0;height:42px;box-sizing:border-box;padding:0 10px;border-radius:3px;border:1px solid #8a6d3b;background:#120f0c;color:#f3dcaa;font:inherit;font-size:14px"></label>
+</div>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px">
+<span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#e4d6c0">個人掉落的選擇秒數</b><span style="font-size:11px;color:#a8977a">一人操作多個角色時，每個角色輪流各自倒數</span></span>
+<button type="button" aria-label="少 5 秒" onClick="{{secsMinus}}" style="width:40px;height:40px;border-radius:3px;border:1px solid #7a5f33;background:#241c15;color:#e2c27f;font:inherit;font-size:18px;cursor:pointer;padding:0">−</button>
+<b style="width:52px;text-align:center;font-size:15px;color:#f3dcaa">{{secs}} 秒</b>
+<button type="button" aria-label="多 5 秒" onClick="{{secsPlus}}" style="width:40px;height:40px;border-radius:3px;border:1px solid #7a5f33;background:#241c15;color:#e2c27f;font:inherit;font-size:18px;cursor:pointer;padding:0">＋</button>
+</div>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px;opacity:0.6">
+<span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#e4d6c0">其他細節設定</b><span style="font-size:11px;color:#a8977a">有哪些還沒定</span></span>
+</div>
+<sc-if value="{{condEdit}}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#ff9a86">{{condEditNote}}</p></sc-if>
+<p style="margin:0;font-size:11px;line-height:1.6;color:#8a7a62">支線就是故事卡，在故事卡那一步夾，這裡不另外設開關。</p>
+</div>
+<div style="position:absolute;left:0;top:720px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#1d1712;border-top:1px solid #5a4526">
+<button type="button" onClick="{{condBack}}" style="height:50px;padding:0 18px;border:1px solid #6b5230;border-radius:4px;background:#241c15;color:#e2c27f;font:inherit;font-size:14px;letter-spacing:2px;cursor:pointer">返回</button>
+<button type="button" class="gfs" onClick="{{condNext}}" style="flex:1;height:54px;font:inherit;font-size:16px;font-weight:900;letter-spacing:2px;cursor:pointer;background-color:#3a2c1a;color:#f3dcaa">下一步：劇本和難度</button>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{isSetup}}">
 <div data-k="setup" class="dmk dk" style="position:absolute;left:0;top:52px;width:390px;height:792px;background-color:#15110e;color:#eee2c8;font-family:'Noto Serif TC',serif">
 <section aria-label="劇本書架" style="position:absolute;left:0;top:0;width:390px;height:232px;overflow:hidden">
@@ -254,45 +282,12 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-for>
 </div>
 </div>
-<div style="display:flex;flex-direction:column;gap:6px">
-<div style="display:flex;align-items:baseline;gap:8px"><h3 style="margin:0;font-size:13px;letter-spacing:2px;color:#e4d6c0">故事卡</h3><span style="font-family:Cinzel,serif;font-size:13px;color:#f3dcaa">{{cardUsed}} / 5</span><span style="margin-left:auto;font-size:11px;color:#8a7a62">房主跟劇本一起選</span></div>
-<button type="button" aria-label="{{cardAria}}" onClick="{{openCards}}" class="gfs" style="display:flex;align-items:center;gap:6px;padding:4px 6px;background-color:rgba(29,23,18,.94);color:#eee2c8;font:inherit;text-align:left;cursor:pointer">
-<sc-for list="{{miniSlots}}" as="m">
-<span aria-hidden="true" style="width:40px;height:56px;flex-shrink:0;box-sizing:border-box;border-radius:4px;border:{{m.bd}};background:{{m.bg}};display:flex;align-items:center;justify-content:center;color:#9a8460;font-size:16px">
-<sc-if value="{{m.filled}}"><img src="{{m.icon}}" alt="" width="24" height="24" style="display:block"></sc-if>
-<sc-if value="{{m.empty}}">＋</sc-if>
-</span>
-</sc-for>
-<span style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right"><b style="font-size:13px;color:#e2c27f">夾入故事卡</b><span style="font-size:10px;line-height:1.4;color:#a8977a">{{cardHint}}</span></span>
-</button>
-</div>
-<sc-if value="{{setupCoop}}">
-<div style="display:flex;flex-direction:column;gap:6px">
-<h3 style="margin:0;font-size:13px;letter-spacing:2px;color:#e4d6c0">房間條件</h3>
-<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#d9c3a0"><span style="width:64px;flex-shrink:0">房間名稱</span><input type="text" maxlength="12" value="{{roomName}}" onInput="{{nameInput}}" style="flex:1;min-width:0;height:42px;box-sizing:border-box;padding:0 10px;border-radius:3px;border:1px solid #8a6d3b;background:#120f0c;color:#f3dcaa;font:inherit;font-size:14px"></label>
-<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#d9c3a0"><span style="width:64px;flex-shrink:0">密碼</span><input type="text" maxlength="8" autocomplete="off" placeholder="選填：有密碼就是私人房" value="{{roomPass}}" onInput="{{passInput}}" style="flex:1;min-width:0;height:42px;box-sizing:border-box;padding:0 10px;border-radius:3px;border:1px solid #8a6d3b;background:#120f0c;color:#f3dcaa;font:inherit;font-size:14px"></label>
-</div>
-</sc-if>
-<div style="display:flex;align-items:center;gap:10px;min-height:44px">
-<span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#e4d6c0">支線</b><span style="font-size:11px;color:#a8977a">支線是什麼樣的設定還沒定，先畫成開關</span></span>
-<button type="button" role="switch" aria-checked="{{sideOn}}" aria-label="支線" onClick="{{toggleSide}}" style="width:58px;height:32px;flex-shrink:0;box-sizing:border-box;padding:3px;border-radius:999px;border:1px solid #8a6d3b;background:{{sideBg}};cursor:pointer;display:flex;justify-content:{{sideJc}}"><span style="width:24px;height:24px;border-radius:50%;background:#f3dcaa;box-shadow:0 1px 3px rgba(0,0,0,0.5)"></span></button>
-</div>
-<div style="display:flex;align-items:center;gap:10px;min-height:44px">
-<span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#e4d6c0">個人掉落的選擇秒數</b><span style="font-size:11px;color:#a8977a">一人操作多個角色時，每個角色輪流各自倒數</span></span>
-<button type="button" aria-label="少 5 秒" onClick="{{secsMinus}}" style="width:40px;height:40px;border-radius:3px;border:1px solid #7a5f33;background:#241c15;color:#e2c27f;font:inherit;font-size:18px;cursor:pointer;padding:0">−</button>
-<b style="width:52px;text-align:center;font-size:15px;color:#f3dcaa">{{secs}} 秒</b>
-<button type="button" aria-label="多 5 秒" onClick="{{secsPlus}}" style="width:40px;height:40px;border-radius:3px;border:1px solid #7a5f33;background:#241c15;color:#e2c27f;font:inherit;font-size:18px;cursor:pointer;padding:0">＋</button>
-</div>
-<div style="display:flex;align-items:center;gap:10px;min-height:44px;opacity:0.6">
-<span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#e4d6c0">其他細節設定</b><span style="font-size:11px;color:#a8977a">有哪些還沒定</span></span>
-</div>
-<sc-if value="{{setupSolo}}"><p style="margin:0;font-size:11px;color:#a8977a">個人書頁不顯示房間名稱和密碼。</p></sc-if>
 <sc-if value="{{setupEdit}}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#ff9a86">{{setupEditNote}}</p></sc-if>
 <p style="margin:0;font-size:11px;line-height:1.6;color:#8a7a62">介面示意圖叫「故事書」，企劃文件定的用詞是「劇本」。劇本的名字、圖、難度星數和推薦特質是舉例。</p>
 </div>
 <div style="position:absolute;left:0;top:720px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#1d1712;border-top:1px solid #5a4526">
 <button type="button" onClick="{{setupBack}}" style="height:50px;padding:0 18px;border:1px solid #6b5230;border-radius:4px;background:#241c15;color:#e2c27f;font:inherit;font-size:14px;letter-spacing:2px;cursor:pointer">返回</button>
-<button type="button" class="gfs" aria-disabled="{{setupOkDis}}" onClick="{{setupOk}}" style="flex:1;height:54px;background-color:{{setupOkBg}};color:{{setupOkC}};font:inherit;font-size:16px;font-weight:900;letter-spacing:2px;cursor:pointer">{{setupOkLabel}}</button>
+<button type="button" class="gfs" aria-disabled="{{setupOkDis}}" onClick="{{setupNext}}" style="flex:1;height:54px;background-color:{{setupOkBg}};color:{{setupOkC}};font:inherit;font-size:16px;font-weight:900;letter-spacing:2px;cursor:pointer">{{setupNextLabel}}</button>
 </div>
 </div>
 </sc-if>
@@ -346,9 +341,10 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 <p style="margin:0;font-size:10px;line-height:1.55;color:#8a7a62">{{fc.foot}}</p>
 </section>
-<div style="height:76px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 12px">
-<button type="button" class="gfs" onClick="{{cardsDone}}" style="width:260px;height:52px;display:flex;align-items:center;justify-content:center;background-color:#3a2c1a;color:#f3dcaa;font:inherit;font-size:17px;font-weight:900;letter-spacing:3px;cursor:pointer">完成</button>
-<span style="font-size:10px;color:#8a7a62">{{skipNote}}</span>
+<div style="flex-shrink:0;padding:4px 12px 0;text-align:center;font-size:10px;line-height:1.5;color:#8a7a62">{{skipNote}}<sc-if value="{{cardsEdit}}"><span style="display:block;font-size:11px;font-weight:700;color:#ff9a86">{{cardsEditNote}}</span></sc-if></div>
+<div style="height:72px;flex-shrink:0;box-sizing:border-box;margin-top:4px;padding:0 12px;display:flex;align-items:center;gap:8px;background:#1d1712;border-top:1px solid #5a4526">
+<button type="button" onClick="{{cardsBack}}" style="height:50px;padding:0 18px;border:1px solid #6b5230;border-radius:4px;background:#241c15;color:#e2c27f;font:inherit;font-size:14px;letter-spacing:2px;cursor:pointer">返回</button>
+<button type="button" class="gfs" onClick="{{cardsGo}}" style="flex:1;height:54px;font:inherit;font-size:16px;font-weight:900;letter-spacing:2px;cursor:pointer;background-color:#3a2c1a;color:#f3dcaa">{{cardsGoLabel}}</button>
 </div>
 </div>
 </sc-if>
@@ -2034,8 +2030,8 @@ var FLOW_IMG = {
 "wis": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmMWI4Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNlMmIwNGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YTVhMTQiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InN0ZWVsIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2I5YzRjZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzViNjY3MCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0id29vZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q0OWE2MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdhNGEyNCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibGVhdGhlciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2IwN2E0YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVlM2ExZSIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icmVkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY5YThhIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2MwMjYyZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVlMGQxMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JlZW4iIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNkNmY1YTAiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjNmFhODNhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmQ1NTEyIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjY2ZlOGZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzRmOGZkNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFkM2Q3MyIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icHVycGxlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTZjOGZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzhhNGZjOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNhMWE2MyIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0idGVhbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2M5ZmZmNCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMzZmIzYTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNDVhNTAiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhcmNoIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmJmMWQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDljNDlhIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJzdG9uZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2QwZDNkOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZjNzA3NyIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ2xhc3MiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iLjkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiY2Q4ZTYiIHN0b3Atb3BhY2l0eT0iLjQ1Ii8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJmaXJlIiBjeD0iLjUiIGN5PSIuNyIgcj0iLjYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZjZiMCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmI0M2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkMjQzMWEiLz48L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9Im9yYlIiIGN4PSIuMzUiIGN5PSIuMyIgcj0iLjc1Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmQwYzgiLz48c3RvcCBvZmZzZXQ9Ii4zNSIgc3RvcC1jb2xvcj0iI2UwNDczYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMGEwZSIvPjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0ib3JiVCIgY3g9Ii4zNSIgY3k9Ii4zIiByPSIuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q4ZmZmNiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjM2ZjMGE4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGIzYTMzIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJvcmJFIiBjeD0iLjM1IiBjeT0iLjMiIHI9Ii43NSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNWE0YTNhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTUxMDBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJzaGFkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNhMmYzZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMGQxMiIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz48ZyBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik00IDMyIEMxNCAxNiA1MCAxNiA2MCAzMiBDNTAgNDggMTQgNDggNCAzMiBaIiBmaWxsPSJ1cmwoI3BhcmNoKSIgc3Ryb2tlPSIjMmExNzA5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMSIgZmlsbD0idXJsKCNwdXJwbGUpIiBzdHJva2U9IiMyYTE3MDkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjQuNSIgZmlsbD0iIzFhMGQyYSIvPjxjaXJjbGUgY3g9IjI4IiBjeT0iMjgiIHI9IjIiIGZpbGw9IiNmZmYiLz48L2c+PC9zdmc+",
 "cha": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmMWI4Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNlMmIwNGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YTVhMTQiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InN0ZWVsIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2I5YzRjZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzViNjY3MCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0id29vZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q0OWE2MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdhNGEyNCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibGVhdGhlciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2IwN2E0YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVlM2ExZSIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icmVkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY5YThhIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2MwMjYyZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVlMGQxMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JlZW4iIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNkNmY1YTAiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjNmFhODNhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmQ1NTEyIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjY2ZlOGZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzRmOGZkNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFkM2Q3MyIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icHVycGxlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTZjOGZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzhhNGZjOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNhMWE2MyIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0idGVhbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2M5ZmZmNCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMzZmIzYTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNDVhNTAiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhcmNoIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmJmMWQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDljNDlhIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJzdG9uZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2QwZDNkOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZjNzA3NyIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ2xhc3MiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iLjkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiY2Q4ZTYiIHN0b3Atb3BhY2l0eT0iLjQ1Ii8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJmaXJlIiBjeD0iLjUiIGN5PSIuNyIgcj0iLjYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZjZiMCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmI0M2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkMjQzMWEiLz48L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9Im9yYlIiIGN4PSIuMzUiIGN5PSIuMyIgcj0iLjc1Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmQwYzgiLz48c3RvcCBvZmZzZXQ9Ii4zNSIgc3RvcC1jb2xvcj0iI2UwNDczYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMGEwZSIvPjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0ib3JiVCIgY3g9Ii4zNSIgY3k9Ii4zIiByPSIuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q4ZmZmNiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjM2ZjMGE4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGIzYTMzIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJvcmJFIiBjeD0iLjM1IiBjeT0iLjMiIHI9Ii43NSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNWE0YTNhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTUxMDBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJzaGFkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNhMmYzZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMGQxMiIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz48ZyBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik04IDQ2IEwxMiAxOCBMMjQgMzIgTDMyIDEyIEw0MCAzMiBMNTIgMTggTDU2IDQ2IFoiIGZpbGw9InVybCgjZ29sZCkiIHN0cm9rZT0iIzJhMTcwOSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iOCIgeT0iNDYiIHdpZHRoPSI0OCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjMmExNzA5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjUwIiByPSIyLjYiIGZpbGw9InVybCgjcmVkKSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iNTAiIHI9IjIiIGZpbGw9InVybCgjYmx1ZSkiLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjUwIiByPSIyIiBmaWxsPSJ1cmwoI2JsdWUpIi8+PC9nPjwvc3ZnPg=="
 };
-// Departure-flow sketch (2026-12-14; answers 43–59, plus the 10/29 interface mock-ups ①～③ for the look):
-// 大廳 → 選模式 → 書館 → 書房設定（劇本書架、故事卡）→ 書房 → 角色資訊 → 初始物資整理 → 讀取畫面.
+// Departure-flow sketch (2026-12-14; answers 43–59, plus the 10/29 interface mock-ups ①～③ for the look; 2026-12-15: 書房設定 in steps):
+// 大廳 → 選模式 → 書館 → 書房設定（房間條件 → 劇本和難度 → 故事卡；個人書頁沒有房間條件）→ 書房 → 角色資訊 → 初始物資整理 → 讀取畫面.
 // Every name, number, picture and room here is an example. The 書友 in 共寫篇章 are fake: they join, pick, arrange and get ready by themselves.
 class FlowComponent extends DCLogic {
   data() {
@@ -2047,7 +2043,7 @@ class FlowComponent extends DCLogic {
       { name: '沉鐘之城', vol: 'VOLUME III', art: 'erin', leather: 'linear-gradient(160deg,#2a3a5a,#141c30)', trim: '#8a96aa', glow: '#3a4a6a', color: '#2F4B7A', locked: true, ends: '', stars: '', tags: [], hook: '通關〈灰燼修道院〉後解鎖。' },
       { name: '？？？', vol: 'VOLUME IV', art: 'avatar', leather: 'linear-gradient(160deg,#2e2238,#140e1a)', trim: '#7a6a8a', glow: '#3a2a4a', color: '#4A3A5A', locked: true, ends: '', stars: '', tags: [], hook: '多周目後才會揭曉。' }
     ];
-    // 故事卡：前 4 張是示意圖的支線卡，後 3 張是 05 的效果卡；鎖住的 6 張是示意圖的解鎖條件
+    // 故事卡就是支線：前 4 張照示意圖的例子，後 3 張照 05 的例子（kind 只記例子出自哪裡）；鎖住的 6 張是示意圖的解鎖條件
     const cards = [
       { name: '薇拉的舊信', icon: 'cLetter', kind: 'side', tags: [], hook: '薇拉託你把一封沒寄出的信，送到沼地另一頭。' },
       { name: '青蛙王的婚禮', icon: 'cFrog', kind: 'side', tags: ['談判者'], hook: '沼地的青蛙王要娶親，卻少了一位證婚人。' },
@@ -2234,7 +2230,7 @@ class FlowComponent extends DCLogic {
     const st = this.cur(); const r = st.rnd; if (!r) return;
     this.stopAll();
     const ch = this.presetChar(r.who);
-    const room = { script: r.book, diff: 1, cards: r.cards.slice(), name: '我的隊伍', pass: '', side: true, secs: 15, code: 'H3K9QD' };
+    const room = { script: r.book, diff: 1, cards: r.cards.slice(), name: '我的隊伍', pass: '', secs: 15, code: 'H3K9QD' };
     this.go('creating', { save: null, mode: 'solo', role: 'host', host: 'me', room: room, draft: null, setupFrom: 'random', fromRandom: true, seats: null, players: [], ready: {}, msg: '', bubble: null, info: null });
     this.after(1200, () => this.roomCreated(ch));
   }
@@ -2245,43 +2241,65 @@ class FlowComponent extends DCLogic {
     this.setState(Object.assign(this.fresh(st), { save: null, shards: st.shards + 2, tph: 'quit', quit: { text: text, n: 2 } }));
   }
 
-  // ---- 書房設定 ----
+  // ---- 書房設定：共寫篇章分房間條件、劇本和難度、故事卡三步，個人書頁沒有房間條件；建房後在書房按「書房設定」也照同樣的順序走 ----
   startSetup(mode) {
-    const room = { script: 0, diff: 1, cards: [], name: '我的隊伍', pass: '', side: true, secs: 15, code: 'H3K9QD' };
-    this.go('setup', { mode: mode, role: 'host', host: 'me', draft: room, setupFrom: 'new', fromRandom: false, room: null, seats: null, players: [], ready: {}, msg: '', cardsDraft: null });
+    const room = { script: 0, diff: 1, cards: [], name: '我的隊伍', pass: '', secs: 15, code: 'H3K9QD' };
+    this.go(mode === 'coop' ? 'cond' : 'setup', { mode: mode, role: 'host', host: 'me', draft: room, setupFrom: 'new', fromRandom: false, room: null, seats: null, players: [], ready: {}, msg: '', cardsDraft: null });
   }
-  editSetup() { const st = this.cur(); this.go('setup', { draft: Object.assign({}, st.room, { cards: st.room.cards.slice() }), setupFrom: 'room' }); }
+  editSetup() { const st = this.cur(); this.go(st.mode === 'coop' ? 'cond' : 'setup', { draft: Object.assign({}, st.room, { cards: st.room.cards.slice() }), setupFrom: 'room', cardsDraft: null }); }
   setDraft(p) { const st = this.cur(); this.put({ draft: Object.assign({}, st.draft, p) }); }
   pickBook(i) { const n = this.data().scripts.length; this.setDraft({ script: Math.max(0, Math.min(n - 1, i)) }); }
+  setupSteps(st) { return st.mode === 'coop' ? ['cond', 'setup', 'cards'] : ['setup', 'cards']; }
+  stepLabel(st) {
+    const steps = this.setupSteps(st); const k = steps.indexOf(st.scr);
+    const names = { cond: '房間條件', setup: '劇本和難度', cards: '故事卡' };
+    return (st.setupFrom === 'room' ? '修改・' : '') + names[st.scr] + '（' + (k + 1) + '／' + steps.length + '）';
+  }
+  // 返回: one step back, keeping what was picked; on the first step it leaves the 書房設定 and nothing changes
   setupBack() {
-    const st = this.cur();
+    const st = this.cur(); const steps = this.setupSteps(st); const k = steps.indexOf(st.scr);
+    if (k > 0) { this.go(steps[k - 1], { cardsDraft: null }); return; }
     if (st.setupFrom === 'room') { this.go('room', { draft: null }); this.flash('沒有改設定'); return; }
     this.go(st.mode === 'coop' ? 'lib' : 'mode', { draft: null });
+  }
+  backAria(st) {
+    const k = this.setupSteps(st).indexOf(st.scr);
+    if (k > 0) return '回到上一步（選好的會留著）';
+    if (st.setupFrom === 'room') return '回書房（沒按完成就不改）';
+    return st.mode === 'coop' ? '回書館' : '回到選模式';
+  }
+  condNext() {
+    const st = this.cur();
+    if (!String(st.draft.name || '').trim()) { this.flash('房間名稱不能空著'); return; }
+    this.go('setup', {});
+  }
+  setupNext() {
+    const st = this.cur(); const B = this.data().scripts[st.draft.script];
+    if (B.locked) { this.flash('〈' + B.name + '〉還沒解鎖：' + B.hook); return; }
+    this.go('cards', { cardsDraft: { focus: -1, full: false } });
   }
   diffRoom(a, b) {
     const D = this.data(); const out = [];
     if (a.script !== b.script) out.push('劇本：' + D.scripts[b.script].name);
     if (a.diff !== b.diff) out.push('難度：' + D.diffs[b.diff].name);
     if (a.cards.join(',') !== b.cards.join(',')) out.push('故事卡：' + (b.cards.length ? this.cardNames(b.cards).join('、') : '不夾'));
-    if (a.side !== b.side) out.push('支線' + (b.side ? '開' : '關'));
     if (a.secs !== b.secs) out.push('個人掉落 ' + b.secs + ' 秒');
     if (a.name !== b.name) out.push('房間名稱');
     if (a.pass !== b.pass) out.push(b.pass ? '密碼' : '拿掉密碼');
     return out;
   }
-  setupOk() {
-    const st = this.cur(); const d = st.draft; const B = this.data().scripts[d.script];
-    if (B.locked) { this.flash('〈' + B.name + '〉還沒解鎖：' + B.hook); return; }
+  // the last step's button: 建立房間（共寫篇章）, 進書房（個人書頁）, or 完成 when changing the settings from the 書房
+  setupFinish() {
+    const st = this.cur(); const d = st.draft; const room = Object.assign({}, d, { cards: d.cards.slice() });
     if (st.setupFrom === 'room') {
       const ch = this.diffRoom(st.room, d);
-      this.go('room', { room: Object.assign({}, d, { cards: d.cards.slice() }), draft: null });
+      this.go('room', { room: room, draft: null, cardsDraft: null });
       if (!ch.length) { this.flash('設定沒有改'); return; }
       if (st.mode === 'coop') this.resetReady('房主改了設定（' + ch.join('、') + '）');
       else this.put({ msg: '改了設定：' + ch.join('、') });
       return;
     }
-    if (st.mode === 'coop' && !String(d.name || '').trim()) { this.flash('房間名稱不能空著'); return; }
-    this.go('creating', { room: Object.assign({}, d, { cards: d.cards.slice() }), draft: null });
+    this.go('creating', { room: room, draft: null, cardsDraft: null });
     this.after(1200, () => this.roomCreated(null));
   }
   roomCreated(ch) {
@@ -2292,27 +2310,17 @@ class FlowComponent extends DCLogic {
     if (coop) this.after(2600, () => this.fakeJoin('a'));
   }
 
-  // ---- 故事卡（書房設定裡打開的書頁）----
-  openCardPage() { const st = this.cur(); this.go('cards', { cardsDraft: { cards: st.draft.cards.slice(), focus: -1, full: false } }); }
+  // ---- 故事卡（書房設定的最後一步；夾的卡直接記在這次的設定裡，回上一步也會留著）----
   setCd(p) { const st = this.cur(); this.put({ cardsDraft: Object.assign({}, st.cardsDraft, p) }); }
+  setCards(list, ui) { const st = this.cur(); this.put({ draft: Object.assign({}, st.draft, { cards: list }), cardsDraft: Object.assign({}, st.cardsDraft, ui) }); }
   tapCard(i) {
-    const cd = this.cur().cardsDraft; const c = this.data().cards[i]; const inIt = cd.cards.indexOf(i) >= 0;
+    const list = this.cur().draft.cards; const c = this.data().cards[i]; const inIt = list.indexOf(i) >= 0;
     if (c.locked) { this.setCd({ focus: i, full: false }); return; }
-    if (inIt) { this.setCd({ cards: cd.cards.filter((x) => x !== i), focus: i, full: false }); return; }
-    if (cd.cards.length >= 5) { this.setCd({ focus: i, full: true }); return; }
-    this.setCd({ cards: cd.cards.concat([i]), focus: i, full: false });
+    if (inIt) { this.setCards(list.filter((x) => x !== i), { focus: i, full: false }); return; }
+    if (list.length >= 5) { this.setCd({ focus: i, full: true }); return; }
+    this.setCards(list.concat([i]), { focus: i, full: false });
   }
-  takeOut(k) { const cd = this.cur().cardsDraft; const ci = cd.cards[k]; if (ci === undefined) return; this.setCd({ cards: cd.cards.filter((x) => x !== ci), focus: -1, full: false }); }
-  cardsDone() {
-    const st = this.cur(); const list = st.cardsDraft.cards.slice();
-    this.go('setup', { draft: Object.assign({}, st.draft, { cards: list }), cardsDraft: null });
-    this.flash(list.length ? '夾了 ' + list.length + ' 張故事卡' : '沒有夾故事卡');
-  }
-  cardsBack() {
-    const st = this.cur(); const same = st.cardsDraft.cards.join(',') === st.draft.cards.join(',');
-    this.go('setup', { cardsDraft: null });
-    if (!same) this.flash('沒按「完成」：故事卡沒有改');
-  }
+  takeOut(k) { const list = this.cur().draft.cards; const ci = list[k]; if (ci === undefined) return; this.setCards(list.filter((x) => x !== ci), { focus: -1, full: false }); }
 
   // ---- 書館 ----
   setLib(p) { const st = this.cur(); this.put({ lib: Object.assign({}, st.lib, p) }); }
@@ -2349,7 +2357,7 @@ class FlowComponent extends DCLogic {
     r.members.forEach((m) => { ready[m.who] = true; });
     this.go('room', {
       mode: 'coop', role: 'guest', host: r.members[0].who, seats: seats, players: r.members.map((m) => m.who).concat(['me']), ready: ready, hostChanged: false, invited: [], fromRandom: false,
-      room: { script: r.script, diff: r.diff, cards: r.cards.slice(), name: r.name, pass: r.priv ? '（有密碼）' : '', side: true, secs: 15, code: r.code },
+      room: { script: r.script, diff: r.diff, cards: r.cards.slice(), name: r.name, pass: r.priv ? '（有密碼）' : '', secs: 15, code: r.code },
       msg: '你加入了「' + r.name + '」（自動坐進 P' + (me + 1) + '）', toast: ''
     });
     this.after(1000, () => this.say(r.members[0].who, '你好'));
@@ -2867,38 +2875,38 @@ class FlowComponent extends DCLogic {
         artFilter: b.locked ? 'brightness(0) opacity(.6)' : 'none', titleColor: b.locked ? '#9a9488' : '#ffe2a8', name: b.name, vol: b.vol, locked: b.locked
       };
     });
-    const cardsIn = d.cards;
+    const edit = st.setupFrom === 'room';
     return {
       shelfGlow: B.glow + '88', books: books,
       bookPrev: () => this.pickBook(sel - 1), bookNext: () => this.pickBook(sel + 1),
       dots: D.scripts.map((b, i) => ({ w: i === sel ? 18 : 6, c: i === sel ? '#f3c56b' : '#5a4526' })),
       bk: { name: B.locked ? B.name + '（未解鎖）' : B.name, hook: B.hook, open: !B.locked, closed: B.locked, stars: B.stars, ends: B.ends, tags: B.tags.join('、'), titleColor: B.locked ? '#9a9488' : '#ffe2a8' },
       diffs: D.diffs.map((x, i) => ({ name: x.name, sub: x.sub, on: i === d.diff ? 'true' : 'false', bd: i === d.diff ? '1px solid #c9a45c' : '1px solid #5a4526', bg: i === d.diff ? '#3a2c1a' : '#1a1411', c: i === d.diff ? '#ffe2a8' : '#a8977a', click: () => this.setDraft({ diff: i }) })),
-      cardUsed: cardsIn.length,
-      cardAria: '故事卡 ' + cardsIn.length + '／5' + (cardsIn.length ? '：' + this.cardNames(cardsIn).join('、') : '') + '，點一下打開書頁',
-      openCards: () => this.openCardPage(),
-      miniSlots: [0, 1, 2, 3, 4].map((k) => {
-        const ci = cardsIn[k]; const c = ci !== undefined ? D.cards[ci] : null;
-        return c ? { filled: true, empty: false, icon: IMG[c.icon], bd: '1px solid #8a6d3b', bg: 'linear-gradient(180deg,#efe2c2,#cdb88a)' }
-          : { filled: false, empty: true, icon: '', bd: '1px dashed #6b5230', bg: 'rgba(120,90,50,.12)' };
-      }),
-      cardHint: cardsIn.length ? '點一下打開書頁調整' : '可以一張都不夾',
-      setupCoop: coop, setupSolo: !coop,
+      setupEdit: edit && coop, setupEditNote: this.editNote(),
+      setupBack: () => this.setupBack(), setupNext: () => this.setupNext(),
+      setupOkDis: B.locked ? 'true' : 'false', setupOkBg: B.locked ? '#2a2420' : '#3a2c1a', setupOkC: B.locked ? '#7a6f60' : '#f3dcaa',
+      setupNextLabel: B.locked ? '這本還沒解鎖' : '下一步：故事卡'
+    };
+  }
+  editNote() { return '最後按「完成」時有改到設定，全員（含房主）的準備都會取消。'; }
+
+  // 房間條件（只有共寫篇章；個人書頁跳過這一步）
+  condVals(st) {
+    const d = st.draft;
+    return {
       roomName: d.name, nameInput: (e) => this.setDraft({ name: String((e && e.target && e.target.value) || '').slice(0, 12) }),
       roomPass: d.pass, passInput: (e) => this.setDraft({ pass: String((e && e.target && e.target.value) || '').slice(0, 8) }),
-      sideOn: d.side ? 'true' : 'false', sideBg: d.side ? '#3a6a4c' : '#2a2016', sideJc: d.side ? 'flex-end' : 'flex-start', toggleSide: () => this.setDraft({ side: !d.side }),
       secs: d.secs, secsMinus: () => this.setDraft({ secs: Math.max(5, d.secs - 5) }), secsPlus: () => this.setDraft({ secs: Math.min(60, d.secs + 5) }),
-      setupEdit: st.setupFrom === 'room' && coop, setupEditNote: '按「確定」時有改到設定，全員（含房主）的準備都會取消。',
-      setupBack: () => this.setupBack(), setupOk: () => this.setupOk(),
-      setupOkDis: B.locked ? 'true' : 'false', setupOkBg: B.locked ? '#2a2420' : '#3a2c1a', setupOkC: B.locked ? '#7a6f60' : '#f3dcaa',
-      setupOkLabel: B.locked ? '這本還沒解鎖' : (st.setupFrom === 'room' ? '確定' : (coop ? '確定（建立房間）' : '確定（進書房）'))
+      condEdit: st.setupFrom === 'room', condEditNote: this.editNote(),
+      condIntro: st.setupFrom === 'room' ? '改完照順序按「下一步」，到故事卡按「完成」才會改；中途按返回回到書房就不改。' : '建立隊伍後先設定房間條件，接著選劇本和難度，再夾故事卡，然後建立房間。個人書頁沒有這一步。',
+      condBack: () => this.setupBack(), condNext: () => this.condNext()
     };
   }
 
   cardsVals(st) {
     const D = this.data(); const IMG = this.img(); const cd = st.cardsDraft; const B = D.scripts[st.draft.script];
-    const ROT = ['-3', '2', '-1', '3', '-2']; const added = cd.cards;
-    const band = (c) => (c.kind === 'fx' ? '#1e2c3a' : '#2a1d12');
+    const ROT = ['-3', '2', '-1', '3', '-2']; const added = st.draft.cards; const coop = st.mode === 'coop'; const edit = st.setupFrom === 'room';
+    const band = () => '#2a1d12';
     const slots = [0, 1, 2, 3, 4].map((k) => {
       const ci = added[k]; const c = ci !== undefined ? D.cards[ci] : null;
       return c ? { filled: true, empty: false, name: c.name, icon: IMG[c.icon], band: band(c), aria: '拿出故事卡：' + c.name, rot: ROT[k], border: '1px solid #6b5230', bg: 'linear-gradient(180deg,#efe2c2,#cdb88a)', shadow: '0 3px 6px rgba(60,40,20,.5)', remove: () => this.takeOut(k) }
@@ -2915,25 +2923,28 @@ class FlowComponent extends DCLogic {
       };
     });
     let fc = { color: '#f3c56b', title: '點一張故事卡', hasKind: false, kind: '', kindBd: '#5a4526', kindC: '#a8977a', hasTags: false, tags: [],
-      text: '夾進書頁的故事卡會影響這次旅途：示意圖畫成支線，05 的例子是改變這一局的效果。也可以一張都不夾。',
-      foot: '插槽 5 個、可以一張都不夾是照示意圖畫的；05 寫的是插槽數、能不能不帶還沒定。故事卡的名字、圖和推薦特質是舉例。' };
+      text: '故事卡就是支線：夾進書頁的故事卡，會在這次旅途中以支線的形式出現。也可以一張都不夾。',
+      foot: '插槽 5 個、可以一張都不夾是照示意圖畫的，插槽數和能不能不帶還沒定。故事卡的名字、圖、內容和推薦特質是舉例。' };
     if (cd.focus >= 0) {
       const c = D.cards[cd.focus];
       if (c.locked) fc = Object.assign({}, fc, { color: '#cbb0ea', title: '未解鎖的故事卡', text: '解鎖條件：' + c.hint, foot: '解鎖條件是示意圖的例子。' });
       else {
         const side = c.kind === 'side';
         fc = {
-          color: '#ffe2a8', title: c.name, hasKind: true, kind: side ? '支線卡（示意圖）' : '效果卡（05 的例子）', kindBd: side ? '#8a6d3b' : '#4f739b', kindC: side ? '#e2c27f' : '#9cc3ea',
+          color: '#ffe2a8', title: c.name, hasKind: true, kind: '支線', kindBd: '#8a6d3b', kindC: '#e2c27f',
           text: (cd.full && added.indexOf(cd.focus) < 0) ? '書頁已經夾滿 5 張，先拿出一張。' : c.hook,
           hasTags: c.tags.length > 0, tags: c.tags.map((t) => ({ label: t })),
-          foot: side ? '示意圖把故事卡畫成支線：夾進書裡的卡，會在這次旅途中以支線的形式出現。05 寫的故事卡是改變這一局的效果，兩種要不要並存還沒定。' : '05 的例子：影響這一局可能出現的地區、軼聞或商人，也可以調整戰鬥數值。'
+          foot: side ? '名字、圖、內容和推薦特質是舉例（照介面示意圖的例子）。' : '名字和內容是舉例（照 05 的例子：影響這一局可能出現的地區、軼聞或商人）。'
         };
       }
     }
     return {
       cdAria: '〈' + B.name + '〉的書頁，夾了 ' + added.length + ' 張故事卡', cdLeather: B.leather, cdVol: B.vol, cdBook: B.name, cdUsed: added.length,
       slots: slots, hand: hand, cdOwned: '已解鎖 ' + this.openCards().length + '／' + D.cards.length, fc: fc,
-      cardsDone: () => this.cardsDone(), skipNote: added.length ? '' : '不夾故事卡也可以直接出發（照示意圖，還沒確認）'
+      cardsBack: () => this.setupBack(), cardsGo: () => this.setupFinish(),
+      cardsGoLabel: edit ? '完成' : (coop ? '建立房間' : '進書房'),
+      cardsEdit: edit && coop, cardsEditNote: this.editNote(),
+      skipNote: added.length ? '' : '不夾故事卡也可以直接' + (edit ? '完成' : (coop ? '建立房間' : '進書房')) + '（照示意圖，還沒確認）'
     };
   }
 
@@ -3058,8 +3069,8 @@ class FlowComponent extends DCLogic {
     const st = this.cur(); const D = this.data(); const S = st.scr; const coop = st.mode === 'coop';
     const v = {
       img: this.img(),
-      isTitle: S === 'title', isMode: S === 'mode', isLib: S === 'lib', isSetup: S === 'setup', isCards: S === 'cards', isCreating: S === 'creating', isRoom: S === 'room', isInfo: S === 'info', isLoading: S === 'loading',
-      hasHdr: ['mode', 'lib', 'setup', 'cards', 'room', 'info'].indexOf(S) >= 0,
+      isTitle: S === 'title', isMode: S === 'mode', isLib: S === 'lib', isCond: S === 'cond', isSetup: S === 'setup', isCards: S === 'cards', isCreating: S === 'creating', isRoom: S === 'room', isInfo: S === 'info', isLoading: S === 'loading',
+      hasHdr: ['mode', 'lib', 'cond', 'setup', 'cards', 'room', 'info'].indexOf(S) >= 0,
       pickSolo: () => this.pickSolo(),
       pickCoop: () => this.go('lib', { mode: 'coop' }),
       mConfirm: S === 'mode' && !!st.mConfirm, mClose: () => this.put({ mConfirm: false }), mGo: () => this.abandonSave(),
@@ -3071,8 +3082,7 @@ class FlowComponent extends DCLogic {
     let ht = ''; let hs = ''; let hc = ''; let hcb = 'transparent'; let hb = null; let hbl = ''; let hba = '';
     if (S === 'mode') { ht = '選擇模式'; hs = '新旅途'; hb = () => this.go('title'); hbl = '大廳'; hba = '回到大廳'; }
     if (S === 'lib') { ht = '書館'; hs = '線上大廳'; hc = '共寫篇章'; hcb = '#7A4510'; hb = () => this.go('mode'); hbl = '模式'; hba = '回到選模式'; }
-    if (S === 'setup') { ht = '書房設定'; hs = st.setupFrom === 'room' ? '建房後修改' : '確定後才建立房間'; hc = coop ? '共寫篇章' : '個人書頁'; hcb = coop ? '#7A4510' : '#1D6A72'; hb = () => this.setupBack(); hbl = '返回'; hba = '返回'; }
-    if (S === 'cards') { ht = '故事卡'; hs = '〈' + D.scripts[st.draft.script].name + '〉'; hc = coop ? '共寫篇章' : '個人書頁'; hcb = coop ? '#7A4510' : '#1D6A72'; hb = () => this.cardsBack(); hbl = '設定'; hba = '回書房設定（沒按完成就不改）'; }
+    if (S === 'cond' || S === 'setup' || S === 'cards') { ht = '書房設定'; hs = this.stepLabel(st); hc = coop ? '共寫篇章' : '個人書頁'; hcb = coop ? '#7A4510' : '#1D6A72'; hb = () => this.setupBack(); hbl = '返回'; hba = this.backAria(st); }
     if (S === 'room') { ht = '書房'; hs = coop ? st.room.name : '隊伍大廳'; hc = coop ? '代碼 ' + st.room.code : '個人書頁'; hcb = coop ? '#7A4510' : '#1D6A72'; }
     if (S === 'info') { ht = '角色資訊'; hc = 'P' + (st.info.seat + 1) + '・你操作'; hcb = D.seatColors[st.info.seat]; hb = () => this.infoBack(); hbl = '書房'; hba = '回書房（沒按下一步就不換角色）'; }
     Object.assign(v, { hdrTitle: ht, hdrSub: hs, hdrChip: hc, hdrChipBg: hcb, hdrHasBack: !!hb, hdrBack: hb || (() => {}), hdrBackLabel: hbl, hdrBackAria: hba });
@@ -3113,6 +3123,7 @@ class FlowComponent extends DCLogic {
       });
     }
 
+    if (S === 'cond') Object.assign(v, this.condVals(st));
     if (S === 'setup') Object.assign(v, this.setupVals(st));
     if (S === 'cards') Object.assign(v, this.cardsVals(st));
 
@@ -3122,7 +3133,7 @@ class FlowComponent extends DCLogic {
         roomMsg: st.msg || '—', canArrow: host, noArrow: !host,
         prevScript: () => this.shiftScript(-1), nextScript: () => this.shiftScript(1),
         roomScript: D.scripts[R.script].name, scriptC: D.scripts[R.script].color,
-        roomSub: D.diffs[R.diff].name + '・' + (R.cards.length ? '故事卡 ' + R.cards.length + ' 張' : '沒夾故事卡') + '・支線' + (R.side ? '開' : '關') + '・個人掉落 ' + R.secs + ' 秒',
+        roomSub: D.diffs[R.diff].name + '・' + (R.cards.length ? '故事卡 ' + R.cards.length + ' 張' : '沒夾故事卡') + (coop ? '・個人掉落 ' + R.secs + ' 秒' : ''),
         enemyTop: n + ' 個角色', enemyText: '體力 ×' + this.fmt(E.tot), enemyAria: '角色數 ' + n + '，敵人強度 ×' + this.fmt(E.tot) + '，點開看說明',
         openEnemy: () => this.put({ dlg: { kind: 'enemy' } }),
         seatCards: st.seats.map((s, i) => this.seatCard(st, s, i)),

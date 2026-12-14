@@ -49,7 +49,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"></div></div>
-<p class="note">背包定案用方案 D：清單上面那排的右邊是背包圖示，點數放在圖示旁邊；C、B、A 留著對照。每次進來都從 0 開始：空的無名憶痕、什麼都沒挑。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上。誓約沒貼或點數沒用完，按「完成」會提醒一次，照樣可以完成。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
+<p class="note">背包定案用方案 D：清單上面那排的右邊是背包圖示，點數放在圖示旁邊；C、B、A 留著對照。第一次進來從 0 開始：空的無名憶痕、什麼都沒挑；整理好（按過「完成」）的角色再進來，會照上次的樣子打開（要在<a href="../departure-flow/">出發流程那份草圖</a>的書房才看得到）。誓約那一排右邊的「預設」可以把現在的憶痕存起來、之後直接讀取（3 格，第 3 格是舉例）；條件不合就讀不了，會列出缺什麼。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上。誓約沒貼或點數沒用完，按「完成」會提醒一次，照樣可以完成。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
 </div>
 <template id="tpl">
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420;user-select:none;-webkit-user-select:none" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" onPointerCancel="{{onLeave}}">
@@ -88,13 +88,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <span style="font-size:12px;font-weight:700;color:{{oathC1}}">{{oathL1}}</span>
 <span style="font-size:12px;color:#5E544B">{{oathL2}}</span>
 </div>
-<div style="margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:3px">
-<div aria-hidden="true" style="display:flex;gap:8px">
-<div style="width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px dashed #8C7F6E;display:flex;align-items:center;justify-content:center;color:#8C7F6E;font-size:15px">＋</div>
-<div style="width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px dashed #8C7F6E;display:flex;align-items:center;justify-content:center;color:#8C7F6E;font-size:15px">＋</div>
-</div>
-<span style="font-size:11px;color:#5E544B">局內拿到的放這</span>
-</div>
+<button type="button" aria-label="{{preAria}}" aria-haspopup="true" aria-expanded="{{preExp}}" onClick="{{openPresets}}" style="margin-left:auto;height:44px;padding:0 10px;flex-shrink:0;display:flex;align-items:center;gap:5px;border-radius:10px;border:1px solid #8C7F6E;background:{{preBg}};color:#2A2420;font:inherit;font-size:13px;font-weight:700;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"></path><path d="M8 3v5h7V3"></path><path d="M8 21v-7h8v7"></path></svg>預設</button>
 </div>
 <div role="group" aria-label="憶痕（10×10 的板子）" style="position:absolute;left:35px;top:172px;width:320px;height:320px;z-index:0">
 <sc-for list="{{cells}}" as="c" hint-placeholder-count="100">
@@ -263,7 +257,43 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <span style="display:flex;flex-direction:column;line-height:1.4;flex:1;min-width:0"><span style="font-size:13px;font-weight:700">{{g.name}} Lv{{g.lv}}<span style="font-size:11px;color:#1D6A72;margin-left:6px">{{g.now}}</span></span><span style="font-size:11px;color:#5E544B">{{g.desc}}</span></span>
 </button>
 </sc-for>
-<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5">大小、形狀、效果都是舉例；按「重設」回到剛進來的樣子：無名憶痕、什麼都沒挑。</p>
+<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5">大小、形狀、效果都是舉例；按「重設」回到剛進來的樣子。</p>
+</section>
+</sc-if>
+<sc-if value="{{showPresets}}" hint-placeholder-val="{{ false }}">
+<section aria-label="預設" onPointerDown="{{sheetDown}}" style="position:absolute;right:8px;top:168px;width:356px;max-height:600px;overflow-y:auto;box-sizing:border-box;padding:10px;border-radius:14px;background:#FFFDF8;border:1px solid #B9AC98;box-shadow:0 8px 22px rgba(42,36,32,0.24);display:flex;flex-direction:column;gap:8px;z-index:6">
+<button type="button" aria-label="關閉" onClick="{{closePresets}}" style="position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;color:#5E544B;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+<div style="display:flex;align-items:baseline;gap:8px;padding-right:40px;min-height:26px"><h2 style="margin:0;font-size:15px">預設</h2><span style="font-size:11px;color:#5E544B">存現在的憶痕，之後直接讀取</span></div>
+<sc-for list="{{preSlots}}" as="p" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;border:1px solid {{p.bd}};background:{{p.bg}}">
+<div style="display:flex;align-items:center;gap:8px">
+<span aria-hidden="true" style="width:44px;flex-shrink:0;display:flex;justify-content:center"><sc-if value="{{p.has}}" hint-placeholder-val="{{ true }}"><span style="position:relative;display:block;width:{{p.iw}}px;height:{{p.ih}}px"><sc-for list="{{p.mini}}" as="m" hint-placeholder-count="1"><span style="position:absolute;left:{{m.l}}px;top:{{m.t}}px;width:6px;height:6px;box-sizing:border-box;background:{{m.bg}};border:1px solid {{m.bd}}"></span></sc-for></span></sc-if><sc-if value="{{p.empty}}" hint-placeholder-val="{{ false }}"><span style="width:34px;height:34px;box-sizing:border-box;border-radius:8px;border:2px dashed #B9AC98"></span></sc-if></span>
+<span style="display:flex;flex-direction:column;line-height:1.4;flex:1;min-width:0">
+<span style="font-size:13px;font-weight:700">{{p.title}}</span>
+<span style="font-size:11px;color:#5E544B">{{p.line1}}</span>
+<sc-if value="{{p.has}}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;color:#5E544B">{{p.line2}}</span></sc-if>
+</span>
+<span style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">
+<button type="button" aria-label="{{p.saveAria}}" onClick="{{p.save}}" style="height:40px;padding:0 8px;border-radius:8px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;font:inherit;font-size:12px;cursor:pointer">存到這裡</button>
+<sc-if value="{{p.has}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{p.loadAria}}" onClick="{{p.load}}" style="height:40px;padding:0 8px;border-radius:8px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:12px;font-weight:700;cursor:pointer">讀取</button></sc-if>
+</span>
+</div>
+<sc-if value="{{p.ask}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:6px">
+<span style="flex:1;font-size:12px;line-height:1.45;font-weight:700;color:#7A4510">{{p.askText}}</span>
+<button type="button" onClick="{{p.keep}}" style="height:40px;padding:0 10px;border-radius:8px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;font:inherit;font-size:12px;cursor:pointer">取消</button>
+<button type="button" onClick="{{p.sure}}" style="height:40px;padding:0 10px;border-radius:8px;border:0;background:#7A4510;color:#FFFFFF;font:inherit;font-size:12px;font-weight:700;cursor:pointer">覆蓋</button>
+</div>
+</sc-if>
+<sc-if value="{{p.bad}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display:flex;flex-direction:column;gap:2px;padding:6px 8px;border-radius:8px;background:#F6E1E1;color:#9B2C2C;font-size:12px;line-height:1.5">
+<b>{{p.badText}}</b>
+<sc-for list="{{p.why}}" as="w" hint-placeholder-count="2"><span>・{{w}}</span></sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5">存的是：憶痕、物資的位置和方向、背包、◆、快手和挑夫的格子、誓約貼在哪。帳號共用 3 格，哪個角色都能讀；條件不合就讀不了，會列出缺什麼。讀取會換掉現在的樣子，按「重設」可以回到剛進來的樣子。格數和存法都還沒確認。</p>
 </section>
 </sc-if>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}">
@@ -486,6 +516,11 @@ class Component extends DCLogic {
   cameFrom() { return 'info'; }
   back() { this.note('草圖沒畫角色資訊頁：這裡會回到編輯角色資訊'); }
   finish() { this.note('整理好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改'); }
+  // 12/15: restoreFrom() = the layout this character had when 完成 was last pressed (null = first time, start from 0);
+  // presetsIn() / presetsOut(list) = where the 「預設」 slots are kept (the account in the departure-flow sketch; on this page, while it is open)
+  restoreFrom() { return null; }
+  presetsIn() { return null; }
+  presetsOut() { return null; }
 
   db() {
     if (this._db) return this._db;
@@ -547,7 +582,13 @@ class Component extends DCLogic {
       { bg: '#F6DDEA', bd: '1px dashed #A23B72', mc: '#A23B72' },
       { bg: 'repeating-linear-gradient(135deg,#F0CDB6 0 4px,#FBF6EC 4px 8px)', bd: '1px dashed #B4572E', mc: '#A89A86' }
     ];
-    this._db = { items: items, c: this.charOf(chars, pool, items), grids: grids, gridOrder: gridOrder, G: G, GC: GC, BC: BC, CELL: CELL };
+    // 12/15: 「預設」 has 3 slots on the account (not confirmed yet, 第 74 題). Slot 3 is an example saved by a 巨劍士 with 快手, so loading it on another character shows what is missing
+    const presets0 = [null, null, {
+      example: true, by: { name: '巨劍士', trait: '巨劍士', oathName: '巨劍士的誓約', normal: ['快手'] },
+      snap: { gid: 'warrior', sps: [[3, 4], [5, 4]], quick: [4, 5], porter: null, oath: 0,
+        inst: [{ id: 'greatsword', where: 'board', x: 2, y: 3, r: 1 }, { id: 'ironshield', where: 'board', x: 2, y: 4, r: 0 }, { id: 'hammer', where: 'board', x: 6, y: 4, r: 0 }, { id: 'water', where: 'bag' }] }
+    }];
+    this._db = { items: items, c: this.charOf(chars, pool, items), grids: grids, gridOrder: gridOrder, G: G, GC: GC, BC: BC, CELL: CELL, presets0: presets0 };
     return this._db;
   }
 
@@ -742,16 +783,87 @@ class Component extends DCLogic {
   summary(st) {
     const D = this.db(); const IT = D.items; const nm = (x) => IT[x.id].tname || IT[x.id].name;
     const host = st.oathOn ? st.inst.find((x) => x.uid === st.oathOn) : null;
-    return { grid: D.grids[st.gid].name, lv: D.grids[st.gid].lv, board: st.inst.filter((x) => x.where === 'board').map(nm), bag: st.inst.filter((x) => x.where === 'bag').map(nm), oath: host ? nm(host) : null, grade: host ? D.G[IT[host.id].g] : null, left: 10 - this.used(st.inst) };
+    return { grid: D.grids[st.gid].name, lv: D.grids[st.gid].lv, board: st.inst.filter((x) => x.where === 'board').map(nm), bag: st.inst.filter((x) => x.where === 'bag').map(nm), oath: host ? nm(host) : null, grade: host ? D.G[IT[host.id].g] : null, left: 10 - this.used(st.inst), snap: this.snap(st) };
+  }
+
+  // ---- 12/15: a layout as plain data (what 完成 hands back, and what a 「預設」 slot keeps), and back ----
+  snap(st) {
+    const oi = st.oathOn ? st.inst.findIndex((x) => x.uid === st.oathOn) : -1;
+    return {
+      gid: st.gid, sps: st.sps.map((p) => p.slice()), quick: st.quick ? st.quick.slice() : null, porter: st.porter ? st.porter.slice() : null,
+      inst: st.inst.map((x) => (x.where === 'board' ? { id: x.id, where: 'board', x: x.x, y: x.y, r: x.r || 0 } : { id: x.id, where: 'bag' })),
+      oath: oi >= 0 ? oi : null
+    };
+  }
+
+  fromSnap(s) {
+    const inst = s.inst.map((x, i) => Object.assign({ uid: 'u' + (i + 1) }, x));
+    const has = s.oath !== null && s.oath !== undefined && inst[s.oath];
+    return { gid: s.gid, sps: s.sps.map((p) => p.slice()), quick: s.quick ? s.quick.slice() : null, porter: s.porter ? s.porter.slice() : null, inst: inst, oathOn: has ? inst[s.oath].uid : null, n: inst.length + 1 };
+  }
+
+  presetList() {
+    const st = this.state;
+    if (st && st.ok && st.presets) return st.presets;
+    return this.presetsIn() || this.db().presets0;
+  }
+
+  // what a 「預設」 needs that this character does not have (empty = it can be loaded)
+  presetWhy(p) {
+    const D = this.db(); const IT = D.items; const c = D.c; const T = this.traits(); const s = p.snap; const out = [];
+    const nm = (id) => (IT[id] ? (IT[id].tname || IT[id].name) : id);
+    if (!D.grids[s.gid]) out.push('憶痕：帳號沒有這組預設用的憶痕');
+    [['quick', '快手', '多一格 ◆'], ['porter', '挑夫', '多一排格子']].forEach((t) => {
+      const had = !!s[t[0]]; const has = T.indexOf(t[0]) >= 0;
+      if (had && !has) out.push('普通特質「' + t[1] + '」：這組預設有' + t[1] + '（' + t[2] + '），現在的角色沒有');
+      if (!had && has) out.push('普通特質「' + t[1] + '」：現在的角色有' + t[1] + '（' + t[2] + '），這組預設存的時候沒有');
+    });
+    if (s.oath !== null && s.oath !== undefined && p.by.oathName !== c.oath.name) out.push('誓約：這組預設把' + p.by.oathName + '貼在' + nm(s.inst[s.oath].id) + '上，現在的角色帶的是' + c.oath.name);
+    const pool = c.pool.concat(c.ex ? [c.ex] : []); const seen = {};
+    s.inst.forEach((x) => {
+      if (seen[x.id]) return;
+      seen[x.id] = true;
+      const it = IT[x.id];
+      if (!it || pool.indexOf(x.id) < 0) out.push('物資：' + nm(x.id) + (it && it.exclusive ? '是別的角色的專屬傳說物資，' : '') + '不在這個角色的初始物資池');
+      else if (it.exclusive && !c.exOpen) out.push('物資：' + nm(x.id) + '還沒解鎖（星數 ' + c.stars + '）');
+    });
+    const cost = s.inst.reduce((a, x) => a + (IT[x.id] ? IT[x.id].cost : 0), 0);
+    if (cost > 10) out.push('點數：這組預設要 ' + cost + ' 點，只有 10 點');
+    return out;
+  }
+
+  loadPreset(k) {
+    if (this._block) return;
+    const st = this.cur(); const p = st.presets[k];
+    if (!p) return;
+    const why = this.presetWhy(p);
+    if (why.length) { this.put({ preBad: { k: k, why: why }, preAsk: null, msg: null }); return; }
+    const g = this.db().grids[p.snap.gid];
+    this.put(Object.assign(this.fromSnap(p.snap), { lock: null, detail: null, preBad: null, preAsk: null, msg: '讀取了預設 ' + (k + 1) + '：' + g.name + ' Lv' + g.lv + '，物資、◆ 和誓約都照存的時候放好了' }));
+    this.later();
+  }
+
+  savePreset(k, sure) {
+    if (this._block) return;
+    const st = this.cur(); const c = this.db().c;
+    if (st.presets[k] && !sure) { this.put({ preAsk: k, preBad: null }); return; }
+    const p = { by: { name: c.name, trait: c.trait, oathName: c.oath.name, normal: this.traits().map((t) => (t === 'quick' ? '快手' : '挑夫')) }, snap: this.snap(st) };
+    const list = st.presets.slice(); list[k] = p;
+    this.presetsOut(list);
+    this.put({ presets: list, preAsk: null, preBad: null, msg: '存到預設 ' + (k + 1) + ' 了：哪個角色都能讀，條件不合會列出缺什麼' });
+    this.later();
   }
 
   initial(first) {
     const c = this.db().c; const gid = c.gridId;
+    // 12/15: a character that was arranged before (完成 pressed) opens the way it was left, not from 0
+    const sv = this.restoreFrom();
+    if (sv) return Object.assign(this.fromSnap(sv), { ok: true, warned: false, drag: null, lock: null, msg: null, tab: 'pool', detail: null, presets: this.presetList(), preAsk: null, preBad: null });
     const inst = []; let n = 1;
     c.preset.board.forEach((p) => { inst.push({ uid: 'u' + n, id: p[0], where: 'board', x: p[1], y: p[2], r: 0 }); n += 1; });
     c.preset.bag.forEach((id) => { inst.push({ uid: 'u' + n, id: id, where: 'bag' }); n += 1; });
     // 12/13: the oath never sticks by itself, so it starts in its row
-    const st = { ok: true, gid: gid, sps: this.spsOf(gid), quick: null, porter: null, inst: inst, oathOn: null, warned: false, n: n, drag: null, lock: null, msg: null, tab: 'pool', detail: (first && this.openFirst() === 'oath') ? { kind: 'oath' } : null };
+    const st = { ok: true, gid: gid, sps: this.spsOf(gid), quick: null, porter: null, inst: inst, oathOn: null, warned: false, n: n, drag: null, lock: null, msg: null, tab: 'pool', detail: (first && this.openFirst() === 'oath') ? { kind: 'oath' } : null, presets: this.presetList(), preAsk: null, preBad: null };
     return this.setTraitCells(st);
   }
 
@@ -1313,6 +1425,44 @@ class Component extends DCLogic {
       };
     });
 
+    // 12/15: the 「預設」 sheet (3 slots): what each holds, with a small map of its 憶痕
+    const preSlots = st.presets.map((p, k) => {
+      const ask = st.preAsk === k; const bad = !!(st.preBad && st.preBad.k === k);
+      const slot = {
+        title: '預設 ' + (k + 1) + (p && p.example ? '（舉例）' : ''), ask: ask, bad: bad, why: bad ? st.preBad.why : [],
+        askText: '預設 ' + (k + 1) + ' 已經存了：要用現在的憶痕覆蓋嗎？原本存的會不見',
+        badText: '讀不了預設 ' + (k + 1) + '，缺少這些條件：',
+        save: () => this.savePreset(k, false), sure: () => this.savePreset(k, true), keep: () => this.put({ preAsk: null }),
+        saveAria: '把現在的憶痕存到預設 ' + (k + 1) + (p ? '（已經存了，會先問要不要覆蓋）' : ''),
+        bd: bad ? '#9B2C2C' : (ask ? '#7A4510' : '#D9CFBF'), bg: p ? '#FFFDF8' : '#F7F1E6'
+      };
+      if (!p) return Object.assign(slot, { has: false, empty: true, line1: '空的：按「存到這裡」把現在的憶痕存起來', line2: '', mini: [], iw: 0, ih: 0, load: () => null, loadAria: '' });
+      const s = p.snap; const g = D.grids[s.gid] || { name: '？', lv: '', rows: ['#'] };
+      const nb = s.inst.filter((x) => x.where === 'board').length;
+      const oi = (s.oath !== null && s.oath !== undefined) ? s.inst[s.oath] : null;
+      const KS = D.grids[s.gid] ? this.kinds({ gid: s.gid, sps: s.sps, quick: s.quick, porter: s.porter, inst: [] }) : this.blank();
+      let x0 = 9; let y0 = 9; let x1 = 0; let y1 = 0;
+      for (let y = 0; y < 10; y += 1) for (let x = 0; x < 10; x += 1) if (KS[y][x]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+      const mini = [];
+      for (let y = y0; y <= y1; y += 1) {
+        for (let x = x0; x <= x1; x += 1) {
+          const kk = KS[y][x];
+          if (kk) mini.push({ l: (x - x0) * 6, t: (y - y0) * 6, bg: kk === 2 ? '#1D6A72' : (kk === 3 ? '#A23B72' : (kk === 4 ? '#F0CDB6' : '#FBF6EC')), bd: '#8C7F6E' });
+        }
+      }
+      s.inst.forEach((x) => {
+        if (x.where !== 'board' || !IT[x.id]) return;
+        const gc = GC[IT[x.id].g];
+        this.shp(x.id, x.r).forEach((q) => mini.push({ l: (x.x + q[0] - x0) * 6, t: (x.y + q[1] - y0) * 6, bg: gc.bg, bd: gc.bd }));
+      });
+      return Object.assign(slot, {
+        has: true, empty: false, mini: mini, iw: (x1 - x0 + 1) * 6, ih: (y1 - y0 + 1) * 6,
+        line1: g.name + ' Lv' + g.lv + '・憶痕 ' + nb + ' 件・背包 ' + (s.inst.length - nb) + ' 件',
+        line2: p.by.name + '存的・' + (p.by.normal.length ? p.by.normal.join('、') : '沒有影響憶痕的特質') + '・' + (oi && IT[oi.id] ? '誓約貼在' + (IT[oi.id].tname || IT[oi.id].name) : '誓約沒貼'),
+        load: () => this.loadPreset(k), loadAria: '讀取預設 ' + (k + 1) + '：換成存的樣子'
+      });
+    });
+
     return {
       onDown: () => this.rootDown(),
       onMove: (e) => this.move(e),
@@ -1335,7 +1485,13 @@ class Component extends DCLogic {
         }
         this.finish(this.summary(st));
       },
-      reset: () => { this.setState(Object.assign(this.initial(false), { msg: '重設了：回到剛進來的樣子，無名憶痕、什麼都沒挑（每次進來都從 0 開始）' })); this.later(); },
+      // 12/15: 重設 = back to how the page opened this time: the last 完成 for a character arranged before, else from 0 (not confirmed yet, 第 77 題)
+      reset: () => { const sv = !!this.restoreFrom(); this.setState(Object.assign(this.initial(false), { msg: sv ? '重設了：回到剛進來的樣子（上次按「完成」時整理好的樣子）' : '重設了：回到剛進來的樣子，無名憶痕、什麼都沒挑' })); this.later(); },
+      openPresets: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'preset') ? null : { kind: 'preset' }, lock: null, preAsk: null, preBad: null, msg: null }); },
+      closePresets: () => this.put({ detail: null, preAsk: null, preBad: null }),
+      preSlots: preSlots, showPresets: kind === 'preset',
+      preExp: kind === 'preset' ? 'true' : 'false', preBg: kind === 'preset' ? '#DCEBEC' : '#FFFDF8',
+      preAria: '預設：把現在的憶痕存起來，或讀取存好的（3 格，哪個角色都能讀）',
       closeDetail: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.back) ? { kind: dt.back } : null, lock: null }); },
       closeAria: (det && det.back) ? '回到背包' : '關閉',
       openBag: () => this.put({ detail: { kind: 'bag' }, lock: null }),
@@ -1382,7 +1538,7 @@ class Component extends DCLogic {
       bagBs: bagOver ? 'solid' : 'dashed', bagBd: bagOver ? '#1D6A72' : '#8C7F6E', bagBg: bagOver ? '#DCEBEC' : '#F7F1E6',
       listBg: listOver ? '#D6CBB8' : '#E4DACA',
       groups: groups,
-      showDetail: !!det && kind !== 'grid', dOath: kind === 'oath', dItem: kind === 'item', dBag: kind === 'bag',
+      showDetail: !!det && kind !== 'grid' && kind !== 'preset', dOath: kind === 'oath', dItem: kind === 'item', dBag: kind === 'bag',
       sheetAria: kind === 'oath' ? '誓約說明' : (kind === 'bag' ? '背包' : '物資說明'),
       oathNote: c.pool.concat(c.ex ? [c.ex] : []).some((id) => IT[id].tags.indexOf(c.oath.tag) >= 0) ? '' : '初始物資池裡還沒有帶「' + c.oath.tag + '」的物資，出發時貼不上（配的免費物資還沒定）',
       hasOathNote: !c.pool.concat(c.ex ? [c.ex] : []).some((id) => IT[id].tags.indexOf(c.oath.tag) >= 0),

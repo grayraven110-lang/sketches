@@ -582,7 +582,7 @@ class Component extends DCLogic {
       { bg: '#F6DDEA', bd: '1px dashed #A23B72', mc: '#A23B72' },
       { bg: 'repeating-linear-gradient(135deg,#F0CDB6 0 4px,#FBF6EC 4px 8px)', bd: '1px dashed #B4572E', mc: '#A89A86' }
     ];
-    // 12/15: 「預設」 has 3 slots on the account (not confirmed yet, 第 74 題). Slot 3 is an example saved by a 巨劍士 with 快手, so loading it on another character shows what is missing
+    // 12/15: 「預設」 has 3 slots on the account (not confirmed yet, 第 82 題). Slot 3 is an example saved by a 巨劍士 with 快手, so loading it on another character shows what is missing
     const presets0 = [null, null, {
       example: true, by: { name: '巨劍士', trait: '巨劍士', oathName: '巨劍士的誓約', normal: ['快手'] },
       snap: { gid: 'warrior', sps: [[3, 4], [5, 4]], quick: [4, 5], porter: null, oath: 0,
@@ -1485,7 +1485,7 @@ class Component extends DCLogic {
         }
         this.finish(this.summary(st));
       },
-      // 12/15: 重設 = back to how the page opened this time: the last 完成 for a character arranged before, else from 0 (not confirmed yet, 第 77 題)
+      // 12/15: 重設 = back to how the page opened this time: the last 完成 for a character arranged before, else from 0 (not confirmed yet, 第 85 題)
       reset: () => { const sv = !!this.restoreFrom(); this.setState(Object.assign(this.initial(false), { msg: sv ? '重設了：回到剛進來的樣子（上次按「完成」時整理好的樣子）' : '重設了：回到剛進來的樣子，無名憶痕、什麼都沒挑' })); this.later(); },
       openPresets: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'preset') ? null : { kind: 'preset' }, lock: null, preAsk: null, preBad: null, msg: null }); },
       closePresets: () => this.put({ detail: null, preAsk: null, preBad: null }),

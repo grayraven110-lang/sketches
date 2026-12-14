@@ -49,7 +49,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"></div></div>
-<p class="note">物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上，沒貼就按「完成」會提醒一次。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
+<p class="note">每次進來都從 0 開始：空的無名憶痕、什麼都沒挑。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上，沒貼就按「完成」會提醒一次。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
 </div>
 <template id="tpl">
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420;user-select:none;-webkit-user-select:none" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" onPointerCancel="{{onLeave}}">
@@ -262,7 +262,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <span style="display:flex;flex-direction:column;line-height:1.4;flex:1;min-width:0"><span style="font-size:13px;font-weight:700">{{g.name}} Lv{{g.lv}}<span style="font-size:11px;color:#1D6A72;margin-left:6px">{{g.now}}</span></span><span style="font-size:11px;color:#5E544B">{{g.desc}}</span></span>
 </button>
 </sc-for>
-<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5">大小、形狀、效果都是舉例；按「重設」換回原本的憶痕。</p>
+<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5">大小、形狀、效果都是舉例；按「重設」回到剛進來的樣子：無名憶痕、什麼都沒挑。</p>
 </section>
 </sc-if>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}">
@@ -515,13 +515,14 @@ class Component extends DCLogic {
         name: '術士', seat: 'P1', trait: '術士', init: '術', gridId: 'nameless',
         oath: { name: '術士的誓約', tag: '觸媒', kill: [1, 2, 3, 4, 5], fxName: '灼燒', vals: ['2 層', '4 層', '6 層', '8 層', '10 層'], pre: '開戰給敵人 ', post: '灼燒' },
         ex: 'starbook', exOpen: true, stars: '5／5', pool: pool,
-        preset: { board: [['water', 7, 6]], bag: ['water'] }
+        // 12/14 noon (Q42): every character starts from 0 on an empty 無名憶痕; preset stays empty (the logic tests put their fixtures here)
+        preset: { board: [], bag: [] }
       },
       warrior: {
-        name: '巨劍士', seat: 'P2', trait: '巨劍士', init: '巨', gridId: 'warrior',
+        name: '巨劍士', seat: 'P2', trait: '巨劍士', init: '巨', gridId: 'nameless',
         oath: { name: '巨劍士的誓約', tag: '重型', kill: [1, 2, 3, 4, 5], fxName: '增傷', vals: ['+3%', '+5%', '+8%', '+12%', '+16%'], pre: '造成的傷害 ', post: '' },
         ex: 'unbending', exOpen: true, stars: '5／5', pool: pool,
-        preset: { board: [['water', 6, 6]], bag: ['water'] }
+        preset: { board: [], bag: [] }
       }
     };
     const G = ['普通', '稀有', '高級', '史詩', '傳說'];
@@ -1315,7 +1316,7 @@ class Component extends DCLogic {
         if (!st.oathOn && !st.warned) { this.put({ warned: true, msg: o.name + '還沒貼，這一局不會生效：要生效就拖到帶「' + o.tag + '」的物資上；不貼也行，再按一次「完成」' }); this.later(); return; }
         this.note('整理好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改');
       },
-      reset: () => { this.setState(Object.assign(this.initial(false), { msg: '重設了：回到預設的憶痕、挑法和擺法（之後進房間，會照上次出發的樣子）' })); this.later(); },
+      reset: () => { this.setState(Object.assign(this.initial(false), { msg: '重設了：回到剛進來的樣子，無名憶痕、什麼都沒挑（每次進來都從 0 開始）' })); this.later(); },
       closeDetail: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.back) ? { kind: dt.back } : null, lock: null }); },
       closeAria: (det && det.back) ? '回到背包' : '關閉',
       openBag: () => this.put({ detail: { kind: 'bag' }, lock: null }),

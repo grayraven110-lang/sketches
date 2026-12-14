@@ -1,0 +1,2627 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>出發流程・互動草圖</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap">
+<style>
+@keyframes fl-spin{to{transform:rotate(360deg)}}
+.fl button:focus-visible,.fl input:focus-visible{outline:3px solid #C98A2E;outline-offset:2px}
+.fl input::placeholder{color:#A89A86}
+.fl .scr::-webkit-scrollbar{height:6px;width:6px}
+.fl .scr::-webkit-scrollbar-thumb{background:#B9AC98;border-radius:3px}
+</style>
+<style>
+body{margin:0}
+a{color:#1D6A72}a:hover{color:#134A50}
+</style>
+<style>
+html,body{height:100%}
+body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-serif;-webkit-text-size-adjust:100%}
+.page{min-height:100%;box-sizing:border-box;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bar{width:100%;max-width:760px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px}
+.bar h1{margin:0;font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;white-space:nowrap}
+.seg{display:flex;align-items:center;gap:6px}
+.seg>span{font-size:12px;color:#5E544B;white-space:nowrap}
+.seg>div{display:flex;border:1px solid #8C7F6E;border-radius:10px;overflow:hidden;background:#FFFDF8}
+.seg button{height:40px;padding:0 12px;border:0;border-left:1px solid #CBBFAE;background:transparent;color:#2A2420;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:#EFE7D8}
+.seg button:focus-visible{outline:3px solid #C98A2E;outline-offset:-3px}
+.frame{position:relative;flex-shrink:0}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(42,36,32,0.28);-webkit-touch-callout:none;background:#EFE7D8}
+.phone>.host{position:absolute;left:0;top:0;width:390px;height:844px}
+.phone>.host[hidden]{display:none}
+.note{margin:0;max-width:560px;font-size:12px;line-height:1.6;color:#5E544B;text-align:center}
+.note a{color:#1D6A72}
+@media (max-width:720px){.bar h1,.seg>span,.seg .lg{display:none}.seg button{padding:0 10px}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar">
+<h1>出發流程・互動草圖</h1>
+<div class="seg"><span id="go-label">從哪裡看</span><div role="group" aria-labelledby="go-label">
+<button type="button" data-go="start">從頭<span class="lg">（大廳）</span></button>
+<button type="button" data-go="solo">個人書頁</button>
+<button type="button" data-go="host">共寫篇章<span class="lg">：開房</span></button>
+<button type="button" data-go="guest">共寫篇章<span class="lg">：加入</span></button>
+</div></div>
+</div>
+<div class="frame" id="frame"><div class="phone" id="phone"><div class="host" id="flow"></div><div class="host" id="items" hidden></div></div></div>
+<p class="note">出發的整個流程：從大廳的「開始遊戲」選模式，畫到讀取畫面。個人書頁和共寫篇章兩條都能走；共寫篇章的書友都是假的示意，會自己加入、選角色、整理、準備。初始物資整理就是<a href="../initial-items/">另一份草圖</a>的方案 D，每次進來都從 0 開始。劇本、故事卡、房間、角色的名字和數字都是舉例。</p>
+</div>
+<template id="tpl-flow">
+<div class="fl" style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420">
+
+<sc-if value="{{isTitle}}">
+<div data-k="title" style="position:absolute;left:0;top:0;width:390px;height:844px;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#2A2420 0%,#3A2F28 58%,#4E3E31 100%);color:#F6F0E4">
+<div style="margin-top:150px;width:300px;height:190px;box-sizing:border-box;border:2px solid #C98A2E;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 0 0 6px rgba(201,138,46,0.18)">
+<span style="font-size:12px;letter-spacing:6px;color:#E3B868">大廳</span>
+<span style="font-family:'Noto Serif TC',serif;font-size:30px;font-weight:700">（遊戲標題）</span>
+<span style="font-size:12px;color:#CBBFAE">標題和背景都還沒定</span>
+</div>
+<div style="margin-top:84px;width:264px;display:flex;flex-direction:column;gap:12px">
+<button type="button" onClick="{{goMode}}" style="height:58px;border-radius:12px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.3)">開始遊戲</button>
+<button type="button" aria-disabled="true" onClick="{{noContinue}}" style="height:48px;border-radius:12px;border:1px solid #6B5E52;background:transparent;color:#A89A86;font:inherit;font-size:15px;cursor:pointer">繼續遊戲</button>
+<button type="button" aria-disabled="true" onClick="{{noSettings}}" style="height:48px;border-radius:12px;border:1px solid #6B5E52;background:transparent;color:#A89A86;font:inherit;font-size:15px;cursor:pointer">設定</button>
+</div>
+<p style="margin:auto 0 30px;font-size:12px;color:#CBBFAE">草圖從「開始遊戲」畫到讀取畫面</p>
+</div>
+</sc-if>
+
+<sc-if value="{{hasHdr}}">
+<header data-k="hdr" style="position:absolute;left:0;top:0;width:390px;height:52px;box-sizing:border-box;padding:0 10px 0 4px;display:flex;align-items:center;gap:6px;background:#2A2420;color:#F6F0E4;z-index:5">
+<sc-if value="{{hdrHasBack}}">
+<button type="button" aria-label="{{hdrBackAria}}" onClick="{{hdrBack}}" style="height:44px;min-width:44px;padding:0 6px 0 0;display:flex;align-items:center;gap:0;border:0;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>{{hdrBackLabel}}</button>
+</sc-if>
+<sc-if value="{{hdrNoBack}}"><span style="width:8px"></span></sc-if>
+<h1 style="margin:0;font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;white-space:nowrap">{{hdrTitle}}</h1>
+<span style="font-size:12px;color:#CBBFAE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">{{hdrSub}}</span>
+<span style="margin-left:auto;flex-shrink:0;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:{{hdrChipBg}};color:#FFFFFF;white-space:nowrap">{{hdrChip}}</span>
+</header>
+</sc-if>
+
+<sc-if value="{{isMode}}">
+<div data-k="mode" style="position:absolute;left:0;top:52px;width:390px;height:792px;box-sizing:border-box;padding:24px 16px;display:flex;flex-direction:column;gap:16px">
+<p style="margin:0;font-size:13px;color:#5E544B">「開始遊戲」之後選一種玩法：</p>
+<button type="button" onClick="{{pickSolo}}" style="display:flex;align-items:center;gap:16px;min-height:150px;box-sizing:border-box;padding:16px;border-radius:16px;border:2px solid #1D6A72;background:#FFFDF8;font:inherit;color:#2A2420;text-align:left;cursor:pointer">
+<span aria-hidden="true" style="width:64px;height:64px;flex-shrink:0;border-radius:14px;background:#DCEBEC;color:#1D6A72;display:flex;align-items:center;justify-content:center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"></path><path d="M5 17a3 3 0 0 1 3-3h10"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:4px;line-height:1.5"><b style="font-family:'Noto Serif TC',serif;font-size:20px">個人書頁</b><span style="font-size:13px">單人：隊伍 1～4 個角色都由你操作</span><span style="font-size:12px;color:#5E544B">不做中途加入，書房裡直接按「啟程」</span></span>
+</button>
+<button type="button" onClick="{{pickCoop}}" style="display:flex;align-items:center;gap:16px;min-height:150px;box-sizing:border-box;padding:16px;border-radius:16px;border:2px solid #7A4510;background:#FFFDF8;font:inherit;color:#2A2420;text-align:left;cursor:pointer">
+<span aria-hidden="true" style="width:64px;height:64px;flex-shrink:0;border-radius:14px;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5h-6.5z"></path><path d="M21.5 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5h6.5z"></path></svg></span>
+<span style="display:flex;flex-direction:column;gap:4px;line-height:1.5"><b style="font-family:'Noto Serif TC',serif;font-size:20px">共寫篇章</b><span style="font-size:13px">線上 1～4 人合作</span><span style="font-size:12px;color:#5E544B">先到書館找書友、輸入房間代碼，或自己開房</span></span>
+</button>
+<p style="margin:0;font-size:12px;line-height:1.6;color:#5E544B">個人書頁和共寫篇章的存檔分開。共寫篇章的書友在草圖裡都是假的示意：會自己加入、選角色、準備。</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isLib}}">
+<div data-k="lib" style="position:absolute;left:0;top:52px;width:390px;height:792px">
+<div style="position:absolute;left:0;top:0;width:390px;box-sizing:border-box;padding:10px 12px 0;display:flex;flex-direction:column;gap:4px">
+<label for="fl-code" style="font-size:12px;font-weight:700">輸入房間代碼直接加入</label>
+<div style="display:flex;gap:8px">
+<input id="fl-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="例：K7P2QX" value="{{libCode}}" onInput="{{codeInput}}" onKeyDown="{{codeKey}}" style="flex:1;min-width:0;height:44px;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;font:inherit;font-size:18px;font-weight:700;letter-spacing:4px">
+<button type="button" onClick="{{codeJoin}}" style="height:44px;padding:0 18px;border-radius:10px;border:0;background:{{codeBtnBg}};color:#FFFFFF;font:inherit;font-size:14px;font-weight:700;cursor:pointer">加入</button>
+</div>
+<span style="font-size:11px;color:{{codeHintC}}">{{codeHint}}</span>
+</div>
+<div style="position:absolute;left:0;top:100px;width:390px;box-sizing:border-box;padding:0 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+<b style="font-size:13px;margin-right:2px">找書友</b>
+<sc-for list="{{chips}}" as="f">
+<button type="button" aria-label="{{f.aria}}" onClick="{{f.click}}" style="height:32px;padding:0 10px;border-radius:999px;border:1px solid {{f.bd}};background:{{f.bg}};color:{{f.c}};font:inherit;font-size:12px;cursor:pointer">{{f.label}}</button>
+</sc-for>
+<button type="button" role="checkbox" aria-checked="{{privOn}}" onClick="{{togglePriv}}" style="height:32px;padding:0 4px;display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#2A2420;font:inherit;font-size:12px;cursor:pointer"><span aria-hidden="true" style="width:18px;height:18px;box-sizing:border-box;border-radius:4px;border:2px solid #1D6A72;background:{{privBox}};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1">{{privMark}}</span>顯示私人房</button>
+</div>
+<div class="scr" style="position:absolute;left:0;top:178px;width:390px;height:534px;overflow-y:auto;box-sizing:border-box;padding:0 12px 12px;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{rooms}}" as="r">
+<button type="button" aria-label="{{r.aria}}" onClick="{{r.click}}" style="flex-shrink:0;display:flex;align-items:center;gap:10px;min-height:70px;box-sizing:border-box;padding:8px 12px 8px 8px;border-radius:12px;border:1px solid #CBBFAE;background:{{r.bg}};font:inherit;text-align:left;color:#2A2420;cursor:pointer">
+<span aria-hidden="true" style="width:8px;align-self:stretch;border-radius:4px;background:{{r.color}}"></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<span style="font-size:14px;font-weight:700;display:flex;align-items:center;gap:4px"><sc-if value="{{r.priv}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7A4510" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></sc-if>{{r.name}}</span>
+<span style="font-size:12px;color:#5E544B">{{r.sub}}</span>
+</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+<span style="font-size:13px;font-weight:700">{{r.n}}／4</span>
+<span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:{{r.stBg}};color:{{r.stC}};white-space:nowrap">{{r.st}}</span>
+</span>
+</button>
+</sc-for>
+<sc-if value="{{noRooms}}"><p style="margin:24px 0 0;text-align:center;font-size:13px;color:#5E544B">沒有符合篩選的隊伍</p></sc-if>
+<p style="margin:4px 0 0;font-size:11px;line-height:1.6;color:#5E544B">房間都是假的示意。點等待中的隊伍就加入（自動坐進下一個空位）；冒險中的隊伍加入後先觀戰。有鎖的是私人房，要輸入密碼。</p>
+</div>
+<div style="position:absolute;left:0;top:720px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;background:#2A2420">
+<button type="button" onClick="{{createRoom}}" style="flex:1;height:50px;border-radius:12px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">建立隊伍（成為房主）</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSetup}}">
+<div data-k="setup" style="position:absolute;left:0;top:52px;width:390px;height:792px">
+<div style="position:absolute;left:0;top:0;width:390px;height:120px;background:#3A2F28">
+<span style="position:absolute;left:14px;top:6px;font-size:11px;color:#CBBFAE">劇本（像書架上的書脊，左右滑動）</span>
+<div class="scr" role="listbox" aria-label="劇本" style="position:absolute;left:0;top:24px;width:390px;height:96px;box-sizing:border-box;padding:0 14px;display:flex;gap:10px;align-items:flex-end;overflow-x:auto">
+<sc-for list="{{spines}}" as="b">
+<button type="button" role="option" aria-selected="{{b.sel}}" aria-label="{{b.aria}}" onClick="{{b.click}}" style="flex-shrink:0;width:54px;height:{{b.h}}px;box-sizing:border-box;padding:0;border-radius:6px 6px 0 0;border:3px solid {{b.bd}};border-bottom:0;background:{{b.bg}};color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="writing-mode:vertical-rl;font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;letter-spacing:3px">{{b.name}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="position:absolute;left:0;top:120px;width:390px;height:168px;box-sizing:border-box;padding:14px 16px;background:{{pvBg}};color:#FFFFFF;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;letter-spacing:1px;opacity:0.85">劇本預覽（背景跟著劇本換主題）</span>
+<h2 style="margin:0;font-family:'Noto Serif TC',serif;font-size:22px">{{pvName}}</h2>
+<p style="margin:0;font-size:12px;line-height:1.65;opacity:0.94">{{pvText}}</p>
+</div>
+<div class="scr" style="position:absolute;left:0;top:288px;width:390px;height:432px;overflow-y:auto;box-sizing:border-box;padding:12px 14px 18px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="margin:0;font-size:13px">難度</h3>
+<div style="display:flex;gap:8px">
+<sc-for list="{{diffs}}" as="d">
+<button type="button" aria-pressed="{{d.on}}" onClick="{{d.click}}" style="flex:1;height:58px;box-sizing:border-box;border-radius:12px;border:2px solid {{d.bd}};background:{{d.bg}};color:{{d.c}};font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer"><b style="font-size:15px">{{d.name}}</b><span style="font-size:11px">{{d.sub}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="margin:0;font-size:13px">故事卡</h3>
+<button type="button" aria-haspopup="dialog" aria-label="{{cardAria}}" onClick="{{openCards}}" style="display:flex;align-items:center;gap:10px;min-height:60px;box-sizing:border-box;padding:8px 12px;border-radius:12px;border:2px solid #7A4510;background:#FBF3E2;font:inherit;color:#2A2420;text-align:left;cursor:pointer">
+<span aria-hidden="true" style="width:34px;height:44px;flex-shrink:0;border-radius:6px;background:#7A4510;color:#F3D9A4;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700">卡</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.4"><b style="font-size:14px">{{cardName}}</b><span style="font-size:12px;color:#5E544B">{{cardFx}}</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</button>
+<span style="font-size:11px;color:#5E544B">房主跟劇本一起選；插槽數、能不能不帶還沒定，草圖先畫 1 格</span>
+</div>
+<sc-if value="{{setupCoop}}">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="margin:0;font-size:13px">房間條件</h3>
+<label style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:64px;flex-shrink:0">房間名稱</span><input type="text" maxlength="12" value="{{roomName}}" onInput="{{nameInput}}" style="flex:1;min-width:0;height:42px;box-sizing:border-box;padding:0 10px;border-radius:10px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;font:inherit;font-size:14px"></label>
+<label style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:64px;flex-shrink:0">密碼</span><input type="text" maxlength="8" autocomplete="off" placeholder="選填：有密碼就是私人房" value="{{roomPass}}" onInput="{{passInput}}" style="flex:1;min-width:0;height:42px;box-sizing:border-box;padding:0 10px;border-radius:10px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;font:inherit;font-size:14px"></label>
+</div>
+</sc-if>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px">
+<span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px">支線</b><span style="font-size:11px;color:#5E544B">支線是什麼樣的設定還沒定，先畫成開關</span></span>
+<button type="button" role="switch" aria-checked="{{sideOn}}" aria-label="支線" onClick="{{toggleSide}}" style="width:58px;height:32px;flex-shrink:0;box-sizing:border-box;padding:3px;border-radius:999px;border:0;background:{{sideBg}};cursor:pointer;display:flex;justify-content:{{sideJc}}"><span style="width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.3)"></span></button>
+</div>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px">
+<span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px">個人掉落的選擇秒數</b><span style="font-size:11px;color:#5E544B">一人操作多個角色時，每個角色輪流各自倒數</span></span>
+<button type="button" aria-label="少 5 秒" onClick="{{secsMinus}}" style="width:40px;height:40px;border-radius:10px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;font:inherit;font-size:18px;cursor:pointer">−</button>
+<b style="width:52px;text-align:center;font-size:15px">{{secs}} 秒</b>
+<button type="button" aria-label="多 5 秒" onClick="{{secsPlus}}" style="width:40px;height:40px;border-radius:10px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;font:inherit;font-size:18px;cursor:pointer">＋</button>
+</div>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px;opacity:0.6">
+<span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px">其他細節設定</b><span style="font-size:11px;color:#5E544B">有哪些還沒定</span></span>
+</div>
+<sc-if value="{{setupSolo}}"><p style="margin:0;font-size:11px;color:#5E544B">個人書頁不顯示房間名稱和密碼。</p></sc-if>
+<sc-if value="{{setupEdit}}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#9B2C2C">{{setupEditNote}}</p></sc-if>
+</div>
+<div style="position:absolute;left:0;top:720px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#2A2420">
+<button type="button" onClick="{{setupBack}}" style="height:50px;padding:0 18px;border-radius:12px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:14px;cursor:pointer">返回</button>
+<button type="button" onClick="{{setupOk}}" style="flex:1;height:50px;border-radius:12px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">{{setupOkLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCreating}}">
+<div data-k="creating" role="status" style="position:absolute;left:0;top:0;width:390px;height:844px;background:rgba(42,36,32,0.88);color:#F6F0E4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:30">
+<span aria-hidden="true" style="width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:4px solid rgba(246,240,228,0.25);border-top-color:#C98A2E;animation:fl-spin 0.9s linear infinite"></span>
+<span style="font-size:16px;font-weight:700">正在建立房間……</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isRoom}}">
+<div data-k="room" style="position:absolute;left:0;top:52px;width:390px;height:792px">
+<div style="position:absolute;left:0;top:0;width:390px;height:28px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#E4D9C6;font-size:12px" role="status">
+<b style="flex-shrink:0;color:#7A4510">系統</b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{roomMsg}}</span>
+</div>
+<div style="position:absolute;left:0;top:28px;width:390px;height:56px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;gap:2px;border-bottom:1px solid #D9CFBF">
+<sc-if value="{{canArrow}}"><button type="button" aria-label="上一個劇本" onClick="{{prevScript}}" style="width:38px;height:44px;flex-shrink:0;border:0;background:transparent;color:#2A2420;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button></sc-if>
+<sc-if value="{{noArrow}}"><span style="width:8px;flex-shrink:0"></span></sc-if>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35">
+<span style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:{{scriptC}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{roomScript}}</span>
+<span style="font-size:11px;color:#5E544B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{roomSub}}</span>
+</div>
+<sc-if value="{{canArrow}}"><button type="button" aria-label="下一個劇本" onClick="{{nextScript}}" style="width:38px;height:44px;flex-shrink:0;border:0;background:transparent;color:#2A2420;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button></sc-if>
+<button type="button" aria-label="{{enemyAria}}" onClick="{{openEnemy}}" style="height:44px;flex-shrink:0;margin-left:4px;padding:0 8px;box-sizing:border-box;border-radius:10px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;display:flex;align-items:center;gap:4px;font:inherit;font-size:12px;font-weight:700;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4A3A2E" d="M4.5 21v-8.5a7.5 7.5 0 0 1 15 0V21l-2.6-2.1-2.4 2.1-2.5-2.1-2.5 2.1-2.4-2.1z"></path><path fill="#4A3A2E" d="M7 7.6L4.6 3.2l4.3 2.9zM17 7.6l2.4-4.4-4.3 2.9z"></path><circle cx="9.3" cy="12.2" r="1.5" fill="#FFFDF8"></circle><circle cx="14.7" cy="12.2" r="1.5" fill="#FFFDF8"></circle></svg><span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.25"><span style="font-size:10px;font-weight:400;color:#6B5E50">{{enemyTop}}</span><span>{{enemyText}}</span></span></button>
+</div>
+<div style="position:absolute;left:0;top:92px;width:390px;box-sizing:border-box;padding:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<sc-for list="{{seatCards}}" as="s">
+<button type="button" aria-label="{{s.aria}}" onClick="{{s.click}}" style="position:relative;height:262px;box-sizing:border-box;padding:0;border-radius:12px;border:3px {{s.bs}} {{s.color}};background:{{s.bg}};font:inherit;color:#2A2420;text-align:left;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start">
+<span style="display:flex;align-items:center;gap:6px;height:30px;flex-shrink:0;padding:0 8px;background:{{s.band}};color:#FFFFFF;font-size:13px;font-weight:700"><span>{{s.seat}}</span><span style="font-size:12px;font-weight:500">{{s.op}}</span><span style="margin-left:auto;font-size:11px;font-weight:700">{{s.tag}}</span></span>
+<sc-if value="{{s.has}}">
+<span style="display:flex;align-items:center;gap:8px;padding:8px 8px 4px">
+<span aria-hidden="true" style="width:42px;height:42px;flex-shrink:0;border-radius:50%;background:{{s.av}};color:#F6F0E4;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700">{{s.init}}</span>
+<span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><b style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.name}}</b><span style="font-size:11px;color:#5E544B">{{s.kind}}</span></span>
+</span>
+<span style="padding:0 8px;font-size:11px;line-height:1.55;color:#5E544B">特殊：{{s.special}}</span>
+<span style="padding:0 8px;font-size:11px;line-height:1.55;color:#5E544B">普通：{{s.normal}}</span>
+<span style="margin:6px 8px 0;padding:6px 8px;border-radius:8px;background:{{s.kitBg}};font-size:11px;line-height:1.55;display:flex;flex-direction:column"><b style="font-size:11px">{{s.kit1}}</b><span>{{s.kit2}}<span style="white-space:nowrap">{{s.kit2b}}</span></span><span>{{s.kit3}}</span></span>
+</sc-if>
+<sc-if value="{{s.none}}">
+<span style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center">
+<span aria-hidden="true" style="width:46px;height:58px;box-sizing:border-box;border-radius:4px 8px 8px 4px;border:2px dashed #B9AC98;background:#FBF6EC"></span>
+<b style="font-size:14px;color:#8C7F6E">未選擇角色</b>
+<span style="font-size:11px;line-height:1.55;color:#8C7F6E">{{s.noneText}}</span>
+<span style="font-size:12px;line-height:1.5;font-weight:700;color:#1D6A72">{{s.noneAct}}</span>
+</span>
+</sc-if>
+<sc-if value="{{s.ready}}"><span aria-hidden="true" style="position:absolute;right:8px;bottom:12px;transform:rotate(-12deg);padding:3px 8px;border:3px double #9B2C2C;border-radius:6px;color:#9B2C2C;font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;background:rgba(255,253,248,0.88)">準備完成</span></sc-if>
+<sc-if value="{{s.bubble}}"><span style="position:absolute;left:8px;right:8px;top:36px;padding:7px 8px;border-radius:10px;background:#2A2420;color:#F6F0E4;font-size:13px;font-weight:700;text-align:center;box-shadow:0 4px 10px rgba(42,36,32,0.3)">{{s.bubbleText}}</span></sc-if>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{showPlayers}}">
+<div style="position:absolute;left:0;top:632px;width:390px;box-sizing:border-box;padding:0 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+<span style="font-size:11px;color:#5E544B">準備</span>
+<sc-for list="{{playerChips}}" as="p"><span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:{{p.bg}};color:{{p.c}}">{{p.text}}</span></sc-for>
+</div>
+</sc-if>
+<p style="position:absolute;left:12px;top:660px;width:366px;margin:0;font-size:12px;line-height:1.55;color:#5E544B;text-align:center">{{roomHint}}</p>
+<div style="position:absolute;left:0;top:720px;width:390px;height:72px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;gap:5px;background:#2A2420">
+<sc-for list="{{roomBtns}}" as="b">
+<button type="button" aria-label="{{b.aria}}" onClick="{{b.click}}" style="height:58px;flex:{{b.flex}};min-width:0;box-sizing:border-box;padding:0 2px;border-radius:10px;border:{{b.bd}};background:{{b.bg}};color:{{b.c}};font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+<sc-if value="{{b.icChat}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"></path><path d="M8 10h8M8 13h5"></path></svg></sc-if>
+<sc-if value="{{b.icInvite}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"></path><path d="M18 7v6M15 10h6"></path></svg></sc-if>
+<sc-if value="{{b.icGear}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg></sc-if>
+<sc-if value="{{b.icBack}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5"></path><path d="M14 8l-4 4 4 4M10 12h10"></path></svg></sc-if>
+<sc-if value="{{b.icReady}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12 10 17 19 7"></polyline></svg></sc-if>
+<sc-if value="{{b.icGo}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4h11l-2.5 4 2.5 4H6"></path></svg></sc-if>
+<span style="font-size:{{b.fs}}px;font-weight:700;white-space:nowrap">{{b.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isInfo}}">
+<div data-k="info" style="position:absolute;left:0;top:52px;width:390px;height:792px">
+<div style="position:absolute;left:0;top:0;width:390px;height:120px;box-sizing:border-box;border-bottom:1px solid #D9CFBF;background:#F4EEE2">
+<div class="scr" style="display:flex;gap:8px;height:120px;box-sizing:border-box;padding:8px 12px;overflow-x:auto;align-items:stretch">
+<sc-for list="{{charCards}}" as="k">
+<sc-if value="{{k.isSep}}"><span style="flex-shrink:0;align-self:center;writing-mode:vertical-rl;font-size:11px;font-weight:700;color:#5E544B;letter-spacing:2px">{{k.label}}</span></sc-if>
+<sc-if value="{{k.isCard}}">
+<button type="button" aria-pressed="{{k.sel}}" aria-label="{{k.aria}}" onClick="{{k.click}}" style="flex-shrink:0;width:78px;box-sizing:border-box;padding:4px;border-radius:10px;border:{{k.bd}};background:{{k.bg}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;color:#2A2420;cursor:pointer">
+<span aria-hidden="true" style="width:42px;height:42px;box-sizing:border-box;border-radius:50%;border:{{k.avBd}};background:{{k.av}};color:{{k.avC}};display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700">{{k.init}}</span>
+<span style="max-width:70px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{k.name}}</span>
+<span style="font-size:10px;color:#5E544B;white-space:nowrap">{{k.sub}}</span>
+</button>
+</sc-if>
+</sc-for>
+</div>
+</div>
+<div class="scr" style="position:absolute;left:0;top:120px;width:390px;height:600px;overflow-y:auto;box-sizing:border-box;padding:12px 14px 18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px">
+<span aria-hidden="true" style="width:60px;height:60px;flex-shrink:0;border-radius:50%;background:{{iAv}};color:#F6F0E4;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:26px;font-weight:700">{{iInit}}</span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<sc-if value="{{iCustom}}"><input type="text" maxlength="8" aria-label="名字" value="{{iName}}" onInput="{{iNameInput}}" style="height:40px;box-sizing:border-box;padding:0 10px;border-radius:10px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;font:inherit;font-size:16px;font-weight:700"></sc-if>
+<sc-if value="{{iPreset}}"><b style="font-size:19px">{{iName}}</b></sc-if>
+<span style="font-size:11px;color:#5E544B">{{iKind}}</span>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<b style="font-size:13px;width:40px;flex-shrink:0">外觀</b>
+<sc-if value="{{iCustom}}"><button type="button" aria-label="上一個外觀" onClick="{{lookPrev}}" style="width:38px;height:38px;border-radius:10px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button></sc-if>
+<span style="font-size:13px;font-weight:700">{{iLook}}</span>
+<sc-if value="{{iCustom}}"><button type="button" aria-label="下一個外觀" onClick="{{lookNext}}" style="width:38px;height:38px;border-radius:10px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button></sc-if>
+<span style="font-size:11px;color:#5E544B;line-height:1.4">從預設的立繪和戰鬥小人選，不能上傳圖片</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;background:#FFFDF8;border:1px solid #D9CFBF">
+<div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:13px">六屬性</b><span style="font-size:11px;color:#5E544B">{{iAttrNote}}</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:{{iPoolC}}">{{iPool}}</span></div>
+<sc-for list="{{attrRows}}" as="a">
+<div style="display:flex;align-items:center;gap:6px;height:38px">
+<span style="width:36px;font-size:13px;font-weight:700">{{a.label}}</span>
+<sc-if value="{{a.edit}}"><button type="button" aria-label="{{a.minusAria}}" onClick="{{a.minus}}" style="width:34px;height:34px;border-radius:8px;border:1px solid #8C7F6E;background:{{a.mBg}};color:#2A2420;font:inherit;font-size:17px;cursor:pointer;padding:0">−</button></sc-if>
+<span style="display:flex;gap:4px" aria-hidden="true"><sc-for list="{{a.boxes}}" as="x"><span style="width:22px;height:22px;box-sizing:border-box;border-radius:4px;border:2px solid #1D6A72;background:{{x.bg}}"></span></sc-for></span>
+<sc-if value="{{a.edit}}"><button type="button" aria-label="{{a.plusAria}}" onClick="{{a.plus}}" style="width:34px;height:34px;border-radius:8px;border:1px solid #8C7F6E;background:{{a.pBg}};color:#2A2420;font:inherit;font-size:17px;cursor:pointer;padding:0">＋</button></sc-if>
+<b style="margin-left:auto;font-size:14px">{{a.v}}</b>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<b style="font-size:13px">特殊特質</b>
+<button type="button" aria-label="{{iSpAria}}" onClick="{{pickSpecial}}" style="display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:54px;box-sizing:border-box;padding:8px 12px;border-radius:12px;border:2px {{iSpBs}} {{iSpBd}};background:#FFFDF8;font:inherit;color:#2A2420;text-align:left;cursor:{{iCur}}">
+<span style="display:flex;align-items:center;gap:6px"><b style="font-size:14px">{{iSpName}}</b><span style="font-size:10px;padding:1px 6px;border-radius:999px;background:{{iSpStBg}};color:#5E544B">{{iSpSt}}</span><sc-if value="{{iCustom}}"><span style="margin-left:auto;font-size:11px;color:#1D6A72;font-weight:700">換</span></sc-if></span>
+<span style="font-size:12px;line-height:1.5;color:#5E544B">{{iSpFx}}</span>
+</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<b style="font-size:13px">普通特質（2 個）</b>
+<sc-for list="{{iNormals}}" as="n">
+<button type="button" aria-label="{{n.aria}}" onClick="{{n.click}}" style="display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:50px;box-sizing:border-box;padding:7px 12px;border-radius:12px;border:2px {{n.bs}} {{n.bd}};background:#FFFDF8;font:inherit;color:#2A2420;text-align:left;cursor:{{n.cur}}">
+<span style="display:flex;align-items:center;gap:6px"><b style="font-size:14px">{{n.name}}</b><span style="font-size:10px;padding:1px 6px;border-radius:999px;background:{{n.stBg}};color:#5E544B">{{n.st}}</span><sc-if value="{{n.edit}}"><span style="margin-left:auto;font-size:11px;color:#1D6A72;font-weight:700">換</span></sc-if></span>
+<span style="font-size:12px;line-height:1.5;color:#5E544B">{{n.fx}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#FBF3E2;border:1px solid #E3C98F">
+<span aria-hidden="true" style="width:40px;height:40px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:3px solid #C98A2E;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700">{{iInit}}</span>
+<span style="display:flex;flex-direction:column;gap:2px;line-height:1.5"><b style="font-size:13px">開局帶：{{iOath}}</b><span style="font-size:12px;color:#5E544B">{{iOathFx}}</span></span>
+</div>
+<p style="margin:0;font-size:11px;line-height:1.6;color:#5E544B">{{iFoot}}</p>
+</div>
+<div style="position:absolute;left:0;top:720px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#2A2420">
+<button type="button" onClick="{{infoNext}}" style="flex:1;height:50px;border-radius:12px;border:0;background:{{iNextBg}};color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">下一步：初始物資整理</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isLoading}}">
+<div data-k="loading" style="position:absolute;left:0;top:0;width:390px;height:844px;box-sizing:border-box;padding:0 26px;background:{{ldBg}};color:#F6F0E4;display:flex;flex-direction:column;align-items:center">
+<span style="margin-top:118px;font-size:12px;letter-spacing:6px;color:#E3B868">讀取中</span>
+<h2 style="margin:10px 0 0;font-family:'Noto Serif TC',serif;font-size:27px">{{ldScript}}</h2>
+<p style="margin:8px 0 0;font-size:13px;color:#E6DCCB;text-align:center;line-height:1.6">{{ldSub}}</p>
+<div style="margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px">
+<sc-for list="{{ldParty}}" as="p"><span style="display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(255,253,248,0.12);border:2px solid {{p.color}};font-size:12px;font-weight:700"><span style="width:24px;height:24px;border-radius:50%;background:{{p.color}};display:flex;align-items:center;justify-content:center;font-size:11px">{{p.seat}}</span>{{p.name}}</span></sc-for>
+</div>
+<div style="margin-top:22px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;background:rgba(255,253,248,0.1);display:flex;gap:12px;align-items:center">
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#E6DCCB" d="M4.5 21v-8.5a7.5 7.5 0 0 1 15 0V21l-2.6-2.1-2.4 2.1-2.5-2.1-2.5 2.1-2.4-2.1z"></path><path fill="#E6DCCB" d="M7 7.6L4.6 3.2l4.3 2.9zM17 7.6l2.4-4.4-4.3 2.9z"></path><circle cx="9.3" cy="12.2" r="1.5" fill="#2A2420"></circle><circle cx="14.7" cy="12.2" r="1.5" fill="#2A2420"></circle></svg>
+<span style="display:flex;flex-direction:column;gap:3px;line-height:1.5"><b style="font-size:14px">{{ldEnemy1}}</b><span style="font-size:12px;color:#E6DCCB">{{ldEnemy2}}</span><span style="font-size:12px;color:#E6DCCB">{{ldEnemy3}}</span></span>
+</div>
+<div style="margin-top:34px;width:100%;height:10px;border-radius:999px;background:rgba(255,253,248,0.18);overflow:hidden"><div style="width:{{ldPct}}%;height:100%;background:#C98A2E"></div></div>
+<span style="margin-top:8px;font-size:12px;color:#E6DCCB">{{ldPct}}%</span>
+<sc-if value="{{ldDone}}">
+<p style="margin:26px 0 0;font-size:14px;font-weight:700;text-align:center;line-height:1.6">草圖到這裡為止：接下來開始冒險</p>
+<button type="button" onClick="{{again}}" style="margin-top:14px;width:240px;height:50px;border-radius:12px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:15px;font-weight:700;cursor:pointer">從頭再看一次</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{showPanel}}">
+<div data-k="panelbg" onClick="{{closePanel}}" style="position:absolute;left:0;top:0;width:390px;height:844px;background:rgba(42,36,32,0.4);z-index:20"></div>
+<section data-k="panel" role="dialog" aria-modal="true" aria-label="{{panelAria}}" style="position:absolute;left:0;bottom:0;width:390px;box-sizing:border-box;padding:14px 14px 22px;border-radius:18px 18px 0 0;background:#FFFDF8;z-index:21;display:flex;flex-direction:column;gap:10px;box-shadow:0 -6px 20px rgba(42,36,32,0.2)">
+<div style="display:flex;align-items:center;gap:8px;padding-right:40px">
+<span style="font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:{{panelColor}};color:#FFFFFF">{{panelSeat}}</span>
+<h2 style="margin:0;font-size:17px">{{panelName}}</h2>
+<span style="font-size:12px;color:#5E544B">角色面板</span>
+</div>
+<button type="button" aria-label="關閉" onClick="{{closePanel}}" style="position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:transparent;color:#5E544B;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+<sc-for list="{{panelBtns}}" as="b">
+<button type="button" aria-disabled="{{b.dis}}" onClick="{{b.click}}" style="display:flex;align-items:center;gap:12px;min-height:64px;box-sizing:border-box;padding:8px 14px;border-radius:12px;border:2px solid {{b.bd}};background:{{b.bg}};font:inherit;color:{{b.c}};text-align:left;cursor:pointer">
+<span style="flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.45"><b style="font-size:15px">{{b.label}}</b><span style="font-size:12px;color:{{b.subC}}">{{b.sub}}</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
+</button>
+</sc-for>
+<sc-if value="{{panelLock}}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#9B2C2C">{{panelLockText}}</p></sc-if>
+<p style="margin:0;font-size:11px;line-height:1.55;color:#5E544B">{{panelNote}}</p>
+<sc-if value="{{panelCanDrop}}"><button type="button" onClick="{{panelDrop}}" style="align-self:flex-start;height:40px;padding:0 12px;border-radius:10px;border:1px solid #9B2C2C;background:transparent;color:#9B2C2C;font:inherit;font-size:13px;cursor:pointer">{{panelDropLabel}}</button></sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{showDlg}}">
+<div data-k="dlgbg" onClick="{{closeDlg}}" style="position:absolute;left:0;top:0;width:390px;height:844px;background:rgba(42,36,32,0.45);z-index:30"></div>
+<section data-k="dlg" role="dialog" aria-modal="true" aria-label="{{dlgTitle}}" style="position:absolute;left:16px;top:{{dlgTop}}px;width:358px;max-height:{{dlgMaxH}}px;box-sizing:border-box;padding:14px;border-radius:16px;background:#FFFDF8;z-index:31;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 28px rgba(42,36,32,0.3)">
+<div style="display:flex;align-items:center;gap:8px;padding-right:40px;min-height:28px"><h2 style="margin:0;font-size:16px">{{dlgTitle}}</h2></div>
+<button type="button" aria-label="關閉" onClick="{{closeDlg}}" style="position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:transparent;color:#5E544B;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+<sc-for list="{{dlgLines}}" as="l"><p style="margin:0;font-size:{{l.fs}}px;line-height:1.6;font-weight:{{l.fw}};color:{{l.c}}">{{l.t}}</p></sc-for>
+<sc-if value="{{dlgHasInput}}"><input type="text" maxlength="8" autocomplete="off" aria-label="{{dlgInputAria}}" placeholder="{{dlgInputPh}}" value="{{dlgInputVal}}" onInput="{{dlgInput}}" style="height:44px;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:15px"></sc-if>
+<div class="scr" style="display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:0">
+<sc-for list="{{dlgOpts}}" as="o">
+<sc-if value="{{o.isHead}}"><span style="font-size:12px;font-weight:700;color:#5E544B;margin-top:4px">{{o.label}}</span></sc-if>
+<sc-if value="{{o.isBtn}}">
+<button type="button" aria-disabled="{{o.dis}}" aria-pressed="{{o.pressed}}" onClick="{{o.click}}" style="flex-shrink:0;display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:46px;box-sizing:border-box;padding:8px 12px;border-radius:10px;border:2px solid {{o.bd}};background:{{o.bg}};font:inherit;color:{{o.c}};text-align:left;cursor:pointer">
+<span style="display:flex;align-items:center;gap:6px"><b style="font-size:14px">{{o.label}}</b><span style="font-size:10px;padding:1px 6px;border-radius:999px;background:{{o.tagBg}};color:#5E544B">{{o.tag}}</span><span style="margin-left:auto;font-size:12px;font-weight:700;color:{{o.rightC}}">{{o.right}}</span></span>
+<span style="font-size:12px;line-height:1.5;color:{{o.subC}}">{{o.sub}}</span>
+</button>
+</sc-if>
+</sc-for>
+</div>
+<sc-if value="{{dlgHasEmoji}}">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{dlgEmoji}}" as="e"><button type="button" aria-label="{{e.aria}}" onClick="{{e.click}}" style="width:48px;height:44px;border-radius:10px;border:1px solid #CBBFAE;background:#FFFFFF;font-size:22px;cursor:pointer;padding:0">{{e.t}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{dlgHasActs}}">
+<div style="display:flex;gap:8px;margin-top:4px">
+<sc-for list="{{dlgActs}}" as="a"><button type="button" onClick="{{a.click}}" style="flex:1;height:46px;border-radius:10px;border:{{a.bd}};background:{{a.bg}};color:{{a.c}};font:inherit;font-size:14px;font-weight:700;cursor:pointer">{{a.label}}</button></sc-for>
+</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{hasToast}}">
+<div data-k="toast" role="status" style="position:absolute;left:16px;top:{{toastTop}}px;width:358px;display:flex;justify-content:center;pointer-events:none;z-index:50">
+<span style="padding:9px 14px;border-radius:16px;background:#2A2420;color:#F6F0E4;font-size:12px;line-height:1.5;text-align:center;box-shadow:0 4px 12px rgba(42,36,32,0.3)">{{toast}}</span>
+</div>
+</sc-if>
+</div>
+</template>
+<template id="tpl-items">
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420;user-select:none;-webkit-user-select:none" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" onPointerCancel="{{onLeave}}">
+<header style="position:absolute;left:0;top:0;width:390px;height:52px;box-sizing:border-box;padding:0 10px 0 4px;display:flex;align-items:center;gap:4px;background:#2A2420;color:#F6F0E4">
+<button type="button" aria-label="{{backAria}}" onClick="{{goBack}}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#F6F0E4;cursor:pointer;padding:0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<div style="display:flex;flex-direction:column;line-height:1.25">
+<h1 style="margin:0;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700">初始物資整理</h1>
+<span style="font-size:11px;color:#D9CDB8">{{crumb}}</span>
+</div>
+<sc-if value="{{ptsInHdr}}" hint-placeholder-val="{{ true }}"><div style="margin-left:auto;display:flex;align-items:baseline;gap:4px;padding:6px 12px;border-radius:999px;background:{{ptsBg}};color:#FFFFFF;font-size:13px">點數<b style="font-size:17px;margin-left:2px">{{left}}</b>／10</div></sc-if>
+</header>
+<div style="position:absolute;left:0;top:52px;width:390px;height:56px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #D9CFBF">
+<div aria-hidden="true" style="width:40px;height:40px;flex-shrink:0;border-radius:50%;background:#2A2420;color:#F6F0E4;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700">{{init}}</div>
+<div style="display:flex;flex-direction:column;line-height:{{crLh}}">
+<span style="font-size:15px;font-weight:700">{{charName}}<span style="font-size:12px;font-weight:500;color:#5E544B;margin-left:6px">{{seat}}</span></span>
+<span style="font-size:12px;color:#5E544B">特殊特質：{{trait}}</span>
+<sc-if value="{{showNormal}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E544B">普通特質：{{normalText}}</span></sc-if>
+</div>
+<button type="button" aria-label="{{gridAria}}" aria-haspopup="true" aria-expanded="{{pickExp}}" onClick="{{pickGrid}}" style="margin-left:auto;height:44px;padding:0 10px 0 12px;display:flex;align-items:center;gap:6px;border-radius:10px;border:1px solid #8C7F6E;background:{{gbBg}};color:#2A2420;font:inherit;cursor:pointer">
+<span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.25"><span style="font-size:11px;color:#5E544B">憶痕</span><span style="font-size:13px;font-weight:700">{{gridName}} Lv{{gridLv}}</span></span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</button>
+<sc-if value="{{layA}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="{{bagBtnAria}}" onClick="{{openBag}}" style="position:relative;width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:10px;border:2px solid {{bagBd}};background:{{bagBtnBg}};color:#2A2420;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M9 6V5a3 3 0 0 1 6 0v1"></path><path d="M8 14h8v4H8z"></path></svg>
+<span aria-hidden="true" style="position:absolute;right:-7px;top:-7px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:999px;background:#2A2420;color:#FFFFFF;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{bagCount}}</span>
+</button>
+</sc-if>
+</div>
+<div style="position:absolute;left:0;top:108px;width:390px;height:64px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px">
+<span style="font-size:12px;font-weight:700;color:#7A4510;width:26px;flex-shrink:0">誓約</span>
+<button type="button" aria-label="{{oathAria}}" onPointerDown="{{oathDown}}" onClick="{{oathClick}}" style="position:relative;width:48px;height:48px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:3px solid #C98A2E;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center;padding:0;cursor:grab;touch-action:none;font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;opacity:{{oathOp}}">{{init}}<span aria-hidden="true" style="position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:#7A4510;color:#F3D9A4;display:flex;align-items:center;justify-content:center"><sc-if value="{{icFire}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 3 4 0-4-1-6 0-9z"></path></svg></sc-if><sc-if value="{{icShield}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"></path></svg></sc-if><sc-if value="{{icGear}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg></sc-if><sc-if value="{{icCoin}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 7.5v9M9.5 10h5M9.5 14h5"></path></svg></sc-if><sc-if value="{{icCrown}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l-1-9 5 4 4-7 4 7 5-4-1 9z"></path><path d="M5 20h14"></path></svg></sc-if><sc-if value="{{icSwirl}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a2 2 0 1 1 2-2c0 3-3 5-6 4s-4-5-1-8 9-3 11 2-1 10-6 11"></path></svg></sc-if></span></button>
+<div style="display:flex;flex-direction:column;line-height:1.4;width:150px;flex-shrink:0;margin-left:4px">
+<span style="font-size:12px;font-weight:700;color:{{oathC1}}">{{oathL1}}</span>
+<span style="font-size:12px;color:#5E544B">{{oathL2}}</span>
+</div>
+<div style="margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:3px">
+<div aria-hidden="true" style="display:flex;gap:8px">
+<div style="width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px dashed #8C7F6E;display:flex;align-items:center;justify-content:center;color:#8C7F6E;font-size:15px">＋</div>
+<div style="width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px dashed #8C7F6E;display:flex;align-items:center;justify-content:center;color:#8C7F6E;font-size:15px">＋</div>
+</div>
+<span style="font-size:11px;color:#5E544B">局內拿到的放這</span>
+</div>
+</div>
+<div role="group" aria-label="憶痕（10×10 的板子）" style="position:absolute;left:35px;top:172px;width:320px;height:320px;z-index:0">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="100">
+<div aria-hidden="true" style="position:absolute;left:{{c.l}}px;top:{{c.t}}px;width:32px;height:32px;box-sizing:border-box;background:{{c.bg}};border:{{c.bd}};display:flex;align-items:center;justify-content:center;color:{{c.mc}};font-size:11px;opacity:{{c.op}}">{{c.mark}}</div>
+</sc-for>
+<sc-for list="{{rowCells}}" as="w" hint-placeholder-count="0">
+<button type="button" aria-label="{{w.aria}}" onPointerDown="{{w.down}}" onClick="{{w.click}}" style="position:absolute;left:{{w.l}}px;top:{{w.t}}px;width:32px;height:32px;box-sizing:border-box;margin:0;padding:0;border:0;background:transparent;cursor:grab;touch-action:none"></button>
+</sc-for>
+<sc-for list="{{spCells}}" as="s" hint-placeholder-count="1">
+<button type="button" aria-label="{{s.aria}}" onPointerDown="{{s.down}}" onClick="{{s.click}}" style="position:absolute;left:{{s.l}}px;top:{{s.t}}px;width:32px;height:32px;box-sizing:border-box;margin:0;padding:0;border:2px {{s.bs}} {{s.bd}};border-radius:5px;background:{{s.bg}};color:{{s.c}};font:inherit;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;opacity:{{s.op}}">◆</button>
+</sc-for>
+<sc-for list="{{boardItems}}" as="it" hint-placeholder-count="3">
+<button type="button" aria-label="{{it.aria}}" onPointerDown="{{it.down}}" onClick="{{it.click}}" style="position:absolute;left:{{it.l}}px;top:{{it.t}}px;width:{{it.w}}px;height:{{it.h}}px;padding:0;margin:0;border:0;background:transparent;pointer-events:none;opacity:{{it.op}};transform:{{it.tf}};filter:{{it.fl}};z-index:{{it.z}};font:inherit">
+<sc-for list="{{it.cells}}" as="k" hint-placeholder-count="2">
+<span style="position:absolute;left:{{k.l}}px;top:{{k.t}}px;width:32px;height:32px;box-sizing:border-box;background:{{k.bg}};border-style:{{k.bs}};border-color:{{k.bd}};border-width:{{k.bw}};pointer-events:auto;cursor:grab;touch-action:none"></span>
+</sc-for>
+<span style="position:absolute;left:{{it.ll}}px;top:{{it.lt}}px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#2A2420;pointer-events:none">{{it.short}}</span>
+</button>
+</sc-for>
+<sc-for list="{{dots}}" as="b" hint-placeholder-count="0">
+<div aria-hidden="true" style="position:absolute;left:{{b.l}}px;top:{{b.t}}px;width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:2px solid {{b.c}};background:{{b.bg}};box-shadow:0 0 0 1.5px #FFFDF8,0 0 0 2.5px rgba(42,36,32,0.45);pointer-events:none;z-index:4"></div>
+</sc-for>
+<sc-for list="{{hl}}" as="h" hint-placeholder-count="0">
+<div aria-hidden="true" style="position:absolute;left:{{h.l}}px;top:{{h.t}}px;width:32px;height:32px;background:{{h.bg}};pointer-events:none;z-index:4"></div>
+</sc-for>
+<sc-if value="{{hasBadge}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="{{badgeAria}}" onPointerDown="{{badgeDown}}" onClick="{{oathClick}}" style="position:absolute;left:{{badgeL}}px;top:{{badgeT}}px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid #FFFDF8;background:#9A6418;color:#FFFFFF;font-family:'Noto Serif TC',serif;font-size:11px;font-weight:700;padding:0;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;z-index:5">{{init}}</button>
+</sc-if>
+</div>
+<div style="position:absolute;left:14px;top:494px;width:362px;display:flex;justify-content:space-between;font-size:11px;color:#5E544B">
+<span><span style="color:#1D6A72">◆</span> 特殊效果格：{{spText}}</span>
+<sc-if value="{{noTraits}}" hint-placeholder-val="{{ true }}"><span>{{capR}}</span></sc-if>
+<sc-if value="{{hasTraits}}" hint-placeholder-val="{{ false }}"><span>開局多的格子可以拖：<sc-if value="{{hasQuick}}" hint-placeholder-val="{{ true }}"><span style="color:#A23B72;margin-right:2px">◆</span>快手</sc-if><sc-if value="{{hasPorter}}" hint-placeholder-val="{{ true }}"><span style="color:#B4572E;margin:0 2px 0 8px">▨</span>挑夫</sc-if></span></sc-if>
+</div>
+<sc-if value="{{layC}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="背包" style="position:absolute;left:12px;top:512px;width:366px;height:60px;box-sizing:border-box;border-radius:12px;border:2px {{bagBs}} {{bagBd}};background:{{bagBg}};display:flex;align-items:center;gap:8px;padding:0 8px">
+<div style="display:flex;flex-direction:column;line-height:1.3;flex-shrink:0;width:40px">
+<span style="font-size:13px;font-weight:700">背包</span>
+<span style="font-size:11px;color:#5E544B">{{bagCount}} 件</span>
+</div>
+<div style="flex:1;min-width:0;height:48px;display:flex;align-items:center;gap:6px;overflow-x:auto">
+<sc-for list="{{bagItems}}" as="b" hint-placeholder-count="1">
+<button type="button" aria-label="{{b.aria}}" onPointerDown="{{b.down}}" onClick="{{b.click}}" onContextMenu="{{b.ctx}}" style="width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:8px;border:2px solid {{b.bd}};background:{{b.bg}};font:inherit;font-size:12px;font-weight:700;color:#2A2420;padding:0;cursor:grab;touch-action:pan-x;opacity:{{b.op}}">{{b.short}}</button>
+</sc-for>
+<sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E544B">拖到這裡放進背包</span></sc-if>
+</div>
+<span style="font-size:11px;color:#5E544B;line-height:1.35;text-align:right;flex-shrink:0">會帶，<br>不裝備</span>
+</div>
+</sc-if>
+<div style="position:absolute;left:0;top:{{listTop}}px;width:390px;height:{{listH}}px;box-sizing:border-box;background:{{listBg}};border-top:1px solid #CBBFAE">
+<sc-if value="{{showHdr}}" hint-placeholder-val="{{ true }}">
+<div style="height:28px;box-sizing:border-box;padding:7px 12px 0;display:flex;justify-content:space-between;font-size:12px">
+<span style="font-weight:700">初始物資池・照點數分</span>
+<span style="color:#5E544B">拖回這裡＝不帶</span>
+</div>
+</sc-if>
+<sc-if value="{{layD}}" hint-placeholder-val="{{ false }}">
+<div style="height:52px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:12px">
+<span style="font-weight:700">初始物資池・照點數分</span>
+<div style="margin-left:auto;display:flex;align-items:baseline;gap:3px;padding:5px 10px;border-radius:999px;background:{{ptsBg}};color:#FFFFFF;font-size:12px;flex-shrink:0">點數<b style="font-size:16px;margin-left:2px">{{left}}</b>／10</div>
+<button type="button" aria-label="{{bagIconAria}}" aria-expanded="{{bagIconExp}}" onClick="{{toggleBag}}" style="position:relative;width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:10px;border:2px solid {{bagIconBd}};background:{{bagIconBg}};color:#2A2420;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer">
+<sc-if value="{{bagIconShut}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M9 6V5a3 3 0 0 1 6 0v1"></path><path d="M8 14h8v4H8z"></path></svg></sc-if>
+<sc-if value="{{bagIconOpen}}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path><ellipse cx="12" cy="12" rx="7" ry="2" fill="currentColor" fill-opacity="0.35"></ellipse><path d="M17.6 10.6 20.6 5a1.6 1.6 0 0 0-.9-2.2l-5.6-2a1.6 1.6 0 0 0-2 .9L9.8 8.4"></path><path d="M16.3 3.7l1.1-2.4"></path><path d="M8 15.5h8v3H8z"></path></svg></sc-if>
+<span aria-hidden="true" style="position:absolute;right:-7px;top:-5px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:999px;background:#2A2420;color:#FFFFFF;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{bagCount}}</span>
+</button>
+</div>
+</sc-if>
+<sc-if value="{{layB}}" hint-placeholder-val="{{ false }}">
+<div role="tablist" aria-label="物資" style="display:flex;height:44px;box-sizing:border-box;border-bottom:1px solid #CBBFAE">
+<button type="button" role="tab" aria-selected="{{tabPoolSel}}" onClick="{{tabPool}}" style="flex:1;height:44px;box-sizing:border-box;border:0;border-bottom:3px solid {{tpBd}};background:transparent;font:inherit;font-size:13px;font-weight:{{tpFw}};color:{{tpC}};cursor:pointer">初始物資池</button>
+<button type="button" role="tab" aria-selected="{{tabBagSel}}" onClick="{{tabBag}}" style="flex:1;height:44px;box-sizing:border-box;border:0;border-bottom:3px solid {{tbBd}};background:{{tbBg}};font:inherit;font-size:13px;font-weight:{{tbFw}};color:{{tbC}};cursor:pointer">背包・{{bagCount}} 件</button>
+</div>
+</sc-if>
+<sc-if value="{{showPool}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:8px;overflow-x:auto;padding:4px 12px 8px;box-sizing:border-box;height:168px;align-items:flex-start">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div style="flex-shrink:0;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;border:1px solid #B9AC98;background:#FFFDF8">
+<div style="display:flex;gap:2px;padding:4px">
+<sc-for list="{{g.tiles}}" as="t" hint-placeholder-count="2">
+<button type="button" aria-label="{{t.aria}}" onPointerDown="{{t.down}}" onClick="{{t.click}}" style="width:62px;height:108px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border:0;border-radius:8px;background:{{t.bg}};font:inherit;color:#2A2420;cursor:{{t.cur}};touch-action:pan-x;opacity:{{t.op}}">
+<span aria-hidden="true" style="height:58px;display:flex;align-items:center;justify-content:center"><span style="position:relative;display:block;width:{{t.iw}}px;height:{{t.ih}}px"><sc-for list="{{t.mini}}" as="m" hint-placeholder-count="1"><span style="position:absolute;left:{{m.l}}px;top:{{m.t}}px;width:11px;height:11px;box-sizing:border-box;background:{{m.bg}};border:1px solid {{m.bd}}"></span></sc-for></span></span>
+<span style="font-size:12px;font-weight:700;line-height:1.3">{{t.name}}</span>
+<span style="font-size:11px;line-height:1.3;color:{{t.ac}}">{{t.avail}}</span>
+</button>
+</sc-for>
+</div>
+<div style="text-align:center;font-size:12px;font-weight:700;padding:3px 0;background:{{g.lbg}};color:#FFFFFF">{{g.label}}</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{showBagTab}}" hint-placeholder-val="{{ false }}">
+<div style="padding:10px 12px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;color:#5E544B;line-height:1.5">會帶，但不裝備：要用的時候拖進憶痕。拖出背包或按右鍵＝不帶。</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{bagItems}}" as="b" hint-placeholder-count="1">
+<button type="button" aria-label="{{b.aria}}" onPointerDown="{{b.down}}" onClick="{{b.click}}" onContextMenu="{{b.ctx}}" style="width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:8px;border:2px solid {{b.bd}};background:{{b.bg}};font:inherit;font-size:12px;font-weight:700;color:#2A2420;padding:0;cursor:grab;touch-action:none;opacity:{{b.op}}">{{b.short}}</button>
+</sc-for>
+<sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E544B">背包是空的</span></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showPoolHint}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;padding:2px 12px 0;font-size:12px;color:#5E544B;line-height:1.5">{{poolHint}}</p>
+</sc-if>
+</div>
+<sc-if value="{{showDetail}}" hint-placeholder-val="{{ true }}">
+<section aria-label="{{sheetAria}}" onPointerDown="{{sheetDown}}" style="position:absolute;left:8px;top:{{sheetTop}}px;width:374px;height:{{sheetH}}px;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:#FFFDF8;border:1px solid #B9AC98;box-shadow:0 6px 18px rgba(42,36,32,0.18);display:flex;flex-direction:column;gap:6px;overflow-y:auto">
+<button type="button" aria-label="{{closeAria}}" onClick="{{closeDetail}}" style="position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;color:#5E544B;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+<sc-if value="{{dOath}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:8px;padding-right:40px">
+<span aria-hidden="true" style="width:26px;height:26px;box-sizing:border-box;border-radius:50%;border:2px solid #C98A2E;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:13px;font-weight:700">{{init}}</span>
+<h2 style="margin:0;font-size:16px">{{oathName}}</h2>
+</div>
+<p style="margin:0;font-size:12px;color:#5E544B">斬殺 cut-in 出現{{charName}}・能貼：帶「{{oathTag}}」的物資</p>
+<div style="display:grid;grid-template-columns:64px repeat(5, minmax(0, 1fr));font-size:12px;line-height:1.5;border:1px solid #D9CFBF;border-radius:8px;overflow:hidden">
+<span style="padding:2px 6px;background:#EFE7D8;font-weight:700">品級</span>
+<sc-for list="{{oathCols}}" as="o" hint-placeholder-count="5"><span style="padding:2px 0;text-align:center;background:{{o.hbg}};font-weight:700">{{o.g}}</span></sc-for>
+<span style="padding:2px 6px">斬殺</span>
+<sc-for list="{{oathCols}}" as="o" hint-placeholder-count="5"><span style="padding:2px 0;text-align:center;background:{{o.bg}};font-weight:{{o.fw}}">{{o.k}}</span></sc-for>
+<span style="padding:2px 6px">{{fxName}}</span>
+<sc-for list="{{oathCols}}" as="o" hint-placeholder-count="5"><span style="padding:2px 0;text-align:center;background:{{o.bg}};font-weight:{{o.fw}}">{{o.v}}</span></sc-for>
+</div>
+<p style="margin:0;font-size:12px;font-weight:700;color:{{oathC1}}">{{oathNow}}</p>
+<sc-if value="{{oathNote}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#9B2C2C">{{oathNote}}</p></sc-if>
+<p style="margin:0;font-size:11px;line-height:1.5;color:#5E544B">不會自動貼，要自己拖上去；隨時可以拆下來改貼，品級比較低的也行。貼著的物資離開憶痕，誓約就回到上面那一排；局內的誓約由劇本事件給，也放這一排，事件結束時決定給誰。數字都是舉例</p>
+</sc-if>
+<sc-if value="{{dItem}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:8px;padding-right:40px">
+<h2 style="margin:0;font-size:16px">{{dName}}</h2>
+<span style="font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:{{dGbg}};border:1px solid {{dGbd}}">{{dGrade}}</span>
+<span style="font-size:12px;font-weight:700;color:#1D6A72">{{dCost}}</span>
+</div>
+<sc-if value="{{dLock}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:{{dLockC}}">{{dLockText}}</p></sc-if>
+<p style="margin:0;font-size:12px;color:#5E544B">標籤：{{dTags}}</p>
+<p style="margin:0;font-size:12px;line-height:1.55">{{dFx}}</p>
+<sc-for list="{{dBonus}}" as="bn" hint-placeholder-count="0">
+<p style="margin:0;display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.5"><span aria-hidden="true" style="width:10px;height:10px;margin-top:4px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:2px solid {{bn.c}};background:{{bn.bg}}"></span><span>{{bn.text}}</span></p>
+</sc-for>
+<sc-if value="{{dShowWhere}}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:12px;font-weight:700">{{dWhere}}</p></sc-if>
+<sc-if value="{{dMatch}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12px;font-weight:700;color:#7A4510">{{dMatchText}}</p></sc-if>
+</sc-if>
+<sc-if value="{{dBag}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:baseline;gap:8px;padding-right:40px">
+<h2 style="margin:0;font-size:16px">背包</h2>
+<span style="font-size:12px;color:#5E544B">{{bagCount}} 件・會帶，但不裝備</span>
+</div>
+<p style="margin:0;font-size:12px;color:#5E544B;line-height:1.5">要用的時候拖進憶痕；把憶痕裡的物資拖到這裡，也會放進背包。拖出背包或按右鍵＝不帶。</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{bagItems}}" as="b" hint-placeholder-count="1">
+<button type="button" aria-label="{{b.aria}}" onPointerDown="{{b.down}}" onClick="{{b.click}}" onContextMenu="{{b.ctx}}" style="width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:8px;border:2px solid {{b.bd}};background:{{b.bg}};font:inherit;font-size:12px;font-weight:700;color:#2A2420;padding:0;cursor:grab;touch-action:none;opacity:{{b.op}}">{{b.short}}</button>
+</sc-for>
+<sc-if value="{{bagEmpty}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E544B">背包是空的</span></sc-if>
+</div>
+</sc-if>
+</section>
+</sc-if>
+<sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}">
+<section aria-label="換憶痕" style="position:absolute;right:8px;top:104px;width:322px;box-sizing:border-box;padding:10px;border-radius:14px;background:#FFFDF8;border:1px solid #B9AC98;box-shadow:0 8px 22px rgba(42,36,32,0.24);display:flex;flex-direction:column;gap:6px">
+<button type="button" aria-label="關閉" onClick="{{closePicker}}" style="position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;color:#5E544B;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
+<div style="display:flex;align-items:baseline;gap:8px;padding-right:40px;min-height:26px"><h2 style="margin:0;font-size:15px">換憶痕</h2><span style="font-size:11px;color:#5E544B">帳號擁有的憶痕，哪個角色都能用</span></div>
+<p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#9B2C2C">換了會清空憶痕：物資放進背包，誓約回到誓約欄。</p>
+<sc-for list="{{gridOpts}}" as="g" hint-placeholder-count="4">
+<button type="button" aria-label="{{g.aria}}" aria-pressed="{{g.pressed}}" onClick="{{g.pick}}" style="display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 10px;box-sizing:border-box;border-radius:10px;border:2px solid {{g.bd}};background:{{g.bg}};font:inherit;color:#2A2420;text-align:left;cursor:pointer">
+<span aria-hidden="true" style="width:44px;flex-shrink:0;display:flex;justify-content:center"><span style="position:relative;display:block;width:{{g.iw}}px;height:{{g.ih}}px"><sc-for list="{{g.mini}}" as="m" hint-placeholder-count="1"><span style="position:absolute;left:{{m.l}}px;top:{{m.t}}px;width:7px;height:7px;box-sizing:border-box;background:{{m.bg}};border:1px solid {{m.bd}}"></span></sc-for></span></span>
+<span style="display:flex;flex-direction:column;line-height:1.4;flex:1;min-width:0"><span style="font-size:13px;font-weight:700">{{g.name}} Lv{{g.lv}}<span style="font-size:11px;color:#1D6A72;margin-left:6px">{{g.now}}</span></span><span style="font-size:11px;color:#5E544B">{{g.desc}}</span></span>
+</button>
+</sc-for>
+<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5">大小、形狀、效果都是舉例；按「重設」回到剛進來的樣子：無名憶痕、什麼都沒挑。</p>
+</section>
+</sc-if>
+<sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position:absolute;left:16px;top:178px;width:358px;display:flex;justify-content:center;pointer-events:none">
+<span style="padding:8px 14px;border-radius:16px;background:#2A2420;color:#F6F0E4;font-size:12px;line-height:1.45;text-align:center;box-shadow:0 4px 12px rgba(42,36,32,0.25)">{{msg}}</span>
+</div>
+</sc-if>
+<div style="position:absolute;left:0;top:772px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#2A2420">
+<button type="button" onClick="{{goBack}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">{{backLabel}}</button>
+<button type="button" onClick="{{ready}}" style="flex:1;height:48px;border-radius:10px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">完成</button>
+<button type="button" onClick="{{reset}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">重設</button>
+</div>
+<sc-if value="{{ghostItem}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position:absolute;left:{{gi.l}}px;top:{{gi.t}}px;width:{{gi.w}}px;height:{{gi.h}}px;pointer-events:none;opacity:0.85;transform:{{gi.tf}};transform-origin:100% 100%">
+<sc-for list="{{gi.cells}}" as="k" hint-placeholder-count="1">
+<div style="position:absolute;left:{{k.l}}px;top:{{k.t}}px;width:32px;height:32px;box-sizing:border-box;background:{{k.bg}};border:2px {{k.bs}} {{k.bd}}"></div>
+</sc-for>
+<div style="position:absolute;left:{{gi.ll}}px;top:{{gi.lt}}px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{gi.short}}</div>
+<sc-if value="{{gi.out}}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;top:{{gi.ot}}px;white-space:nowrap;padding:3px 7px;border-radius:6px;background:#2A2420;color:#FFFDF8;font-size:11px;font-weight:700;line-height:1.3">{{gi.otx}}</span></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ghostOath}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position:absolute;left:{{go.l}}px;top:{{go.t}}px;width:40px;height:40px;box-sizing:border-box;border-radius:50%;border:3px solid #C98A2E;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;pointer-events:none">{{init}}</div>
+</sc-if>
+<sc-if value="{{ghostSp}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position:absolute;left:{{gs.l}}px;top:{{gs.t}}px;width:32px;height:32px;box-sizing:border-box;border:2px {{gs.bs}} {{gs.bd}};border-radius:5px;background:{{gs.bg}};color:{{gs.c}};font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 4px 10px rgba(42,36,32,0.25)">◆</div>
+</sc-if>
+</div>
+</template>
+<script>
+/* Mini template runtime for the interactive sketch (departure-flow copy: also text inputs, and data-k keys so each screen gets fresh DOM).
+   Renders the same template and the same Component class as the design-canvas files:
+   {{path}} lookups, <sc-if value>, <sc-for list as>, on* handlers, DOM patched in place. */
+(function () {
+  'use strict';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var EXPR = /\{\{\s*([^}]*?)\s*\}\}/g;
+
+  function lookup(scope, path) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var parts = path.split('.');
+    var v;
+    for (var i = 0; i < scope.length; i += 1) {
+      if (scope[i] && Object.prototype.hasOwnProperty.call(scope[i], parts[0])) { v = scope[i][parts[0]]; break; }
+    }
+    for (var j = 1; j < parts.length && v !== undefined && v !== null; j += 1) v = v[parts[j]];
+    return v;
+  }
+  function show(v) { return (v === undefined || v === null || v === false) ? '' : String(v); }
+  function bare(s) { var m = /^\s*\{\{\s*([^}]*?)\s*\}\}\s*$/.exec(s || ''); return m ? m[1] : null; }
+
+  function compileText(str) {
+    var parts = []; var last = 0; var m;
+    EXPR.lastIndex = 0;
+    while ((m = EXPR.exec(str))) {
+      if (m.index > last) parts.push(str.slice(last, m.index));
+      parts.push({ e: m[1] });
+      last = EXPR.lastIndex;
+    }
+    if (last < str.length) parts.push(str.slice(last));
+    var dynamic = parts.some(function (p) { return typeof p !== 'string'; });
+    if (!dynamic) return function () { return str; };
+    return function (scope) {
+      var s = '';
+      for (var i = 0; i < parts.length; i += 1) s += typeof parts[i] === 'string' ? parts[i] : show(lookup(scope, parts[i].e));
+      return s;
+    };
+  }
+
+  function compileKids(node) {
+    var out = [];
+    node.childNodes.forEach(function (ch) { var f = compileNode(ch); if (f) out.push(f); });
+    return out;
+  }
+
+  function compileNode(node) {
+    if (node.nodeType === 3) {
+      var t = node.nodeValue;
+      if (!t.trim() && t.indexOf('\n') >= 0) return null;
+      var tf = compileText(t);
+      return function (scope, out) { out.push({ x: tf(scope) }); };
+    }
+    if (node.nodeType !== 1) return null;
+    var tag = node.localName;
+    if (tag === 'sc-if') {
+      var cond = bare(node.getAttribute('value'));
+      var ik = compileKids(node);
+      return function (scope, out) { if (lookup(scope, cond)) ik.forEach(function (k) { k(scope, out); }); };
+    }
+    if (tag === 'sc-for') {
+      var list = bare(node.getAttribute('list'));
+      var as = node.getAttribute('as');
+      var fk = compileKids(node);
+      return function (scope, out) {
+        var arr = lookup(scope, list) || [];
+        arr.forEach(function (item) {
+          var o = {}; o[as] = item;
+          var sc = [o].concat(scope);
+          fk.forEach(function (k) { k(sc, out); });
+        });
+      };
+    }
+    var ns = node.namespaceURI === SVG_NS ? SVG_NS : null;
+    var attrs = []; var evs = [];
+    Array.prototype.forEach.call(node.attributes, function (a) {
+      var n = a.name;
+      if (n.indexOf('hint-') === 0) return;
+      var b = bare(a.value);
+      if (n.indexOf('on') === 0 && b) { evs.push([n.slice(2).toLowerCase(), b]); return; }
+      attrs.push([n, compileText(a.value)]);
+    });
+    var kids = compileKids(node);
+    return function (scope, out) {
+      var a = {}; var on = {}; var c = [];
+      attrs.forEach(function (p) { a[p[0]] = p[1](scope); });
+      evs.forEach(function (p) { var fn = lookup(scope, p[1]); if (typeof fn === 'function') on[p[0]] = fn; });
+      kids.forEach(function (k) { k(scope, c); });
+      out.push({ t: tag, ns: ns, a: a, on: on, c: c });
+    };
+  }
+
+  function wrapEvent(e, el) {
+    return {
+      clientX: e.clientX, clientY: e.clientY, button: e.button, pointerId: e.pointerId, pointerType: e.pointerType,
+      target: e.target, currentTarget: el, nativeEvent: e, type: e.type,
+      preventDefault: function () { e.preventDefault(); }, stopPropagation: function () {}
+    };
+  }
+  var DIRECT = ['pointerleave', 'pointerenter'];
+
+  function kindOf(v) { return v.t + (v.ns ? '|svg' : ''); }
+  function createEl(v) {
+    if (v.x !== undefined) return document.createTextNode(v.x);
+    var el = v.ns ? document.createElementNS(v.ns, v.t) : document.createElement(v.t);
+    el.__k = kindOf(v); el.__key = (v.a && v.a['data-k']) || null;
+    Object.keys(v.a).forEach(function (k) { el.setAttribute(k, v.a[k]); });
+    el.__a = v.a; el.__on = v.on;
+    DIRECT.forEach(function (type) {
+      el.addEventListener(type, function (e) { var h = el.__on && el.__on[type]; if (h) h(wrapEvent(e, el)); });
+    });
+    v.c.forEach(function (ch) { el.appendChild(createEl(ch)); });
+    return el;
+  }
+  function same(d, v) { return v.x !== undefined ? d.nodeType === 3 : (d.nodeType === 1 && d.__k === kindOf(v) && (d.__key || null) === ((v.a && v.a['data-k']) || null)); }
+  function patchEl(el, v) {
+    if (v.x !== undefined) { if (el.nodeValue !== v.x) el.nodeValue = v.x; return; }
+    var old = el.__a || {};
+    Object.keys(v.a).forEach(function (k) {
+      if (old[k] !== v.a[k]) el.setAttribute(k, v.a[k]);
+      if (k === 'value' && 'value' in el && el.value !== v.a[k]) el.value = v.a[k];
+    });
+    Object.keys(old).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(v.a, k)) el.removeAttribute(k); });
+    el.__a = v.a; el.__on = v.on;
+    patchKids(el, v.c);
+  }
+  function patchKids(el, vc) {
+    var dc = el.childNodes;
+    for (var i = 0; i < vc.length; i += 1) {
+      var d = dc[i];
+      if (d && same(d, vc[i])) patchEl(d, vc[i]);
+      else { var n = createEl(vc[i]); if (d) el.replaceChild(n, d); else el.appendChild(n); }
+    }
+    while (dc.length > vc.length) el.removeChild(el.lastChild);
+  }
+
+  function Mount(host, templateRoot, make) {
+    var fns = compileKids(templateRoot);
+    var comp = null; var pending = false;
+    function render() {
+      pending = false;
+      var vals = comp.renderVals();
+      var out = [];
+      fns.forEach(function (f) { f([vals], out); });
+      patchKids(host, out);
+    }
+    function schedule() { if (!pending) { pending = true; requestAnimationFrame(render); } }
+    ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click', 'contextmenu', 'input', 'keydown'].forEach(function (type) {
+      host.addEventListener(type, function (e) {
+        var el = e.target;
+        while (el && el !== host) {
+          var h = el.__on && el.__on[type];
+          if (h) h(wrapEvent(e, el));
+          el = el.parentNode;
+        }
+      });
+    });
+    return {
+      use: function (c) {
+        if (comp && comp._timer) { clearTimeout(comp._timer); comp._timer = null; }
+        comp = c; comp.__render = schedule; render();
+      },
+      get: function () { return comp; },
+      render: render
+    };
+  }
+
+  window.MiniDC = {
+    DCLogic: (function () {
+      function DCLogic() { this.state = undefined; }
+      DCLogic.prototype.setState = function (patch) {
+        this.state = Object.assign({}, this.state || {}, patch);
+        if (this.__render) this.__render();
+      };
+      return DCLogic;
+    })(),
+    Mount: Mount
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var DCLogic = window.MiniDC.DCLogic;
+class ItemsComponent extends DCLogic {
+  who() { return 'mage'; }
+  lay() { return 'C'; }
+  openFirst() { return 'oath'; }
+  traits() { return []; }
+  // 12/14: hooks for the departure-flow sketch (which character, where 角色資訊 and 完成 go); this page keeps the defaults
+  charOf(chars) { return chars[this.who()]; }
+  cameFrom() { return 'info'; }
+  back() { this.note('草圖沒畫角色資訊頁：這裡會回到編輯角色資訊'); }
+  finish() { this.note('整理好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改'); }
+
+  db() {
+    if (this._db) return this._db;
+    const V = (n) => { const a = []; for (let i = 0; i < n; i += 1) a.push([0, i]); return a; };
+    const SQ = (w, h) => { const a = []; for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) a.push([x, y]); return a; };
+    const items = {
+      staff: { name: '法杖', short: '法杖', g: 0, tags: ['武器', '近戰', '觸媒'], cost: 0, max: 1, shape: V(3), free: true, fx: '每 3 秒造成 20 物理傷害；攻擊時觸發「術式」效果。', bonus: [{ tag: '術式', pts: [[0, -1], [-1, 0], [1, 0]], fx: '法杖攻擊時觸發蓋到的術式' }] },
+      hammer: { name: '重錘（暫稱）', tname: '重錘', short: '重錘', g: 0, tags: ['武器', '近戰', '重型'], cost: 0, max: 1, shape: V(3), free: true, fx: '巨劍士的誓約配的免費物資，舉例用的新物資：物資清單裡還沒有普通的重型物資，要配哪件還沒定。效果、形狀都還沒定，先畫 1×3。' },
+      water: { name: '礦泉水', short: '水', g: 0, tags: [], cost: 1, max: 3, shape: [[0, 0]], fx: '每 5 秒獲得 10 點體力。形狀還沒定，先畫 1 格。' },
+      greenherb: { name: '綠色草藥', short: '綠草', g: 0, tags: ['素材'], cost: 1, max: 1, shape: [[0, 0]], fx: '每 4 秒恢復 20 體力。' },
+      redherb: { name: '紅色草藥', short: '紅草', g: 0, tags: ['素材'], cost: 2, max: 1, shape: [[0, 0]], fx: '每 4 秒恢復 10 體力；戰鬥外使用：恢復 1 生命。' },
+      poison: { name: '毒藥', short: '毒藥', g: 0, tags: ['藥劑'], cost: 2, max: 1, shape: [[0, 0]], fx: '每 4 秒對敵方施加劇毒 3。' },
+      robe: { name: '法袍', short: '法袍', g: 0, tags: ['防具'], cost: 3, max: 1, shape: V(2), fx: '受到的魔法傷害減少 10%。', bonus: [{ tag: '術式', pts: [[-1, 1], [1, 1]], fx: '術式＋10 魔法傷害' }, { tag: '武器', pts: [[-1, 0], [1, 0]], fx: '武器攻擊時額外 20 魔法傷害' }] },
+      gloves: { name: '精製手套', short: '手套', g: 1, tags: ['防具'], cost: 3, max: 1, shape: [[0, 0]], fx: '加成點上的武器冷卻加快 12%。', bonus: [{ tag: '武器', pts: [[-1, 0], [1, 0]], fx: '武器冷卻加快 12%' }] },
+      ironshield: { name: '鐵盾', short: '鐵盾', g: 1, tags: ['防具'], cost: 3, max: 1, shape: V(2), fx: '受到的武器傷害減少 20%。' },
+      greatsword: { name: '巨劍', short: '巨劍', g: 1, tags: ['武器', '近戰', '劍', '重型'], cost: 4, max: 1, shape: V(5), fx: '每 4 秒造成 50 物理傷害；命中時移除對方 50 物理護甲。' },
+      boulder: { name: '巨石崩落', short: '巨石', g: 2, tags: ['遠程', '術式'], cost: 4, max: 1, shape: SQ(2, 2), fx: '被觸發時造成 80 物理傷害。' },
+      towershield: { name: '塔盾', short: '塔盾', g: 2, tags: ['防具', '重型'], cost: 5, max: 1, shape: SQ(2, 3), fx: '受到的物理傷害減少 20%、遠程傷害減少 10%；戰鬥開始時獲得 100 物理護甲。' },
+      windscar: { name: '風之傷', short: '風傷', g: 3, tags: ['武器', '近戰', '劍'], cost: 7, max: 1, shape: [[0, 0], [0, 1], [1, 1], [2, 1], [0, 2], [0, 3], [2, 3], [2, 4]], fx: '每 1 秒造成 15 魔法傷害；攻擊時 20% 機率攻擊次數變兩倍。' },
+      starbook: { name: '星海之書（暫稱）', tname: '星海之書', short: '星海', g: 4, tags: ['觸媒'], cost: 8, max: 1, shape: SQ(2, 2), exclusive: true, fx: '術士的專屬傳說物資：星數或突破次數夠才帶得了。效果、形狀都還沒定。' },
+      unbending: { name: '不屈之劍（暫稱）', tname: '不屈之劍', short: '不屈', g: 4, tags: ['武器', '近戰', '劍', '重型'], cost: 8, max: 1, shape: V(4), exclusive: true, fx: '巨劍士的專屬傳說物資：星數或突破次數夠才帶得了。效果、形狀都還沒定。' }
+    };
+    const pool = ['staff', 'hammer', 'water', 'greenherb', 'redherb', 'poison', 'robe', 'gloves', 'ironshield', 'greatsword', 'boulder', 'towershield', 'windscar'];
+    const grids = {
+      nameless: { name: '無名憶痕', lv: 1, rows: ['.####.', '######', '##**##', '######', '######'], sp: '冷卻加快 10%' },
+      warrior: { name: '戰士憶痕', lv: 1, rows: ['.###.', '#####', '#*#*#', '#####', '#####'], sp: '武器傷害 +20%' },
+      mage: { name: '術士憶痕', lv: 1, rows: ['#####', '#####', '#*#*#', '#####', '.###.'], sp: '術式傷害 +20%' },
+      traveler: { name: '旅人憶痕', lv: 1, rows: ['.####.', '######', '######', '######', '######', '.####.'], sp: '' }
+    };
+    const gridOrder = ['nameless', 'warrior', 'mage', 'traveler'];
+    const chars = {
+      mage: {
+        name: '術士', seat: 'P1', trait: '術士', init: '術', icon: 'fire', gridId: 'nameless',
+        oath: { name: '術士的誓約', tag: '觸媒', kill: [1, 2, 3, 4, 5], fxName: '灼燒', vals: ['2 層', '4 層', '6 層', '8 層', '10 層'], pre: '開戰給敵人 ', post: '灼燒' },
+        ex: 'starbook', exOpen: true, stars: '5／5', pool: pool,
+        // 12/14 noon (Q42): every character starts from 0 on an empty 無名憶痕; preset stays empty (the logic tests put their fixtures here)
+        preset: { board: [], bag: [] }
+      },
+      warrior: {
+        name: '巨劍士', seat: 'P2', trait: '巨劍士', init: '巨', icon: 'shield', gridId: 'nameless',
+        oath: { name: '巨劍士的誓約', tag: '重型', kill: [1, 2, 3, 4, 5], fxName: '增傷', vals: ['+3%', '+5%', '+8%', '+12%', '+16%'], pre: '造成的傷害 ', post: '' },
+        ex: 'unbending', exOpen: true, stars: '5／5', pool: pool,
+        preset: { board: [], bag: [] }
+      }
+    };
+    const G = ['普通', '稀有', '高級', '史詩', '傳說'];
+    const GC = [
+      { bg: '#DCD3C4', bd: '#8C7F6E' },
+      { bg: '#CFE3C8', bd: '#5E8752' },
+      { bg: '#C9DCEF', bd: '#4F739B' },
+      { bg: '#DCCDEB', bd: '#76599A' },
+      { bg: '#F3D9A4', bd: '#9A6418' }
+    ];
+    const BC = ['#D99A00', '#2E8B57', '#2F6DB5'];
+    const CELL = [
+      { bg: 'transparent', bd: '0', mc: '#A89A86' },
+      { bg: '#FBF6EC', bd: '1px solid #CBBFAE', mc: '#A89A86' },
+      { bg: '#DCEBEC', bd: '1px solid #CBBFAE', mc: '#1D6A72' },
+      { bg: '#F6DDEA', bd: '1px dashed #A23B72', mc: '#A23B72' },
+      { bg: 'repeating-linear-gradient(135deg,#F0CDB6 0 4px,#FBF6EC 4px 8px)', bd: '1px dashed #B4572E', mc: '#A89A86' }
+    ];
+    this._db = { items: items, c: this.charOf(chars, pool, items), grids: grids, gridOrder: gridOrder, G: G, GC: GC, BC: BC, CELL: CELL };
+    return this._db;
+  }
+
+  // ---- the 10×10 board: base cells of a 憶痕, ◆, and the cells 快手 / 挑夫 add ----
+  gridBox(gid) {
+    const rows = this.db().grids[gid].rows;
+    const gw = rows[0].length; const gh = rows.length;
+    return { rows: rows, gw: gw, gh: gh, ox: Math.floor((10 - gw) / 2), oy: Math.floor((10 - gh) / 2) };
+  }
+
+  blank() { const m = []; for (let y = 0; y < 10; y += 1) { const r = []; for (let x = 0; x < 10; x += 1) r.push(0); m.push(r); } return m; }
+
+  baseOf(gid) {
+    const b = this.gridBox(gid); const m = this.blank();
+    for (let ry = 0; ry < b.gh; ry += 1) for (let rx = 0; rx < b.gw; rx += 1) if (b.rows[ry].charAt(rx) !== '.') m[b.oy + ry][b.ox + rx] = 1;
+    return m;
+  }
+
+  spsOf(gid) {
+    const b = this.gridBox(gid); const out = [];
+    for (let ry = 0; ry < b.gh; ry += 1) for (let rx = 0; rx < b.gw; rx += 1) if (b.rows[ry].charAt(rx) === '*') out.push([b.ox + rx, b.oy + ry]);
+    return out;
+  }
+
+  rowW(gid) {
+    const r0 = this.gridBox(gid).rows[0];
+    let a = -1; let z = -1;
+    for (let i = 0; i < r0.length; i += 1) if (r0.charAt(i) !== '.') { if (a < 0) a = i; z = i; }
+    return { a: a, w: z - a + 1 };
+  }
+
+  rowAt(gid, x, y) { const w = this.rowW(gid).w; const out = []; for (let i = 0; i < w; i += 1) out.push([x + i, y]); return out; }
+
+  rowAdded(st) {
+    if (!st.porter) return [];
+    const base = this.baseOf(st.gid);
+    return this.rowAt(st.gid, st.porter[0], st.porter[1]).filter((p) => p[0] >= 0 && p[0] < 10 && p[1] >= 0 && p[1] < 10 && !base[p[1]][p[0]]);
+  }
+
+  rowWhy(gid, x, y) {
+    const base = this.baseOf(gid); const cs = this.rowAt(gid, x, y);
+    if (cs.some((p) => p[0] < 0 || p[1] < 0 || p[0] > 9 || p[1] > 9)) return '不能超出 10×10 的板子';
+    let add = 0; let touch = false;
+    cs.forEach((p) => {
+      if (base[p[1]][p[0]]) touch = true; else add += 1;
+      [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach((dd) => { const nx = p[0] + dd[0]; const ny = p[1] + dd[1]; if (nx >= 0 && ny >= 0 && nx < 10 && ny < 10 && base[ny][nx]) touch = true; });
+    });
+    if (!add) return '至少要多出一格：這裡整排本來就是憶痕';
+    if (!touch) return '要貼著憶痕放';
+    return null;
+  }
+
+  rowDefault(gid) {
+    const b = this.gridBox(gid); const rw = this.rowW(gid);
+    if (!this.rowWhy(gid, b.ox + rw.a, b.oy - 1)) return [b.ox + rw.a, b.oy - 1];
+    for (let y = 0; y < 10; y += 1) for (let x = 0; x < 10; x += 1) if (!this.rowWhy(gid, x, y)) return [x, y];
+    return null;
+  }
+
+  // 0 not in the 憶痕, 1 normal, 2 ◆ of the 憶痕, 3 快手's ◆, 4 a cell 挑夫 added
+  kinds(st, skip) {
+    const K = this.baseOf(st.gid);
+    if (st.porter && !(skip && skip.row)) this.rowAdded(st).forEach((p) => { K[p[1]][p[0]] = 4; });
+    st.sps.forEach((p) => { if (!(skip && skip.sp && skip.sp[0] === p[0] && skip.sp[1] === p[1])) K[p[1]][p[0]] = 2; });
+    if (st.quick && !(skip && skip.q)) K[st.quick[1]][st.quick[0]] = 3;
+    return K;
+  }
+
+  mem(st) { return this.kinds(st).map((r) => r.map((k) => (k ? 1 : 0))); }
+
+  quickDefault(st) {
+    const K = this.kinds(Object.assign({}, st, { quick: null })); const o = this.occ(st.inst, null);
+    for (let y = 0; y < 10; y += 1) for (let x = 0; x < 10; x += 1) if (K[y][x] === 1 && !o[x + ',' + y]) return [x, y];
+    return null;
+  }
+
+  setTraitCells(st) {
+    const T = this.traits();
+    st.porter = T.indexOf('porter') >= 0 ? this.rowDefault(st.gid) : null;
+    st.quick = T.indexOf('quick') >= 0 ? this.quickDefault(st) : null;
+    return st;
+  }
+
+  rowBusy(st) {
+    const o = this.occ(st.inst, null); const K = this.kinds(st);
+    return this.rowAdded(st).some((p) => o[p[0] + ',' + p[1]] || K[p[1]][p[0]] === 2 || K[p[1]][p[0]] === 3);
+  }
+
+  // D (12/13, chosen 12/14): the list starts where B's does, with a 52px row on top that holds the points and the bag icon; sheets open under that row so the icon stays in reach
+  geo() {
+    const L = this.lay();
+    const top = L === 'C' ? 574 : 512;
+    const sTop = L === 'D' ? 566 : top + 4;
+    return { listTop: top, listH: 772 - top, sheetTop: sTop, sheetH: 772 - sTop - 4 };
+  }
+
+  // ---- shapes, turning (clockwise: x,y -> -y,x) and 加成點 ----
+  turn(pts, r) {
+    let out = pts.map((s) => [s[0], s[1]]);
+    const k = (((r || 0) % 4) + 4) % 4;
+    for (let i = 0; i < k; i += 1) out = out.map((s) => [-s[1], s[0]]);
+    return out;
+  }
+
+  shapeR(id, r) {
+    const t = this.turn(this.db().items[id].shape, r);
+    let mx = 99; let my = 99;
+    t.forEach((s) => { if (s[0] < mx) mx = s[0]; if (s[1] < my) my = s[1]; });
+    return { sh: t.map((s) => [s[0] - mx, s[1] - my]), mx: mx, my: my };
+  }
+
+  shp(id, r) { return this.shapeR(id, r).sh; }
+
+  bonusR(id, r) {
+    const it = this.db().items[id];
+    if (!it.bonus) return [];
+    const R = this.shapeR(id, r);
+    return it.bonus.map((g) => ({ tag: g.tag, fx: g.fx, pts: this.turn(g.pts, r).map((p) => [p[0] - R.mx, p[1] - R.my]) }));
+  }
+
+  bbox(sh) {
+    let x0 = 99; let y0 = 99; let x1 = -1; let y1 = -1;
+    sh.forEach((s) => { if (s[0] < x0) x0 = s[0]; if (s[1] < y0) y0 = s[1]; if (s[0] > x1) x1 = s[0]; if (s[1] > y1) y1 = s[1]; });
+    return { x0: x0, y0: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  }
+
+  labelCell(sh) {
+    const bb = this.bbox(sh);
+    const cx = bb.x0 + (bb.w - 1) / 2;
+    const cy = bb.y0 + (bb.h - 1) / 2;
+    let best = sh[0]; let bd = 1e9;
+    sh.forEach((s) => { const dd = Math.abs(s[0] - cx) + Math.abs(s[1] - cy); if (dd < bd) { bd = dd; best = s; } });
+    return best;
+  }
+
+  occ(inst, ignore) {
+    const o = {}; const ig = ignore || [];
+    inst.forEach((it) => {
+      if (it.where !== 'board' || ig.indexOf(it.uid) >= 0) return;
+      this.shp(it.id, it.r).forEach((s) => { o[(it.x + s[0]) + ',' + (it.y + s[1])] = it.uid; });
+    });
+    return o;
+  }
+
+  canPlace(mem, inst, id, x, y, r, ignore) {
+    const o = this.occ(inst, ignore); const sh = this.shp(id, r);
+    for (let i = 0; i < sh.length; i += 1) {
+      const bx = x + sh[i][0]; const by = y + sh[i][1];
+      if (bx < 0 || by < 0 || bx > 9 || by > 9) return false;
+      if (!mem[by][bx]) return false;
+      if (o[bx + ',' + by]) return false;
+    }
+    return true;
+  }
+
+  // where a board item is drawn: a picked item that was turned into a spot it does not fit stays red at the new spot
+  shown(st, x) {
+    const lk = st.lock;
+    if (lk && lk.uid === x.uid) return { x: lk.x, y: lk.y, r: lk.r, lock: true, bad: lk.bad };
+    return { x: x.x, y: x.y, r: x.r || 0, lock: false, bad: false };
+  }
+
+  bonusState(st) {
+    const IT = this.db().items; const out = {}; const body = {};
+    const board = st.inst.filter((x) => x.where === 'board');
+    board.forEach((x) => { const v = this.shown(st, x); this.shp(x.id, v.r).forEach((s) => { body[(v.x + s[0]) + ',' + (v.y + s[1])] = x.uid; }); });
+    board.forEach((x) => {
+      if (!IT[x.id].bonus) return;
+      const v = this.shown(st, x);
+      out[x.uid] = this.bonusR(x.id, v.r).map((g) => {
+        const pts = g.pts.map((p) => {
+          const ax = v.x + p[0]; const ay = v.y + p[1];
+          const u = body[ax + ',' + ay];
+          const h = (u && u !== x.uid) ? board.find((q) => q.uid === u) : null;
+          const ok = !!(h && IT[h.id].tags.indexOf(g.tag) >= 0);
+          return { x: ax, y: ay, ok: ok, by: ok ? h.uid : null };
+        });
+        const sat = pts.filter((p) => p.ok);
+        return { tag: g.tag, fx: g.fx, pts: pts, ok: sat.length > 0, by: sat.length ? sat[0].by : null };
+      });
+    });
+    return out;
+  }
+
+  ignoreFor(st, id, uid) { return uid ? [uid] : []; }
+
+  // 12/13: free items are picked like the 1-point ones, but only one at a time
+  freeIn(inst) { const IT = this.db().items; return inst.find((x) => IT[x.id].free) || null; }
+
+  used(inst) { const IT = this.db().items; return inst.reduce((s, x) => s + IT[x.id].cost, 0); }
+
+  summary(st) {
+    const D = this.db(); const IT = D.items; const nm = (x) => IT[x.id].tname || IT[x.id].name;
+    const host = st.oathOn ? st.inst.find((x) => x.uid === st.oathOn) : null;
+    return { grid: D.grids[st.gid].name, lv: D.grids[st.gid].lv, board: st.inst.filter((x) => x.where === 'board').map(nm), bag: st.inst.filter((x) => x.where === 'bag').map(nm), oath: host ? nm(host) : null, grade: host ? D.G[IT[host.id].g] : null, left: 10 - this.used(st.inst) };
+  }
+
+  initial(first) {
+    const c = this.db().c; const gid = c.gridId;
+    const inst = []; let n = 1;
+    c.preset.board.forEach((p) => { inst.push({ uid: 'u' + n, id: p[0], where: 'board', x: p[1], y: p[2], r: 0 }); n += 1; });
+    c.preset.bag.forEach((id) => { inst.push({ uid: 'u' + n, id: id, where: 'bag' }); n += 1; });
+    // 12/13: the oath never sticks by itself, so it starts in its row
+    const st = { ok: true, gid: gid, sps: this.spsOf(gid), quick: null, porter: null, inst: inst, oathOn: null, warned: false, n: n, drag: null, lock: null, msg: null, tab: 'pool', detail: (first && this.openFirst() === 'oath') ? { kind: 'oath' } : null };
+    return this.setTraitCells(st);
+  }
+
+  cur() { return (this.state && this.state.ok) ? this.state : this.initial(true); }
+
+  put(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
+
+  later() {
+    if (this._timer) clearTimeout(this._timer);
+    this._timer = setTimeout(() => { this._timer = null; if (this.state && this.state.ok) this.put({ msg: null }); }, 2800);
+  }
+
+  note(msg) { this.put({ msg: msg }); this.later(); }
+
+  componentWillUnmount() { if (this._timer) clearTimeout(this._timer); }
+
+  begin(e, info) {
+    if (e && typeof e.button === 'number' && e.button !== 0) {
+      if (e.button === 2 && info.kind === 'item' && info.from === 'bag') this.takeOut(info.uid);
+      return;
+    }
+    this._took = true;
+    try { if (e.target && e.target.releasePointerCapture && e.pointerId !== undefined) e.target.releasePointerCapture(e.pointerId); } catch (err) { /* nothing to release */ }
+    const st = this.cur(); const lk = st.lock;
+    const patch = { drag: Object.assign({ sx: e.clientX, sy: e.clientY, px: null, py: null, moved: false }, info) };
+    if (lk && !(info.kind === 'item' && info.uid === lk.uid)) {
+      patch.lock = null;
+      if (st.detail && st.detail.kind === 'item' && st.detail.uid === lk.uid) patch.detail = null;
+    }
+    this.put(patch);
+  }
+
+  // a press that no piece took: drop the picked item (a red turn goes back)
+  rootDown() {
+    if (this._took) { this._took = false; return; }
+    const st = this.state;
+    if (st && st.ok && st.lock) this.unlock();
+  }
+
+  unlock() {
+    const st = this.cur(); const lk = st.lock;
+    if (!lk) return;
+    const close = !!(st.detail && st.detail.kind === 'item' && st.detail.uid === lk.uid);
+    this.put({ lock: null, detail: close ? null : st.detail });
+  }
+
+  grabCell(e, S) {
+    const bb = this.bbox(S);
+    const el = e.currentTarget;
+    const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    if (!r || !r.width) return { gx: S[0][0] - bb.x0, gy: S[0][1] - bb.y0 };
+    let gx = Math.floor((e.clientX - r.left) / r.width * bb.w);
+    let gy = Math.floor((e.clientY - r.top) / r.height * bb.h);
+    gx = Math.max(0, Math.min(bb.w - 1, gx)); gy = Math.max(0, Math.min(bb.h - 1, gy));
+    return { gx: gx, gy: gy };
+  }
+
+  pt(e) {
+    const el = e.currentTarget;
+    const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    if (!r || !r.width) return { x: -1, y: -1 };
+    const s = r.width / 390;
+    return { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s };
+  }
+
+  zone(p, st) {
+    const L = this.lay(); const g = this.geo();
+    if (p.x >= 35 && p.x < 355 && p.y >= 172 && p.y < 492) return { type: 'board', cx: Math.floor((p.x - 35) / 32), cy: Math.floor((p.y - 172) / 32) };
+    if (L === 'A' && p.x >= 326 && p.y >= 52 && p.y < 108) return { type: 'bag' };
+    if (p.y >= 108 && p.y < 172) return { type: 'slots' };
+    if (L === 'C' && p.y >= 506 && p.y < 574) return { type: 'bag' };
+    if (L === 'D' && p.x >= 328 && p.y >= 506 && p.y < g.listTop + 52) return { type: 'bag' };
+    if ((L === 'A' || L === 'D') && st.detail && st.detail.kind === 'bag' && p.y >= g.sheetTop && p.y < g.sheetTop + g.sheetH) return { type: 'bag' };
+    if (L === 'B' && p.y >= 512 && p.y < 556) return { type: p.x >= 195 ? 'bag' : 'list' };
+    if (L === 'B' && p.y >= 556 && p.y < 772) return { type: st.tab === 'bag' ? 'bag' : 'list' };
+    if (p.y >= g.listTop && p.y < 772) return { type: 'list' };
+    return { type: 'none' };
+  }
+
+  move(e) {
+    const st = this.state;
+    if (!st || !st.ok || !st.drag) return;
+    const d = st.drag; const p = this.pt(e);
+    const moved = d.moved || (Math.abs(e.clientX - d.sx) + Math.abs(e.clientY - d.sy) > 6);
+    const patch = { drag: Object.assign({}, d, { px: p.x, py: p.y, moved: moved }) };
+    if (moved && !d.moved && st.detail && st.detail.kind !== 'bag') patch.detail = null;
+    this.put(patch);
+  }
+
+  up(e) {
+    const st = this.state;
+    if (!st || !st.ok || !st.drag) return;
+    const d = st.drag;
+    this.blockClick();
+    if (!d.moved) {
+      const inBag = !!(st.detail && st.detail.kind === 'bag');
+      if (d.kind === 'sp' || d.kind === 'row' || d.kind === 'rowx') {
+        this.put({ drag: null, detail: inBag ? st.detail : null, msg: d.kind === 'sp' ? this.spTip(st, d.q) : this.rowTip() });
+        this.later();
+        return;
+      }
+      const back = inBag ? 'bag' : null;
+      if (d.kind === 'item' && d.from === 'board') {
+        const det = { kind: 'item', id: d.id, uid: d.uid, back: back };
+        if (st.lock && st.lock.uid === d.uid) { this.put(Object.assign({ drag: null, detail: det }, this.turnAt(st, d))); return; }
+        const x = st.inst.find((q) => q.uid === d.uid);
+        this.put({ drag: null, detail: det, lock: { uid: d.uid, x: x.x, y: x.y, r: x.r || 0, bad: false } });
+        return;
+      }
+      this.put({ drag: null, detail: d.kind === 'oath' ? { kind: 'oath', back: back } : { kind: 'item', id: d.id, uid: d.uid || null, back: back } });
+      return;
+    }
+    if (d.kind === 'info') {
+      const why = this.whyNot(st, d.id);
+      this.put({ drag: null, msg: why });
+      if (why) this.later();
+      return;
+    }
+    if (d.kind === 'rowx') { this.put({ drag: null, msg: '這一排上面有物資或 ◆：先拿開才能拖' }); this.later(); return; }
+    const p = this.pt(e);
+    let res;
+    if (d.kind === 'oath') res = this.dropOath(st, p);
+    else if (d.kind === 'sp') res = this.dropSp(st, d, p);
+    else if (d.kind === 'row') res = this.dropRow(st, d, p);
+    else res = this.dropItem(st, d, p);
+    this.put(Object.assign({ drag: null, lock: null, msg: null }, res));
+    if (res.msg) this.later();
+  }
+
+  leave() { const st = this.state; if (st && st.ok && st.drag) this.put({ drag: null }); }
+
+  blockClick() { this._block = true; setTimeout(() => { this._block = false; }, 80); }
+
+  // turn the picked item 90° clockwise around the cell that was tapped
+  turnAt(st, d) {
+    const lk = st.lock; const S = this.shp(d.id, lk.r);
+    let i = S.findIndex((s) => s[0] === d.gx && s[1] === d.gy);
+    if (i < 0) { let bd = 1e9; S.forEach((s, j) => { const dd = Math.abs(s[0] - d.gx) + Math.abs(s[1] - d.gy); if (dd < bd) { bd = dd; i = j; } }); }
+    const px = lk.x + S[i][0]; const py = lk.y + S[i][1];
+    const r2 = (lk.r + 1) % 4; const S2 = this.shp(d.id, r2);
+    const nx = px - S2[i][0]; const ny = py - S2[i][1];
+    if (this.canPlace(this.mem(st), st.inst, d.id, nx, ny, r2, [d.uid])) {
+      return { inst: st.inst.map((q) => (q.uid === d.uid ? Object.assign({}, q, { x: nx, y: ny, r: r2 }) : q)), lock: { uid: d.uid, x: nx, y: ny, r: r2, bad: false } };
+    }
+    return { lock: { uid: d.uid, x: nx, y: ny, r: r2, bad: true } };
+  }
+
+  showItem(id, uid, onBoard) {
+    return () => {
+      if (this._block) return;
+      const st = this.cur();
+      const patch = { detail: { kind: 'item', id: id, uid: uid || null, back: (st.detail && st.detail.kind === 'bag') ? 'bag' : null } };
+      const x = onBoard ? st.inst.find((q) => q.uid === uid) : null;
+      patch.lock = x ? { uid: uid, x: x.x, y: x.y, r: x.r || 0, bad: false } : null;
+      this.put(patch);
+    };
+  }
+
+  whyNot(st, id) {
+    const D = this.db(); const it = D.items[id]; const c = D.c;
+    if (it.exclusive && !c.exOpen) return '星數 ' + c.stars + '，專屬傳說物資還沒解鎖';
+    const count = st.inst.filter((x) => x.id === id).length;
+    if (count >= it.max) return it.max > 1 ? it.name + '最多帶 ' + it.max + ' 個' : (it.tname || it.name) + '已經帶了';
+    const fo = it.free ? this.freeIn(st.inst) : null;
+    if (fo) return '免費物資一次只能帶一件：已經帶了' + D.items[fo.id].name + '，要換的話先把它拿掉';
+    const left = 10 - this.used(st.inst);
+    if (it.cost > left) return '點數不夠：' + (it.tname || it.name) + '要 ' + it.cost + ' 點，只剩 ' + left + ' 點';
+    return null;
+  }
+
+  outMsg(it) { return (it.tname || it.name) + '移出背包：這次不帶'; }
+
+  // right-click on a bag item takes it out of the bag (12/11 evening: dragging it out of the bag or right-clicking it = not taken)
+  takeOut(uid) {
+    const st = this.cur();
+    const x = st.inst.find((q) => q.uid === uid && q.where === 'bag');
+    if (!x) return;
+    const it = this.db().items[x.id];
+    const res = this.settle({ mem: this.mem(st), inst: st.inst.filter((q) => q.uid !== uid), oathOn: st.oathOn, n: st.n }, uid, 'bag', 'gone');
+    const det = st.detail;
+    const patch = Object.assign({ drag: null, lock: null }, res);
+    if (det && det.kind === 'item' && det.uid === uid) patch.detail = det.back ? { kind: det.back } : null;
+    patch.msg = this.outMsg(it) + (res.msg ? '；' + res.msg : '');
+    this.put(patch);
+    this.later();
+  }
+
+  dropItem(st, d, p) {
+    const it = this.db().items[d.id]; const nm = it.tname || it.name;
+    const z = this.zone(p, st); const mem = this.mem(st);
+    let inst = st.inst.slice(); let n = st.n;
+    if (z.type === 'board') {
+      const r = d.from === 'board' ? (d.r || 0) : 0;
+      const ax = z.cx - d.gx; const ay = z.cy - d.gy;
+      if (d.from === 'list') { const why = this.whyNot(st, d.id); if (why) return { msg: why }; }
+      if (!this.canPlace(mem, inst, d.id, ax, ay, r, this.ignoreFor(st, d.id, d.from === 'list' ? null : d.uid))) return { msg: '這裡放不下' + nm };
+      if (d.from === 'list') {
+        const uid = 'u' + n; n += 1;
+        inst.push({ uid: uid, id: d.id, where: 'board', x: ax, y: ay, r: 0 });
+        return this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, uid, 'list', 'board');
+      }
+      inst = inst.map((x) => (x.uid === d.uid ? { uid: x.uid, id: x.id, where: 'board', x: ax, y: ay, r: r } : x));
+      return this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, d.uid, d.from, 'board');
+    }
+    if (z.type === 'bag') {
+      if (d.from === 'bag') return {};
+      if (d.from === 'list') {
+        const why = this.whyNot(st, d.id);
+        if (why) return { msg: why };
+        const uid = 'u' + n; n += 1;
+        inst.push({ uid: uid, id: d.id, where: 'bag' });
+        return this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, uid, 'list', 'bag');
+      }
+      inst = inst.map((x) => (x.uid === d.uid ? { uid: x.uid, id: x.id, where: 'bag' } : x));
+      return this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, d.uid, d.from, 'bag');
+    }
+    if (z.type === 'list' || d.from === 'bag') {
+      if (d.from === 'list') return {};
+      inst = inst.filter((x) => x.uid !== d.uid);
+      const res = this.settle({ mem: mem, inst: inst, oathOn: st.oathOn, n: n }, d.uid, d.from, 'gone');
+      if (d.from === 'bag') res.msg = this.outMsg(it) + (res.msg ? '；' + res.msg : '');
+      return res;
+    }
+    return {};
+  }
+
+  settle(s, uid, from, to) {
+    const D = this.db(); const IT = D.items; const c = D.c;
+    const inst = s.inst; let oathOn = s.oathOn; const notes = [];
+    if (to === 'bag' && from !== 'bag' && this.lay() !== 'C') notes.push('放進背包了：會帶，但不裝備');
+    if (oathOn) {
+      const h = inst.find((x) => x.uid === oathOn);
+      if (!h || h.where !== 'board') { oathOn = null; notes.push('誓約回到誓約欄：要貼在憶痕裡的物資上才會生效'); }
+    }
+    // 12/13: the oath does not stick by itself, not even on the exclusive legendary item; say where it could go
+    const me = inst.find((x) => x.uid === uid);
+    if (!oathOn && me && to === 'board' && from !== 'board' && IT[me.id].tags.indexOf(c.oath.tag) >= 0) {
+      notes.push('誓約不會自動貼：要生效就把' + c.oath.name + '拖到' + (IT[me.id].tname || IT[me.id].name) + '上');
+    }
+    return { inst: inst, oathOn: oathOn, n: s.n, msg: notes.length ? notes.join('；') : null };
+  }
+
+  fxNow(g) { const o = this.db().c.oath; return '斬殺 ' + o.kill[g] + '%、' + o.pre + o.vals[g] + o.post; }
+
+  dropOath(st, p) {
+    const D = this.db(); const IT = D.items; const c = D.c;
+    const z = this.zone(p, st);
+    if (z.type === 'board') {
+      const u = this.occ(st.inst, null)[z.cx + ',' + z.cy];
+      if (!u) return { msg: '誓約要拖到憶痕裡的物資上' };
+      const h = st.inst.find((x) => x.uid === u); const it = IT[h.id];
+      if (it.tags.indexOf(c.oath.tag) < 0) return { msg: c.oath.name + '只能貼在帶「' + c.oath.tag + '」的物資上，' + (it.tname || it.name) + '沒有' };
+      if (st.oathOn === u) return {};
+      return { oathOn: u, msg: '貼到' + (it.tname || it.name) + '上：' + this.fxNow(it.g) };
+    }
+    if (z.type === 'slots') return st.oathOn ? { oathOn: null, msg: '拿下來了：沒貼的誓約不會生效' } : {};
+    if (z.type === 'bag') return { msg: '背包裡的物資不會生效，誓約要貼在憶痕裡的物資上' };
+    return {};
+  }
+
+  spTip(st, q) {
+    if (q) return '快手多的特殊效果格：上面的武器冷卻加快 20%。上面沒有物資時，可以拖到憶痕裡別的空格';
+    const g = this.db().grids[st.gid];
+    return '特殊效果格：' + g.sp + '，物資蓋到就生效。上面沒有物資時，可以拖到憶痕裡別的空格';
+  }
+
+  rowTip() { return '挑夫多的一排（代價：總傷害降低 5%）：上面沒有東西時可以拖到別的位置，要貼著憶痕、不能轉、至少多出一格'; }
+
+  spWhy(st, d, cx, cy) {
+    if (cx === d.fx && cy === d.fy) return '';
+    const k = this.kinds(st)[cy][cx];
+    if (!k) return '特殊效果格只能移到憶痕裡的格子';
+    if (k === 2 || k === 3) return '那一格已經是特殊效果格';
+    if (this.occ(st.inst, null)[cx + ',' + cy]) return '那一格上面有物資：特殊效果格只能移到沒放物資的格子';
+    return null;
+  }
+
+  dropSp(st, d, p) {
+    const z = this.zone(p, st);
+    if (z.type !== 'board') return {};
+    const why = this.spWhy(st, d, z.cx, z.cy);
+    if (why === '') return {};
+    if (why) return { msg: why };
+    if (d.q) return { quick: [z.cx, z.cy] };
+    return { sps: st.sps.map((s) => ((s[0] === d.fx && s[1] === d.fy) ? [z.cx, z.cy] : s)) };
+  }
+
+  dropRow(st, d, p) {
+    const z = this.zone(p, st);
+    if (z.type !== 'board' || !st.porter) return {};
+    const nx = z.cx - d.gx; const ny = z.cy;
+    if (nx === st.porter[0] && ny === st.porter[1]) return {};
+    const why = this.rowWhy(st.gid, nx, ny);
+    if (why) return { msg: why };
+    return { porter: [nx, ny] };
+  }
+
+  switchGrid(gid) {
+    if (this._block) return;
+    const st = this.cur(); const g = this.db().grids[gid];
+    if (gid === st.gid) { this.put({ detail: null }); return; }
+    const had = st.inst.filter((x) => x.where === 'board').length;
+    const inst = st.inst.map((x) => (x.where === 'board' ? { uid: x.uid, id: x.id, where: 'bag' } : x));
+    const notes = ['換成' + g.name + ' Lv' + g.lv];
+    if (had) notes.push('憶痕清空了：' + had + ' 件物資放進背包');
+    if (st.oathOn) notes.push('誓約回到誓約欄');
+    const T = this.traits(); const tn = [];
+    if (T.indexOf('quick') >= 0) tn.push('快手的 ◆');
+    if (T.indexOf('porter') >= 0) tn.push('挑夫的一排');
+    if (tn.length) notes.push(tn.join('、') + '回到預設位置');
+    const nx = this.setTraitCells({ gid: gid, sps: this.spsOf(gid), inst: inst, quick: null, porter: null });
+    this.put({ gid: gid, sps: nx.sps, quick: nx.quick, porter: nx.porter, inst: inst, oathOn: null, lock: null, detail: ((this.lay() === 'A' || this.lay() === 'D') && had) ? { kind: 'bag' } : null, tab: (this.lay() === 'B' && had) ? 'bag' : st.tab, msg: notes.join('；') });
+    this.later();
+  }
+
+  tile(st, id, left) {
+    const D = this.db(); const it = D.items[id]; const c = D.c; const gc = D.GC[it.g];
+    const count = st.inst.filter((x) => x.id === id).length;
+    const fo = it.free ? this.freeIn(st.inst) : null;
+    let avail = ''; let ac = '#5E544B'; let op = 1; let cur = 'grab'; let canDrag = true;
+    if (it.exclusive && !c.exOpen) { canDrag = false; cur = 'pointer'; avail = '星數 ' + c.stars; ac = '#7A4510'; op = 0.6; }
+    else if (count >= it.max) { avail = it.max > 1 ? '帶了 ' + count + '／' + it.max : '已帶'; op = 0.55; }
+    else if (fo) { avail = '帶了別件'; ac = '#9B2C2C'; }
+    else if (it.cost > left) { avail = '點數不夠'; ac = '#9B2C2C'; }
+    else if (it.max > 1) avail = '還能帶 ' + (it.max - count);
+    else avail = it.exclusive ? '星數 ' + c.stars : '可以帶';
+    const bb = this.bbox(it.shape);
+    const dr = st.drag;
+    const isSrc = !!(dr && dr.moved && dr.from === 'list' && dr.id === id);
+    const name = it.tname || it.name;
+    return {
+      name: name, avail: avail, ac: ac, op: op, cur: cur, bg: isSrc ? '#EFE7D8' : '#FFFDF8',
+      iw: bb.w * 11, ih: bb.h * 11,
+      mini: it.shape.map((s) => ({ l: (s[0] - bb.x0) * 11, t: (s[1] - bb.y0) * 11, bg: gc.bg, bd: gc.bd })),
+      aria: name + '，' + D.G[it.g] + '，' + (it.free ? '免費' : it.cost + ' 點') + '，' + avail,
+      down: canDrag
+        ? (e) => this.begin(e, { kind: 'item', from: 'list', id: id, gx: it.shape[0][0] - bb.x0, gy: it.shape[0][1] - bb.y0 })
+        : (e) => this.begin(e, { kind: 'info', from: 'list', id: id }),
+      click: this.showItem(id, null, false)
+    };
+  }
+
+  renderVals() {
+    const D = this.db(); const IT = D.items; const c = D.c; const G = D.G; const GC = D.GC; const BC = D.BC; const CELL = D.CELL;
+    const L = this.lay(); const geo = this.geo(); const T = this.traits();
+    const st = this.cur(); const d = st.drag; const lk = st.lock;
+    const GR = D.grids[st.gid];
+    const left = 10 - this.used(st.inst);
+    const occ = this.occ(st.inst, null);
+    const dragging = !!(d && d.moved && d.px !== null);
+    const spDrag = !!(dragging && d.kind === 'sp');
+    const rowDrag = !!(dragging && d.kind === 'row');
+    const K = this.kinds(st);
+    const KL = spDrag ? this.kinds(st, d.q ? { q: true } : { sp: [d.fx, d.fy] }) : K;
+    const added = {}; this.rowAdded(st).forEach((p) => { added[p[0] + ',' + p[1]] = true; });
+    const busy = st.porter ? this.rowBusy(st) : false;
+    const green = 'rgba(29,106,114,0.42)'; const red = 'rgba(155,44,44,0.42)';
+
+    const cells = []; const spCells = []; const rowCells = []; let hasSp = false;
+    for (let y = 0; y < 10; y += 1) {
+      for (let x = 0; x < 10; x += 1) {
+        const key = x + ',' + y; const k = KL[y][x]; const kk = K[y][x];
+        if (kk === 2) hasSp = true;
+        cells.push({ l: x * 32, t: y * 32, bg: CELL[k].bg, bd: CELL[k].bd, mark: (k === 2 || k === 3) ? '◆' : (k ? '' : '·'), mc: CELL[k].mc, op: (rowDrag && added[key]) ? 0.35 : 1 });
+        if ((kk === 2 || kk === 3) && !occ[key]) {
+          const q = kk === 3; const lifted = spDrag && x === d.fx && y === d.fy;
+          spCells.push({
+            l: x * 32, t: y * 32, op: lifted ? 0.25 : 1, q: q,
+            bd: q ? '#A23B72' : '#1D6A72', bg: q ? '#F6DDEA' : '#DCEBEC', c: q ? '#A23B72' : '#1D6A72', bs: q ? 'dashed' : 'solid',
+            aria: q ? '快手多的特殊效果格（上面的武器冷卻加快 20%），上面沒有物資：可以拖到憶痕裡別的空格' : '特殊效果格（' + GR.sp + '），上面沒有物資：可以拖到憶痕裡別的空格',
+            down: (e) => this.begin(e, { kind: 'sp', fx: x, fy: y, q: q }),
+            click: () => { if (this._block) return; this.note(this.spTip(this.cur(), q)); }
+          });
+        }
+        if (added[key] && kk === 4 && !occ[key]) {
+          const i = x - st.porter[0];
+          rowCells.push({
+            l: x * 32, t: y * 32,
+            aria: '挑夫多的一排' + (busy ? '，上面有東西，要先拿開才能拖' : '，可以拖到別的位置'),
+            down: (e) => this.begin(e, busy ? { kind: 'rowx' } : { kind: 'row', gx: i }),
+            click: () => { if (this._block) return; this.note(this.rowTip()); }
+          });
+        }
+      }
+    }
+
+    const bst = this.bonusState(st);
+    const boardItems = []; const dots = []; let badge = null;
+    st.inst.forEach((x) => {
+      if (x.where !== 'board') return;
+      const it = IT[x.id]; const v = this.shown(st, x); const S = this.shp(x.id, v.r); const bb = this.bbox(S); const gc = GC[it.g];
+      const host = st.oathOn === x.uid;
+      const cand = !!(dragging && d.kind === 'oath' && it.tags.indexOf(c.oath.tag) >= 0);
+      let bdc = host ? '#9A6418' : (cand ? '#1D6A72' : gc.bd);
+      let bs = (cand && !host) ? 'dashed' : 'solid';
+      let w = host ? 3 : 2; let fill = gc.bg;
+      if (v.lock) { bdc = v.bad ? '#9B2C2C' : '#FFFFFF'; bs = 'solid'; w = 3; if (v.bad) fill = '#EBB4B4'; }
+      const set = {}; S.forEach((s) => { set[s[0] + ',' + s[1]] = true; });
+      const ks = S.map((s) => ({
+        l: (s[0] - bb.x0) * 32, t: (s[1] - bb.y0) * 32, bg: fill, bd: bdc, bs: bs,
+        bw: (set[s[0] + ',' + (s[1] - 1)] ? 0 : w) + 'px ' + (set[(s[0] + 1) + ',' + s[1]] ? 0 : w) + 'px ' + (set[s[0] + ',' + (s[1] + 1)] ? 0 : w) + 'px ' + (set[(s[0] - 1) + ',' + s[1]] ? 0 : w) + 'px'
+      }));
+      const lab = this.labelCell(S);
+      const isDragged = !!(dragging && d.kind === 'item' && d.uid === x.uid);
+      boardItems.push({
+        l: (v.x + bb.x0) * 32, t: (v.y + bb.y0) * 32, w: bb.w * 32, h: bb.h * 32, cells: ks,
+        short: it.short, ll: (lab[0] - bb.x0) * 32, lt: (lab[1] - bb.y0) * 32, op: isDragged ? 0.3 : 1,
+        tf: v.lock ? 'scale(1.06)' : 'none', z: v.lock ? 3 : 'auto',
+        fl: v.lock ? 'drop-shadow(0 0 1px rgba(42,36,32,0.9)) drop-shadow(0 4px 8px rgba(42,36,32,0.35))' : 'none',
+        aria: (it.tname || it.name) + '，' + G[it.g] + (host ? '，貼著' + c.oath.name : '') + (v.lock ? (v.bad ? '，選取中，轉到這裡放不下' : '，選取中，點它的一格就以那格為中心轉 90 度') : '') + '，在憶痕裡',
+        down: (e) => { const g = this.grabCell(e, S); this.begin(e, { kind: 'item', from: 'board', uid: x.uid, id: x.id, gx: g.gx, gy: g.gy, r: v.r }); },
+        click: this.showItem(x.id, x.uid, true)
+      });
+      if (host) { let f = S[0]; S.forEach((s) => { if (s[1] * 10 + s[0] > f[1] * 10 + f[0]) f = s; }); badge = { l: (v.x + f[0]) * 32 + 13, t: (v.y + f[1]) * 32 + 13 }; }
+      if (bst[x.uid] && !isDragged) {
+        bst[x.uid].forEach((g, gi) => {
+          g.pts.forEach((p) => {
+            if (p.x < 0 || p.y < 0 || p.x > 9 || p.y > 9) return;
+            let best = S[0]; let bd = 1e9;
+            S.forEach((s) => { const dd = Math.abs(v.x + s[0] - p.x) + Math.abs(v.y + s[1] - p.y); if (dd < bd) { bd = dd; best = s; } });
+            const dx = Math.sign(v.x + best[0] - p.x); const dy = Math.sign(v.y + best[1] - p.y);
+            let ox = dx > 0 ? 21 : 2; let oy = dy > 0 ? 21 : 2;
+            if (dx === 0) ox = dy > 0 ? 2 : 12;
+            dots.push({ l: p.x * 32 + ox, t: p.y * 32 + oy, c: BC[gi], bg: p.ok ? BC[gi] : '#FFFDF8', ok: p.ok });
+          });
+        });
+      }
+    });
+
+    const hl = []; let gi = null; let go = null; let gs = null; let bagOver = false; let listOver = false;
+    if (dragging) {
+      const z = this.zone({ x: d.px, y: d.py }, st);
+      if (d.kind === 'item') {
+        const it = IT[d.id]; const r = d.from === 'board' ? (d.r || 0) : 0; const S = this.shp(d.id, r);
+        const bb = this.bbox(S); const gc = GC[it.g]; const lab = this.labelCell(S);
+        gi = {
+          l: d.px - d.gx * 32 - 16, t: d.py - d.gy * 32 - 16, w: bb.w * 32, h: bb.h * 32, short: it.short,
+          ll: (lab[0] - bb.x0) * 32, lt: (lab[1] - bb.y0) * 32,
+          cells: S.map((s) => ({ l: (s[0] - bb.x0) * 32, t: (s[1] - bb.y0) * 32, bg: gc.bg, bd: gc.bd, bs: 'solid' }))
+        };
+        if (z.type === 'board') {
+          const ax = z.cx - d.gx; const ay = z.cy - d.gy;
+          const ok = (d.from === 'list' ? !this.whyNot(st, d.id) : true) && this.canPlace(this.mem(st), st.inst, d.id, ax, ay, r, this.ignoreFor(st, d.id, d.from === 'list' ? null : d.uid));
+          S.forEach((s) => {
+            const bx = ax + s[0] - bb.x0; const by = ay + s[1] - bb.y0;
+            if (bx >= 0 && by >= 0 && bx < 10 && by < 10) hl.push({ l: bx * 32, t: by * 32, bg: ok ? green : red });
+          });
+        }
+        if (d.from === 'bag' && z.type !== 'bag' && z.type !== 'board') {
+          gi.out = true;
+          gi.otx = '放開＝移出背包';
+          gi.ot = gi.t < 30 ? bb.h * 32 + 4 : -24;
+        }
+        bagOver = z.type === 'bag' && d.from !== 'bag';
+        listOver = z.type === 'list' && d.from !== 'list';
+        // D: over the small bag icon the item shrinks up and to the left, so the icon is not hidden and you can see it open
+        if (L === 'D' && bagOver && d.py < geo.listTop + 52) { gi.l = d.px - 20 - gi.w; gi.t = d.py - 24 - gi.h; gi.tf = 'scale(0.5)'; }
+      } else if (d.kind === 'oath') {
+        go = { l: d.px - 20, t: d.py - 20 };
+        if (z.type === 'board') {
+          const u = occ[z.cx + ',' + z.cy];
+          if (u) {
+            const h = st.inst.find((x) => x.uid === u); const it = IT[h.id];
+            const ok = it.tags.indexOf(c.oath.tag) >= 0;
+            this.shp(h.id, h.r).forEach((s) => hl.push({ l: (h.x + s[0]) * 32, t: (h.y + s[1]) * 32, bg: ok ? green : red }));
+          }
+        }
+      } else if (d.kind === 'sp') {
+        gs = { l: d.px - 16, t: d.py - 16, bd: d.q ? '#A23B72' : '#1D6A72', bg: d.q ? '#F6DDEA' : '#DCEBEC', c: d.q ? '#A23B72' : '#1D6A72', bs: d.q ? 'dashed' : 'solid' };
+        if (z.type === 'board') {
+          const why = this.spWhy(st, d, z.cx, z.cy);
+          if (why !== '') hl.push({ l: z.cx * 32, t: z.cy * 32, bg: why ? red : green });
+        }
+      } else if (d.kind === 'row' && st.porter) {
+        const W = this.rowW(st.gid).w; const rc = [];
+        for (let i = 0; i < W; i += 1) rc.push({ l: i * 32, t: 0, bg: CELL[4].bg, bd: '#B4572E', bs: 'dashed' });
+        gi = { l: d.px - d.gx * 32 - 16, t: d.py - 16, w: W * 32, h: 32, short: '挑夫', ll: Math.floor((W - 1) / 2) * 32, lt: 0, cells: rc };
+        if (z.type === 'board') {
+          const nx = z.cx - d.gx; const ny = z.cy;
+          if (!(nx === st.porter[0] && ny === st.porter[1])) {
+            const ok = !this.rowWhy(st.gid, nx, ny);
+            for (let i = 0; i < W; i += 1) { const bx = nx + i; if (bx >= 0 && bx < 10) hl.push({ l: bx * 32, t: ny * 32, bg: ok ? green : red }); }
+          }
+        }
+      }
+    }
+
+    const bagList = st.inst.filter((x) => x.where === 'bag');
+    const bagItems = bagList.map((x) => {
+      const it = IT[x.id]; const gc = GC[it.g];
+      const isDragged = !!(dragging && d.kind === 'item' && d.uid === x.uid);
+      return {
+        short: it.short, bg: gc.bg, bd: gc.bd, op: isDragged ? 0.3 : 1,
+        aria: (it.tname || it.name) + '，' + G[it.g] + '，在背包裡',
+        down: (e) => this.begin(e, { kind: 'item', from: 'bag', uid: x.uid, id: x.id, gx: 0, gy: 0 }),
+        click: this.showItem(x.id, x.uid, false),
+        ctx: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+      };
+    });
+
+    const costs = [];
+    c.pool.forEach((id) => { const k = IT[id].cost; if (costs.indexOf(k) < 0) costs.push(k); });
+    costs.sort((a, b) => a - b);
+    const groups = costs.map((k) => ({ label: k ? k + ' 點' : '免費・一次一件', lbg: k ? '#2A2420' : '#1D6A72', tiles: c.pool.filter((id) => IT[id].cost === k).map((id) => this.tile(st, id, left)) }));
+    if (c.ex) groups.push({ label: IT[c.ex].cost + ' 點・專屬', lbg: '#7A4510', tiles: [this.tile(st, c.ex, left)] });
+
+    const host = st.oathOn ? st.inst.find((x) => x.uid === st.oathOn) : null;
+    const hg = host ? IT[host.id].g : -1;
+    const hostName = host ? (IT[host.id].tname || IT[host.id].name) : '';
+    const oathCols = G.map((g, i) => ({ g: g, k: c.oath.kill[i] + '%', v: c.oath.vals[i], bg: i === hg ? '#FBEBD0' : 'transparent', hbg: i === hg ? '#F3D9A4' : '#EFE7D8', fw: i === hg ? '700' : '400' }));
+
+    const det = st.detail;
+    let dName = ''; let dGrade = ''; let dGbg = '#FFFDF8'; let dGbd = '#CBBFAE'; let dCost = ''; let dTags = ''; let dFx = ''; let dWhere = ''; let dMatch = false; let dMatchText = '';
+    let dBonus = []; let dLock = false; let dLockText = ''; let dLockC = '#1D6A72';
+    if (det && det.kind === 'item' && IT[det.id]) {
+      const it = IT[det.id];
+      dName = it.name; dGrade = G[it.g]; dGbg = GC[it.g].bg; dGbd = GC[it.g].bd;
+      dCost = it.free ? '免費（一次只能帶一件）' : it.cost + ' 點';
+      dTags = it.tags.length ? it.tags.join('、') : '—（還沒定）'; dFx = it.fx;
+      const one = det.uid ? st.inst.find((x) => x.uid === det.uid) : st.inst.find((x) => x.id === det.id);
+      dWhere = one ? (one.where === 'board' ? '在憶痕裡：戰鬥中會生效' : '在背包裡：會帶，但不裝備。拖出背包或按右鍵＝不帶') : '這次沒帶';
+      dMatch = it.tags.indexOf(c.oath.tag) >= 0;
+      dMatchText = '帶「' + c.oath.tag + '」：能貼' + c.oath.name + '（' + G[it.g] + '是斬殺 ' + c.oath.kill[it.g] + '%）';
+      if (it.bonus) {
+        const bs = (one && one.where === 'board') ? bst[one.uid] : null;
+        dBonus = it.bonus.map((g, i) => {
+          const b = bs ? bs[i] : null;
+          const by = (b && b.by) ? st.inst.find((q) => q.uid === b.by) : null;
+          const status = !b ? '放進憶痕才算' : (b.ok ? '成立（' + (IT[by.id].tname || IT[by.id].name) + '）' : '還沒成立');
+          return { c: BC[i], bg: (b && b.ok) ? BC[i] : '#FFFDF8', text: '加成點（' + g.tag + '）：' + g.fx + '・' + status };
+        });
+      }
+      if (lk && det.uid === lk.uid) {
+        dLock = true;
+        dLockText = lk.bad ? '紅色＝轉到這裡放不下（只有你看得到）：再點一次繼續轉、拖到空位，或點別處復原' : '選取中：點它的一格＝以那格為中心順時針轉 90 度；拖＝移動；點別處＝放開';
+        dLockC = lk.bad ? '#9B2C2C' : '#1D6A72';
+      }
+    }
+    const kind = det ? det.kind : '';
+    const tabBagOn = L === 'B' && st.tab === 'bag';
+
+    const gridOpts = D.gridOrder.map((gid) => {
+      const g = D.grids[gid]; const now = gid === st.gid;
+      let cnt = 0; let sp = 0; const mini = [];
+      g.rows.forEach((r, ry) => {
+        for (let rx = 0; rx < r.length; rx += 1) {
+          const ch = r.charAt(rx);
+          if (ch === '.') continue;
+          cnt += 1; if (ch === '*') sp += 1;
+          mini.push({ l: rx * 7, t: ry * 7, bg: ch === '*' ? '#1D6A72' : '#FBF6EC', bd: ch === '*' ? '#1D6A72' : '#8C7F6E' });
+        }
+      });
+      const desc = g.rows[0].length + '×' + g.rows.length + '・' + cnt + ' 格・' + (sp ? '◆ ' + sp + ' 格：' + g.sp : '沒有特殊效果格');
+      return {
+        name: g.name, lv: g.lv, now: now ? '使用中' : '', desc: desc, mini: mini, iw: g.rows[0].length * 7, ih: g.rows.length * 7,
+        bd: now ? '#1D6A72' : '#D9CFBF', bg: now ? '#EEF5F5' : '#FFFDF8', pressed: now ? 'true' : 'false',
+        aria: g.name + ' Lv' + g.lv + '，' + desc + (now ? '，使用中' : '，換成這個會清空憶痕'),
+        pick: () => this.switchGrid(gid)
+      };
+    });
+
+    return {
+      onDown: () => this.rootDown(),
+      onMove: (e) => this.move(e),
+      onUp: (e) => this.up(e),
+      onLeave: () => this.leave(),
+      sheetDown: () => { this._took = true; },
+      goBack: () => this.back(), backLabel: this.cameFrom() === 'room' ? '回書房' : '角色資訊',
+      backAria: this.cameFrom() === 'room' ? '回書房' : '回到角色資訊', crumb: this.cameFrom() === 'room' ? '書房 › 初始物資整理' : '角色資訊 › 初始物資整理',
+      pickGrid: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'grid') ? null : { kind: 'grid' }, msg: null, lock: null }); },
+      closePicker: () => this.put({ detail: null }),
+      // 12/14 第 36、58 題: 完成 with the oath not stuck, or points left, reminds once (both in one note); pressing again goes on
+      ready: () => {
+        const st = this.cur(); const o = this.db().c.oath; const lf = 10 - this.used(st.inst);
+        if (!st.warned && (!st.oathOn || lf > 0)) {
+          let m;
+          if (!st.oathOn && lf > 0) m = o.name + '還沒貼（這一局不會生效），起始物資點數也還剩 ' + lf + ' 點（沒用完就不用了）：不改也行，再按一次「完成」';
+          else if (!st.oathOn) m = o.name + '還沒貼，這一局不會生效：要生效就拖到帶「' + o.tag + '」的物資上；不貼也行，再按一次「完成」';
+          else m = '起始物資點數還剩 ' + lf + ' 點，沒用完就不用了：不挑也行，再按一次「完成」';
+          this.put({ warned: true, msg: m }); this.later(); return;
+        }
+        this.finish(this.summary(st));
+      },
+      reset: () => { this.setState(Object.assign(this.initial(false), { msg: '重設了：回到剛進來的樣子，無名憶痕、什麼都沒挑（每次進來都從 0 開始）' })); this.later(); },
+      closeDetail: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.back) ? { kind: dt.back } : null, lock: null }); },
+      closeAria: (det && det.back) ? '回到背包' : '關閉',
+      openBag: () => this.put({ detail: { kind: 'bag' }, lock: null }),
+      toggleBag: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'bag') ? null : { kind: 'bag' }, lock: null }); },
+      tabPool: () => this.put({ tab: 'pool', lock: null }),
+      tabBag: () => this.put({ tab: 'bag', lock: null }),
+      layA: L === 'A', layB: L === 'B', layC: L === 'C', layD: L === 'D', showHdr: L === 'A' || L === 'C',
+      listTop: geo.listTop, listH: geo.listH, sheetTop: geo.sheetTop, sheetH: geo.sheetH,
+      showPool: !tabBagOn, showBagTab: tabBagOn,
+      showPoolHint: L !== 'C' && !tabBagOn,
+      poolHint: L === 'A' ? '背包在上面角色那一排右邊：物資拖到背包按鈕上就放進背包，按一下打開看裡面。' : (L === 'D' ? '拖回這裡＝不帶。物資拖到右上角的背包圖示上就放進背包，點一下打開；點數在圖示左邊。' : '拖回這裡＝不帶；拖到上面的「背包」分頁＝放進背包。'),
+      tabPoolSel: tabBagOn ? 'false' : 'true', tabBagSel: tabBagOn ? 'true' : 'false',
+      tpBd: tabBagOn ? 'transparent' : '#1D6A72', tpFw: tabBagOn ? '500' : '700', tpC: tabBagOn ? '#5E544B' : '#2A2420',
+      tbBd: tabBagOn ? '#1D6A72' : 'transparent', tbFw: tabBagOn ? '700' : '500', tbC: tabBagOn ? '#2A2420' : '#5E544B', tbBg: bagOver ? '#DCEBEC' : 'transparent',
+      left: left, ptsBg: left === 0 ? '#7A4510' : '#1D6A72', ptsInHdr: L !== 'D',
+      init: c.init, charName: c.name, seat: c.seat, trait: c.trait,
+      hasTraits: T.length > 0, noTraits: T.length === 0, hasQuick: T.indexOf('quick') >= 0, hasPorter: T.indexOf('porter') >= 0,
+      traitsText: T.map((t) => (t === 'quick' ? '快手' : '挑夫')).join('、'),
+      showNormal: !!(c.normal && c.normal.length) || T.length > 0, normalText: (c.normal && c.normal.length) ? c.normal.join('、') : T.map((t) => (t === 'quick' ? '快手' : '挑夫')).join('、'),
+      crLh: ((c.normal && c.normal.length) || T.length) ? '1.25' : '1.35',
+      gridName: GR.name, gridLv: GR.lv, spText: GR.sp || '沒有',
+      gridAria: '憶痕：' + GR.name + ' Lv' + GR.lv + '。按一下換成帳號擁有的其他憶痕，換了會清空憶痕',
+      pickExp: kind === 'grid' ? 'true' : 'false', gbBg: kind === 'grid' ? '#DCEBEC' : '#FFFDF8',
+      capR: hasSp ? '空著的 ◆ 可以拖到別格' : '點點是 10×10 的板子',
+      icFire: c.icon === 'fire', icShield: c.icon === 'shield', icGear: c.icon === 'gear', icCoin: c.icon === 'coin', icCrown: c.icon === 'crown', icSwirl: c.icon === 'swirl',
+      oathAria: c.oath.name + '：' + (host ? '貼在' + hostName : '還沒貼') + '。拖到憶痕裡帶「' + c.oath.tag + '」的物資上，點一下看效果',
+      oathDown: (e) => this.begin(e, { kind: 'oath', from: 'slot' }),
+      oathClick: () => { if (this._block) return; this.put({ detail: { kind: 'oath' }, lock: null }); },
+      oathOp: (dragging && d.kind === 'oath') ? 0.4 : 1,
+      oathC1: host ? '#7A4510' : '#9B2C2C',
+      oathL1: host ? '貼在' + hostName + '・' + G[hg] : '還沒貼，不會生效',
+      oathL2: host ? '斬殺 ' + c.oath.kill[hg] + '%・' + c.oath.fxName + ' ' + c.oath.vals[hg] : '拖到帶「' + c.oath.tag + '」的物資上',
+      cells: cells, rowCells: rowCells, spCells: spCells, boardItems: boardItems, dots: dots, hl: hl,
+      hasBadge: !!badge, badgeL: badge ? badge.l : 0, badgeT: badge ? badge.t : 0,
+      badgeAria: c.oath.name + '，貼在' + hostName + '，可以拖到別的物資上',
+      badgeDown: (e) => this.begin(e, { kind: 'oath', from: 'host' }),
+      bagItems: bagItems, bagCount: bagList.length, bagEmpty: bagList.length === 0,
+      bagBtnAria: '背包，' + bagList.length + ' 件。把物資拖到這裡放進背包，按一下打開',
+      bagBtnBg: bagOver ? '#DCEBEC' : '#FFFDF8',
+      bagIconOpen: bagOver || kind === 'bag', bagIconShut: !(bagOver || kind === 'bag'),
+      bagIconBg: bagOver ? '#DCEBEC' : (kind === 'bag' ? '#EEF5F5' : '#FFFDF8'), bagIconBd: (bagOver || kind === 'bag') ? '#1D6A72' : '#8C7F6E',
+      bagIconExp: kind === 'bag' ? 'true' : 'false',
+      bagIconAria: '背包，' + bagList.length + ' 件。把物資拖到這裡放進背包，點一下' + (kind === 'bag' ? '關上' : '打開'),
+      bagBs: bagOver ? 'solid' : 'dashed', bagBd: bagOver ? '#1D6A72' : '#8C7F6E', bagBg: bagOver ? '#DCEBEC' : '#F7F1E6',
+      listBg: listOver ? '#D6CBB8' : '#E4DACA',
+      groups: groups,
+      showDetail: !!det && kind !== 'grid', dOath: kind === 'oath', dItem: kind === 'item', dBag: kind === 'bag',
+      sheetAria: kind === 'oath' ? '誓約說明' : (kind === 'bag' ? '背包' : '物資說明'),
+      oathNote: c.pool.concat(c.ex ? [c.ex] : []).some((id) => IT[id].tags.indexOf(c.oath.tag) >= 0) ? '' : '初始物資池裡還沒有帶「' + c.oath.tag + '」的物資，出發時貼不上（配的免費物資還沒定）',
+      oathName: c.oath.name, oathTag: c.oath.tag, fxName: c.oath.fxName, oathCols: oathCols,
+      oathNow: host ? '現在：貼在' + hostName + '（' + G[hg] + '），' + this.fxNow(hg) : '現在：還沒貼，拖到憶痕裡帶「' + c.oath.tag + '」的物資上才會生效',
+      dName: dName, dGrade: dGrade, dGbg: dGbg, dGbd: dGbd, dCost: dCost, dTags: dTags, dFx: dFx, dWhere: dWhere, dMatch: dMatch, dMatchText: dMatchText,
+      dBonus: dBonus, dLock: dLock, dLockText: dLockText, dLockC: dLockC, dShowWhere: !dLock,
+      showPicker: kind === 'grid', gridOpts: gridOpts,
+      hasMsg: !!st.msg, msg: st.msg || '',
+      ghostItem: !!gi, gi: gi ? Object.assign({ out: false, ot: 0, otx: '', tf: 'none' }, gi) : { l: 0, t: 0, w: 0, h: 0, short: '', ll: 0, lt: 0, cells: [], out: false, ot: 0, otx: '', tf: 'none' },
+      ghostOath: !!go, go: go || { l: 0, t: 0 },
+      ghostSp: !!gs, gs: gs || { l: 0, t: 0, bd: '#1D6A72', bg: '#DCEBEC', c: '#1D6A72', bs: 'solid' }
+    };
+  }
+}
+// Departure-flow sketch (2026-12-14, answers 43–59): 大廳 → 選模式 → 書館 → 書房設定 → 書房 → 角色資訊 → 初始物資整理 → 讀取畫面.
+// Every name, number and room here is an example. The 書友 in 共寫篇章 are fake: they join, pick, arrange and get ready by themselves.
+class FlowComponent extends DCLogic {
+  data() {
+    if (this._data) return this._data;
+    const txt = '劇本的封面、簡介和預估時間放這裡（內容還沒定）。上面的書脊和這塊背景都跟著劇本換主題。';
+    const scripts = [
+      { short: '劇本 A', name: '劇本 A（舉例）', color: '#1D6A72', bg: 'linear-gradient(135deg,#0F3B40 0%,#1D6A72 55%,#4E9A8F 100%)', text: txt },
+      { short: '劇本 B', name: '劇本 B（舉例）', color: '#7A4510', bg: 'linear-gradient(135deg,#3B2108 0%,#7A4510 55%,#B57A36 100%)', text: txt },
+      { short: '劇本 C', name: '劇本 C（舉例）', color: '#76599A', bg: 'linear-gradient(135deg,#2E2140 0%,#76599A 55%,#A68BC6 100%)', text: txt },
+      { short: '劇本 D', name: '劇本 D（舉例）', color: '#2F6DB5', bg: 'linear-gradient(135deg,#132D4D 0%,#2F6DB5 55%,#6E9FD8 100%)', text: txt }
+    ];
+    // 05 的例子
+    const cards = [
+      { name: '逢魔之時', fx: '自由探索多一個惡魔空間的入口' },
+      { name: '遠古之聲', fx: '下環區出現限定軼聞' },
+      { name: '貿易祭典', fx: '市區出現珍品商人' }
+    ];
+    const diffs = [
+      { name: '簡單', mul: 0.8, sub: '敵人 ×0.8' },
+      { name: '原版', mul: 1, sub: '不變' },
+      { name: '困難', mul: 1.2, sub: '敵人 ×1.2' }
+    ];
+    // 特質一覽的特殊特質和斬殺/誓約的誓約一覽（都還是提案）
+    const specials = [
+      { name: '術士', icon: 'fire', base: 'mage', st: '提案', fx: '法術類技能冷卻加快；觸媒的掉落機率提升', oath: { name: '術士的誓約', tag: '觸媒', fxName: '灼燒', vals: ['2 層', '4 層', '6 層', '8 層', '10 層'], pre: '開戰給敵人 ', post: '灼燒' }, oathFx: '斬殺 1～5%、開戰給敵人灼燒 2～10 層' },
+      { name: '源術工程師', icon: 'gear', st: '提案', fx: '戰鬥準備階段獲得一座源術砲台；素材的掉落機率提升', oath: { name: '源術工程師的誓約', tag: '素材', fxName: '檢定得物資', vals: ['+10%', '+20%', '+30%', '+40%', '+50%'], pre: '通過事件檢定時獲得物資的機率 ', post: '' }, oathFx: '斬殺 1～5%、通過事件檢定時獲得物資的機率 +10～50%' },
+      { name: '商人', icon: 'coin', st: '提案', fx: '商店購買打折 20%、賣出價提高 20%；刺劍的掉落率提升', oath: { name: '商人的誓約', tag: '刺劍', fxName: '商店價格', vals: ['-10%', '-20%', '-30%', '-40%', '-50%'], pre: '商店購買價格 ', post: '' }, oathFx: '斬殺 1～5%、商店購買價格 -10～50%' },
+      { name: '笨蛋公主', icon: 'crown', st: '提案', fx: '傻人有傻福：檢定失敗時有 50% 機率變為成功；長槍的掉落機率提升', oath: { name: '笨蛋公主的誓約', tag: '長槍', fxName: '武器冷卻', vals: ['10%', '20%', '30%', '40%', '50%'], pre: '武器冷卻加快 ', post: '' }, oathFx: '斬殺 1～5%、武器冷卻加快 10～50%' },
+      { name: '巨劍士', icon: 'shield', base: 'warrior', st: '提案', fx: '重型的武器攻擊力提升 20%；重型的掉落機率提升', oath: { name: '巨劍士的誓約', tag: '重型', fxName: '增傷', vals: ['+3%', '+5%', '+8%', '+12%', '+16%'], pre: '造成的傷害 ', post: '' }, oathFx: '斬殺 1～5%、造成的傷害 +3～16%' },
+      { name: '渾沌散布者', icon: 'swirl', st: '提案', fx: '戰鬥中每次攻擊時隨機給予敵人一個負面狀態；觸媒的掉落機率提升', oath: { name: '渾沌散布者的誓約', tag: '觸媒', fxName: '負面狀態', vals: ['1 層', '2 層', '3 層', '4 層', '5 層'], pre: '每次觸發術式給敵人隨機負面狀態 ', post: '' }, oathFx: '斬殺 1～5%、每次觸發術式給敵人隨機負面狀態 1～5 層' }
+    ];
+    const normals = [
+      { name: '識途者', st: '提案', fx: '帶隊第一次深入探索適用地區時，離開少扣 1 點探索點數' },
+      { name: '軍械匠', st: '提案', fx: '憶痕裡的劍類武器攻擊力提高（數值未定）' },
+      { name: '挑夫', st: '提案・原型不做', fx: '憶痕多一排（出發前自己擺位置），總傷害降低 5%' },
+      { name: '談判者', st: '提案', fx: '魅力或感知的對話檢定門檻降低 2 點' },
+      { name: '敏銳直覺', st: '範例', fx: '隊伍對話時多一個「直接感知」選項，不用檢定就能發現暗門' },
+      { name: '囤積者', st: '提案・原型不做', fx: '同款物品共用一格（或局部重疊），還沒定用哪個' },
+      { name: '老練', st: '舊 GDD 的例子', fx: '調整值 +10 就達到難度時直接成功，不擲骰' },
+      { name: '斥候', st: '', fx: '進入新區域前可以預覽該區的一個事件' },
+      { name: '鑑定師', st: '', fx: '知識或檢定類檢定門檻降低 2 點' },
+      { name: '急救兵', st: '', fx: '每場戰鬥結束後，所有隊員 50% 機率恢復 1 點生命' },
+      { name: '野炊廚師', st: '', fx: '營地休息時全隊額外恢復 1 點生命' },
+      { name: '快手', st: '', fx: '憶痕多一個特殊格子，上面的武器冷卻加快 20%' },
+      { name: '夜行者', st: '', fx: '潛行或隱匿類檢定門檻降低 2 點' },
+      { name: '守夜人', st: '', fx: '營地休息時全隊額外恢復 1 點理智' }
+    ];
+    // 預設角色的屬性和普通特質是舉例（屬性順序：力量、敏捷、體質、智力、感知、魅力，總和 12）
+    const presets = {
+      mage: { kind: 'preset', key: 'mage', name: '術士', init: '術', look: 0, attrs: [1, 2, 2, 4, 2, 1], special: '術士', normal: ['鑑定師', '守夜人'], stars: '5／5' },
+      warrior: { kind: 'preset', key: 'warrior', name: '巨劍士', init: '巨', look: 1, attrs: [4, 2, 3, 1, 1, 1], special: '巨劍士', normal: ['快手', '急救兵'], stars: '5／5' }
+    };
+    const customs0 = [{ id: 'c1', name: '流浪商人', look: 2, attrs: [1, 2, 2, 2, 2, 3], special: '商人', normal: ['談判者', '野炊廚師'] }];
+    const looks = [{ c: '#7A4510', name: '外觀 1' }, { c: '#2F6DB5', name: '外觀 2' }, { c: '#2E8B57', name: '外觀 3' }, { c: '#76599A', name: '外觀 4' }];
+    const attrNames = ['力量', '敏捷', '體質', '智力', '感知', '魅力'];
+    const names = { me: '你', a: '書友A', b: '書友B', c: '書友C', d: '書友D', e: '書友E', f: '書友F', g: '書友G' };
+    const seatColors = ['#B4572E', '#2F6DB5', '#2E8B57', '#76599A'];
+    // 房間代碼不用 0、O、1、I、L
+    const rooms = [
+      { id: 'r1', name: '一起慢慢玩', script: 0, diff: 1, card: 0, state: 'wait', priv: false, code: 'K7P2QX', members: [{ who: 'c', ch: 'warrior' }, { who: 'd', ch: 'mage' }] },
+      { id: 'r2', name: '新手歡迎', script: 1, diff: 0, card: 1, state: 'wait', priv: false, code: 'M4TR8W', members: [{ who: 'c', ch: 'mage' }] },
+      { id: 'r3', name: '朋友限定', script: 2, diff: 2, card: 2, state: 'wait', priv: true, code: 'Q9ZX3N', members: [{ who: 'c', ch: 'warrior' }, { who: 'd', ch: 'mage' }, { who: 'g', ch: 'warrior' }] },
+      { id: 'r4', name: '速攻', script: 0, diff: 1, card: 0, state: 'live', priv: false, code: 'R5GH2V', n: 4 },
+      { id: 'r5', name: '週末團', script: 3, diff: 1, card: 1, state: 'live', priv: false, code: 'T6WJ9C', n: 3 }
+    ];
+    const phrases = ['設定改了，請確認', '我準備好了', '等我一下', '要出發囉', '你好', '謝謝'];
+    const emoji = ['😀', '👍', '🙏', '⏳', '🎉', '❓'];
+    const friends = [
+      { head: '遊戲內好友' }, { who: 'b', on: true }, { who: 'e', on: false },
+      { head: '最近隊友' }, { who: 'f', on: true }
+    ];
+    this._data = { scripts: scripts, cards: cards, diffs: diffs, specials: specials, normals: normals, presets: presets, customs0: customs0, looks: looks, attrNames: attrNames, names: names, seatColors: seatColors, rooms: rooms, phrases: phrases, emoji: emoji, friends: friends };
+    return this._data;
+  }
+
+  sp(name) { return this.data().specials.find((x) => x.name === name) || null; }
+  nt(name) { return this.data().normals.find((x) => x.name === name) || null; }
+  name(p) { return this.data().names[p] || p; }
+  roomN(r) { return r.members ? r.members.length : r.n; }
+  fmt(x) { return String(Math.round(x * 100) / 100); }
+  enemy(n, diff) {
+    const k = Math.max(0, n - 1); const mul = this.data().diffs[diff].mul; const hp = 1 + 0.8 * k;
+    return { hp: hp, arm: 1 + 0.15 * k, res: 12 * k, mul: mul, tot: hp * mul };
+  }
+
+  // ---- state ----
+  fresh(keep) {
+    const D = this.data();
+    return {
+      ok: true, scr: 'title', mode: null, role: null, host: null, room: null, draft: null, setupFrom: null,
+      seats: null, players: [], ready: {}, msg: '', toast: '', bubble: null, panel: null, dlg: null,
+      lib: { code: '', bad: false, fScript: 0, fDiff: 0, fSeat: 0, showLive: true, showPriv: false },
+      info: null, load: 0, itemsSeat: null, itemsFrom: null, hostChanged: false, invited: [],
+      customs: keep ? keep.customs : D.customs0.map((c) => Object.assign({}, c, { attrs: c.attrs.slice(), normal: c.normal.slice() })),
+      nextCustom: keep ? keep.nextCustom : 2
+    };
+  }
+  cur() { return (this.state && this.state.ok) ? this.state : this.fresh(); }
+  put(p) { this.setState(Object.assign({}, this.cur(), p)); }
+  setState(p) { super.setState(p); if (this.onScreen) this.onScreen(this.state.scr); }
+
+  after(ms, fn) {
+    if (!this._tm) this._tm = [];
+    const id = setTimeout(() => { this._tm = (this._tm || []).filter((x) => x !== id); fn(); }, ms);
+    this._tm.push(id);
+    return id;
+  }
+  cancel(id) { if (id) { clearTimeout(id); this._tm = (this._tm || []).filter((x) => x !== id); } }
+  stopAll() { (this._tm || []).forEach((id) => clearTimeout(id)); this._tm = []; this._tt = null; this._bt = null; }
+  componentWillUnmount() { this.stopAll(); }
+  flash(t) {
+    this.cancel(this._tt);
+    this.put({ toast: t });
+    this._tt = this.after(2800, () => { this._tt = null; this.put({ toast: '' }); });
+  }
+  say(p, text) {
+    this.cancel(this._bt);
+    this.put({ bubble: { who: p, text: text }, msg: this.name(p) + '：' + text });
+    this._bt = this.after(2800, () => { this._bt = null; this.put({ bubble: null }); });
+  }
+  go(scr, extra) {
+    const st = this.cur(); const p = Object.assign({ scr: scr, panel: null, dlg: null }, extra || {});
+    if (st && st.scr !== scr && !('toast' in p)) { this.cancel(this._tt); this._tt = null; p.toast = ''; }
+    this.put(p);
+  }
+
+  jump(k) {
+    this.stopAll();
+    const st = this.cur();
+    this.setState(this.fresh(st));
+    if (k === 'solo') this.startSetup('solo');
+    else if (k === 'host') this.startSetup('coop');
+    else if (k === 'guest') this.enterGuest(this.data().rooms[0]);
+  }
+
+  // ---- 書房設定 ----
+  startSetup(mode) {
+    const room = { script: 0, diff: 1, card: 0, name: '我的隊伍', pass: '', side: true, secs: 15, code: 'H3K9QD' };
+    this.go('setup', { mode: mode, role: 'host', host: 'me', draft: room, setupFrom: 'new', room: null, seats: null, players: [], ready: {}, msg: '' });
+  }
+  editSetup() { const st = this.cur(); this.go('setup', { draft: Object.assign({}, st.room), setupFrom: 'room' }); }
+  setDraft(p) { const st = this.cur(); this.put({ draft: Object.assign({}, st.draft, p) }); }
+  setupBack() {
+    const st = this.cur();
+    if (st.setupFrom === 'room') { this.go('room', { draft: null }); this.flash('沒有改設定'); return; }
+    this.go(st.mode === 'coop' ? 'lib' : 'mode', { draft: null });
+  }
+  diffRoom(a, b) {
+    const D = this.data(); const out = [];
+    if (a.script !== b.script) out.push('劇本：' + D.scripts[b.script].short);
+    if (a.diff !== b.diff) out.push('難度：' + D.diffs[b.diff].name);
+    if (a.card !== b.card) out.push('故事卡：' + D.cards[b.card].name);
+    if (a.side !== b.side) out.push('支線' + (b.side ? '開' : '關'));
+    if (a.secs !== b.secs) out.push('個人掉落 ' + b.secs + ' 秒');
+    if (a.name !== b.name) out.push('房間名稱');
+    if (a.pass !== b.pass) out.push(b.pass ? '密碼' : '拿掉密碼');
+    return out;
+  }
+  setupOk() {
+    const st = this.cur(); const d = st.draft;
+    if (st.setupFrom === 'room') {
+      const ch = this.diffRoom(st.room, d);
+      this.go('room', { room: Object.assign({}, d), draft: null });
+      if (!ch.length) { this.flash('設定沒有改'); return; }
+      if (st.mode === 'coop') this.resetReady('房主改了設定（' + ch.join('、') + '）');
+      else this.put({ msg: '改了設定：' + ch.join('、') });
+      return;
+    }
+    if (st.mode === 'coop' && !String(d.name || '').trim()) { this.flash('房間名稱不能空著'); return; }
+    this.go('creating', { room: Object.assign({}, d), draft: null });
+    this.after(1200, () => this.roomCreated());
+  }
+  roomCreated() {
+    const st = this.cur(); if (st.scr !== 'creating') return;
+    const coop = st.mode === 'coop';
+    this.go('room', { seats: [{ who: 'me', ch: null, kit: null, extra: false }, null, null, null], players: ['me'], ready: { me: false }, host: 'me', role: 'host', hostChanged: false, invited: [], msg: coop ? '房間已建立（代碼 ' + st.room.code + '）' : '書房準備好了：個人書頁只有你' });
+    if (coop) this.after(2600, () => this.fakeJoin('a'));
+  }
+
+  // ---- 書館 ----
+  setLib(p) { const st = this.cur(); this.put({ lib: Object.assign({}, st.lib, p) }); }
+  codeInput(e) {
+    const el = e && e.target; const raw = String((el && el.value) || '').toUpperCase();
+    const clean = raw.replace(/[^0-9A-Z]/g, '').replace(/[01OIL]/g, '').slice(0, 6);
+    if (el && el.value !== clean) el.value = clean;
+    this.setLib({ code: clean, bad: /[01OIL]/.test(raw) });
+  }
+  codeJoin() {
+    const code = this.cur().lib.code;
+    if (code.length < 6) { this.flash('房間代碼是 6 碼'); return; }
+    const r = this.data().rooms.find((x) => x.code === code);
+    if (!r) { this.flash('找不到這個房間（草圖只有列表上的房間，例：K7P2QX）'); return; }
+    this.tapRoom(r);
+  }
+  tapRoom(r) {
+    if (r.state === 'live') { this.put({ dlg: { kind: 'spectate', room: r.id } }); return; }
+    if (r.priv) { this.put({ dlg: { kind: 'pass', room: r.id, val: '' } }); return; }
+    this.enterGuest(r);
+  }
+  passJoin() {
+    const st = this.cur(); const r = this.data().rooms.find((x) => x.id === st.dlg.room);
+    if (!st.dlg.val) { this.flash('輸入密碼（草圖裡輸入什麼都可以）'); return; }
+    this.enterGuest(r);
+  }
+  enterGuest(r) {
+    this.stopAll();
+    const seats = [null, null, null, null];
+    r.members.forEach((m, i) => { seats[i] = { who: m.who, ch: this.presetChar(m.ch), kit: this.fakeKit(m.ch), extra: false }; });
+    const me = r.members.length;
+    seats[me] = { who: 'me', ch: null, kit: null, extra: false };
+    const ready = { me: false };
+    r.members.forEach((m) => { ready[m.who] = true; });
+    this.go('room', {
+      mode: 'coop', role: 'guest', host: r.members[0].who, seats: seats, players: r.members.map((m) => m.who).concat(['me']), ready: ready, hostChanged: false, invited: [],
+      room: { script: r.script, diff: r.diff, card: r.card, name: r.name, pass: r.priv ? '（有密碼）' : '', side: true, secs: 15, code: r.code },
+      msg: '你加入了「' + r.name + '」（自動坐進 P' + (me + 1) + '）', toast: ''
+    });
+    this.after(1000, () => this.say(r.members[0].who, '你好'));
+  }
+
+  // ---- characters ----
+  presetChar(key) { const P = this.data().presets[key]; return Object.assign({}, P, { attrs: P.attrs.slice(), normal: P.normal.slice() }); }
+  customChar(c) { return { kind: 'custom', key: c.id, name: c.name, init: Array.from(String(c.name || '').trim())[0] || '？', look: c.look, attrs: c.attrs.slice(), special: c.special, normal: c.normal.slice() }; }
+  sig(ch) { return ch ? [ch.kind, ch.key, ch.name, ch.look, ch.attrs.join(','), ch.special, ch.normal.join(',')].join('|') : ''; }
+  fakeKit(key) {
+    return key === 'warrior'
+      ? { grid: '戰士憶痕', lv: 1, board: ['巨劍', '鐵盾'], bag: ['礦泉水'], oath: '巨劍', grade: '稀有', left: 2 }
+      : { grid: '術士憶痕', lv: 1, board: ['法杖', '巨石崩落', '法袍'], bag: ['礦泉水'], oath: '法杖', grade: '普通', left: 2 };
+  }
+  // the character the 初始物資整理 page gets (its own items, pool and grids stay as they are)
+  itemsChar(chars, pool, i, ch) {
+    const S = this.sp(ch.special);
+    const base = (ch.kind === 'preset' && chars[ch.key]) ? chars[ch.key] : null;
+    const same = S && S.base && chars[S.base] ? chars[S.base].oath : null;
+    return {
+      name: ch.name, seat: 'P' + (i + 1), trait: ch.special, init: ch.init, icon: S ? S.icon : 'fire', gridId: 'nameless',
+      oath: same || Object.assign({ kill: [1, 2, 3, 4, 5] }, S.oath),
+      ex: base ? base.ex : null, exOpen: base ? base.exOpen : false, stars: base ? base.stars : '', pool: pool,
+      preset: { board: [], bag: [] }, normal: ch.normal.slice()
+    };
+  }
+
+  // ---- fake 書友 ----
+  resetReady(reason) {
+    const st = this.cur(); const r = {};
+    st.players.forEach((p) => { r[p] = false; });
+    this.put({ ready: r, msg: reason + '：全員的準備取消了' });
+    this.flash(reason + '：全員（含房主）的準備都取消了');
+    st.players.filter((p) => p !== 'me').forEach((p, k) => this.fakeReady(p, 3000 + k * 900));
+  }
+  fakeJoin(p) {
+    const st = this.cur(); if (!st.seats || st.scr === 'loading' || st.players.indexOf(p) >= 0) return;
+    const i = st.seats.findIndex((s) => s === null);
+    if (i < 0) { this.flash(this.name(p) + '想加入，但沒有空位了'); return; }
+    const seats = st.seats.slice(); seats[i] = { who: p, ch: null, kit: null, extra: false };
+    const ready = Object.assign({}, st.ready); ready[p] = false;
+    this.put({ seats: seats, players: st.players.concat([p]), ready: ready, msg: this.name(p) + ' 加入了（自動坐進 P' + (i + 1) + '）' });
+    this.after(900, () => this.say(p, '你好'));
+    this.fakeFill(p, 2600);
+  }
+  fakeFill(p, ms) {
+    this.after(ms, () => {
+      const st = this.cur(); if (!st.seats || st.players.indexOf(p) < 0) return;
+      let picked = false;
+      const seats = st.seats.map((s) => {
+        if (!s || s.who !== p || s.ch) return s;
+        picked = true;
+        const hasW = st.seats.some((q) => q && q.who === p && q.ch && q.ch.key === 'warrior');
+        return Object.assign({}, s, { ch: this.presetChar(hasW || p === 'b' ? 'mage' : 'warrior'), kit: null });
+      });
+      if (picked) this.put({ seats: seats });
+      this.after(picked ? 2200 : 300, () => {
+        const s2 = this.cur(); if (!s2.seats) return;
+        this.put({ seats: s2.seats.map((s) => ((s && s.who === p && s.ch && !s.kit) ? Object.assign({}, s, { kit: this.fakeKit(s.ch.key) }) : s)) });
+        this.fakeReady(p, 1200);
+      });
+    });
+  }
+  fakeReady(p, ms) {
+    this.after(ms, () => {
+      const st = this.cur(); if (!st.seats || st.players.indexOf(p) < 0 || st.ready[p]) return;
+      if (st.seats.some((s) => s && s.who === p && (!s.ch || !s.kit))) { this.fakeFill(p, 600); return; }
+      const ready = Object.assign({}, st.ready); ready[p] = true;
+      this.put({ ready: ready });
+      this.say(p, '我準備好了');
+      this.hostGo();
+    });
+  }
+  fakeHostChange() {
+    const st = this.cur(); if (st.role !== 'guest' || !st.seats || st.scr === 'loading') return;
+    const room = Object.assign({}, st.room, { diff: st.room.diff === 2 ? 1 : 2 });
+    this.put({ room: room });
+    this.say(st.host, '設定改了，請確認');
+    this.resetReady('房主改了設定（難度：' + this.data().diffs[room.diff].name + '）');
+  }
+  hostGo() {
+    const st = this.cur(); if (st.mode !== 'coop' || st.host === 'me' || !st.seats) return;
+    if (!st.players.every((p) => st.ready[p])) return;
+    this.after(1400, () => {
+      const s2 = this.cur(); if (!s2.seats || !s2.players.every((p) => s2.ready[p])) return;
+      this.say(s2.host, '要出發囉');
+      this.after(1400, () => { const s3 = this.cur(); if (s3.seats && s3.players.every((p) => s3.ready[p])) this.startLoading(); });
+    });
+  }
+
+  // ---- 書房 ----
+  locked() { const st = this.cur(); return st.mode === 'coop' && !!st.ready.me; }
+  shiftScript(dx) {
+    const st = this.cur(); const D = this.data(); const n = D.scripts.length;
+    const room = Object.assign({}, st.room, { script: (st.room.script + dx + n) % n });
+    this.put({ room: room });
+    if (st.mode === 'coop') this.resetReady('房主換了劇本（' + D.scripts[room.script].short + '）');
+    else this.put({ msg: '換了劇本：' + D.scripts[room.script].short });
+  }
+  tapSeat(i) {
+    const st = this.cur(); const s = st.seats[i];
+    if (!s) {
+      if (st.mode === 'solo') {
+        const seats = st.seats.slice(); seats[i] = { who: 'me', ch: null, kit: null, extra: true };
+        this.put({ seats: seats, panel: i, msg: '多一個角色：P' + (i + 1) });
+        return;
+      }
+      if (st.host !== 'me') { this.flash('空位：房主可以點空位多開一個角色，再指定給誰操作'); return; }
+      this.put({ dlg: { kind: 'assign', seat: i } });
+      return;
+    }
+    if (s.who === 'me') { this.put({ panel: i }); return; }
+    if (st.host === 'me' && s.extra) { this.put({ dlg: { kind: 'assign', seat: i } }); return; }
+    this.flash('這是' + this.name(s.who) + '操作的角色' + (st.host === 'me' ? '：加入的人自己選角色' : ''));
+  }
+  assign(i, p) {
+    const st = this.cur(); const seats = st.seats.slice(); const old = seats[i];
+    if (old && old.who === p) { this.put({ dlg: null }); return; }
+    seats[i] = { who: p, ch: old ? old.ch : null, kit: old ? old.kit : null, extra: true };
+    this.put({ seats: seats, dlg: null });
+    this.resetReady(old ? '房主把 P' + (i + 1) + ' 改給' + this.name(p) + '操作' : '房主多開了 P' + (i + 1) + '，給' + this.name(p) + '操作');
+    if (p !== 'me') this.fakeFill(p, 1800);
+  }
+  dropSeat(i) {
+    const st = this.cur(); const seats = st.seats.slice(); seats[i] = null;
+    this.put({ seats: seats, panel: null, dlg: null });
+    if (st.mode === 'coop') this.resetReady('房主收回了 P' + (i + 1));
+    else this.put({ msg: '拿掉了 P' + (i + 1) + ' 的角色' });
+  }
+  panelInfo() {
+    const st = this.cur();
+    if (this.locked()) { this.flash('你已經準備了：要改就先取消準備'); return; }
+    this.go('info', { info: this.infoFor(st.panel) });
+  }
+  panelItems() {
+    const st = this.cur(); const s = st.seats[st.panel];
+    if (this.locked()) { this.flash('你已經準備了：要改就先取消準備'); return; }
+    if (!s.ch) { this.flash('先在角色資訊選角色'); return; }
+    this.toItems(st.panel, 'room');
+  }
+  toItems(i, from) {
+    const st = this.cur();
+    this.put({ scr: 'items', panel: null, dlg: null, itemsSeat: i, itemsFrom: from });
+    if (this.mountItems) this.mountItems(i, st.seats[i].ch, from);
+  }
+  itemsBack() {
+    const st = this.cur(); const i = st.itemsSeat;
+    if (st.itemsFrom === 'info') { this.go('info', { info: this.infoFor(i) }); return; }
+    this.go('room');
+    this.flash('沒按「完成」：P' + (i + 1) + ' 的初始物資沒有改');
+  }
+  itemsDone(sum) {
+    const st = this.cur(); const i = st.itemsSeat; const seats = st.seats.slice();
+    seats[i] = Object.assign({}, seats[i], { kit: sum });
+    this.go('room', { seats: seats });
+    this.flash('P' + (i + 1) + ' 的初始物資整理好了' + (st.mode === 'coop' ? '；都好了就按「準備」' : ''));
+  }
+  toggleReady() {
+    const st = this.cur(); const r = Object.assign({}, st.ready); r.me = !r.me;
+    this.put({ ready: r, panel: null });
+    if (!r.me) { this.flash('取消準備了：可以再改角色和物資'); return; }
+    this.flash('準備好了：要改角色或物資就先取消準備');
+    if (st.role === 'guest' && !st.hostChanged) { this.put({ hostChanged: true }); this.after(1900, () => this.fakeHostChange()); return; }
+    this.hostGo();
+  }
+  depart() {
+    const st = this.cur(); const n = st.seats.filter((s) => s && s.ch).length;
+    if (!n) { this.flash('還沒有角色：至少要 1 個角色才能啟程'); return; }
+    if (st.mode === 'coop') {
+      const not = st.players.filter((p) => !st.ready[p]);
+      if (not.length) { this.flash('全員準備後才能啟程。還沒準備：' + not.map((p) => this.name(p)).join('、')); return; }
+    }
+    this.startLoading();
+  }
+  startLoading() { this.stopAll(); this.go('loading', { load: 0, bubble: null, toast: '' }); this.tickLoad(); }
+  tickLoad() {
+    this.after(80, () => {
+      const st = this.cur(); if (st.scr !== 'loading') return;
+      const v = Math.min(100, st.load + 4); this.put({ load: v });
+      if (v < 100) this.tickLoad();
+    });
+  }
+  invite(p) {
+    const st = this.cur();
+    if (st.players.indexOf(p) >= 0) { this.flash(this.name(p) + '已經在書房裡了'); return; }
+    if (st.invited.indexOf(p) >= 0) { this.flash('已經邀請過' + this.name(p) + '了'); return; }
+    if (!st.seats.some((s) => s === null)) { this.flash('沒有空位了'); return; }
+    this.put({ invited: st.invited.concat([p]), dlg: null });
+    this.flash('邀請了' + this.name(p) + '（被邀請的人不用輸入密碼）');
+    this.after(2200, () => this.fakeJoin(p));
+  }
+  leave() {
+    const st = this.cur(); this.stopAll();
+    const base = { seats: null, players: [], ready: {}, room: null, host: null, role: null, bubble: null, msg: '', info: null };
+    if (st.mode === 'coop') {
+      this.go('lib', base);
+      this.flash(st.host === 'me' ? '你離開了書房：房間解散，其他人回書館並看到「房主已離開房間」' : '你離開了書房，你的位置空出來了');
+    } else {
+      this.go('mode', base);
+      this.flash('離開了書房（書房不存檔）');
+    }
+  }
+
+  // ---- 角色資訊 ----
+  infoFor(i) {
+    const s = this.cur().seats[i]; const ch = s.ch;
+    const sel = ch ? (ch.kind === 'preset' ? 'p:' : 'c:') + ch.key : 'p:mage';
+    return { seat: i, sel: sel, draft: this.draftOf(sel) };
+  }
+  draftOf(sel) {
+    if (sel === 'new') return { kind: 'custom', key: null, name: '新角色', look: 0, attrs: [2, 2, 2, 2, 2, 2], special: null, normal: [null, null] };
+    if (sel.indexOf('p:') === 0) return this.presetChar(sel.slice(2));
+    const c = this.cur().customs.find((x) => x.id === sel.slice(2));
+    return c ? this.customChar(c) : this.presetChar('mage');
+  }
+  selCard(sel) { const st = this.cur(); this.put({ info: Object.assign({}, st.info, { sel: sel, draft: this.draftOf(sel) }) }); }
+  editDraft(p) { const st = this.cur(); this.put({ info: Object.assign({}, st.info, { draft: Object.assign({}, st.info.draft, p) }) }); }
+  bumpAttr(k, dv) {
+    const d = this.cur().info.draft; if (d.kind !== 'custom') return;
+    const a = d.attrs.slice(); const sum = a.reduce((s, x) => s + x, 0); const nv = a[k] + dv;
+    if (nv < 0) { this.flash('每項最少 0'); return; }
+    if (nv > 5) { this.flash('每項最多 5'); return; }
+    if (dv > 0 && sum >= 12) { this.flash('六屬性總和是 12：先從別項減 1 點'); return; }
+    a[k] = nv; this.editDraft({ attrs: a });
+  }
+  infoWhy(d) {
+    if (d.kind !== 'custom') return '';
+    if (!String(d.name || '').trim()) return '先取個名字';
+    const sum = d.attrs.reduce((s, x) => s + x, 0);
+    if (sum !== 12) return '六屬性還有 ' + (12 - sum) + ' 點沒分配（總和要是 12）';
+    if (!d.special) return '選一個特殊特質（決定開局帶哪張誓約）';
+    if (!d.normal[0] || !d.normal[1]) return '選兩個普通特質';
+    return '';
+  }
+  draftChar(d) { return d.kind === 'custom' ? this.customChar({ id: d.key, name: String(d.name || '').trim(), look: d.look, attrs: d.attrs, special: d.special, normal: d.normal }) : this.presetChar(d.key); }
+  infoNext() {
+    const st = this.cur(); const inf = st.info; const d = inf.draft;
+    const why = this.infoWhy(d); if (why) { this.flash(why); return; }
+    const patch = {}; let ch;
+    if (d.kind === 'custom') {
+      let id = d.key; let n = st.nextCustom;
+      if (!id) { id = 'c' + n; n += 1; }
+      const saved = { id: id, name: String(d.name).trim(), look: d.look, attrs: d.attrs.slice(), special: d.special, normal: d.normal.slice() };
+      patch.customs = st.customs.some((c) => c.id === id) ? st.customs.map((c) => (c.id === id ? saved : c)) : st.customs.concat([saved]);
+      patch.nextCustom = n;
+      ch = this.customChar(saved);
+    } else ch = this.presetChar(d.key);
+    const seats = st.seats.slice(); const old = seats[inf.seat];
+    const same = !!old.ch && this.sig(old.ch) === this.sig(ch);
+    seats[inf.seat] = Object.assign({}, old, { ch: ch, kit: same ? old.kit : null });
+    patch.seats = seats;
+    this.put(patch);
+    this.toItems(inf.seat, 'info');
+  }
+  infoBack() {
+    const st = this.cur(); const inf = st.info; const s = st.seats[inf.seat];
+    const changed = !s.ch || this.sig(s.ch) !== this.sig(this.draftChar(inf.draft));
+    this.go('room', { info: null });
+    if (changed) this.flash(s.ch ? '角色沒有換：要換就在角色資訊按「下一步」' : '還沒選角色：選好按「下一步」才算');
+  }
+  pickSpecial() {
+    if (this.cur().info.draft.kind !== 'custom') { this.flash('預設角色只能看：特質是預先設定好的'); return; }
+    this.put({ dlg: { kind: 'special' } });
+  }
+  pickNormal(j) {
+    if (this.cur().info.draft.kind !== 'custom') { this.flash('預設角色只能看：特質是預先設定好的'); return; }
+    this.put({ dlg: { kind: 'normal', slot: j } });
+  }
+  setNormal(j, name) { const n = this.cur().info.draft.normal.slice(); n[j] = name; this.editDraft({ normal: n }); this.put({ dlg: null }); }
+
+  // ---- view ----
+  seatCard(st, s, i) {
+    const D = this.data(); const color = D.seatColors[i]; const seat = 'P' + (i + 1); const coop = st.mode === 'coop';
+    const firstOf = (p) => st.seats.findIndex((q) => q && q.who === p);
+    const bub = !!(st.bubble && s && s.who === st.bubble.who && firstOf(s.who) === i);
+    const click = () => this.tapSeat(i);
+    if (!s) {
+      const canOpen = !coop || st.host === 'me';
+      return { seat: seat, color: color, band: '#B9AC98', bs: 'dashed', bg: '#F4EEE2', op: '空位', tag: '', has: false, none: true, ready: false, bubble: false, bubbleText: '',
+        noneText: '這個位置不出戰', noneAct: canOpen ? (coop ? '點一下多開一個角色' : '點一下多一個角色') : '',
+        aria: seat + '，空位，未選擇角色，這個位置不出戰' + (canOpen ? '。點一下多開一個角色' : ''), click: click };
+    }
+    const me = s.who === 'me'; const ch = s.ch;
+    const ready = coop && !!st.ready[s.who];
+    const tag = (coop && s.who === st.host && firstOf(s.who) === i) ? '房主' : ((s.extra && coop) ? '多開' : '');
+    const base = { seat: seat, color: color, band: color, bs: 'solid', bg: me ? '#FFFDF8' : '#FAF6EE', op: coop ? this.name(s.who) : '你操作', tag: tag, ready: ready, bubble: bub, bubbleText: bub ? st.bubble.text : '', click: click };
+    if (!ch) {
+      return Object.assign(base, { has: false, none: true, noneText: me ? '還沒選角色' : this.name(s.who) + ' 選角色中……', noneAct: me ? '點一下開角色面板' : '',
+        aria: seat + '，' + this.name(s.who) + '操作，還沒選角色' + (ready ? '，準備完成' : '') });
+    }
+    const kit = s.kit; let k1; let k2; let k2b = ''; let k3;
+    if (!kit) { k1 = '初始物資：還沒整理'; k2 = me ? '點卡片開角色面板' : this.name(s.who) + ' 整理中……'; k3 = ''; }
+    else if (me) { k1 = '初始物資：' + kit.grid + ' Lv' + kit.lv; k2 = '憶痕 ' + kit.board.length + ' 件・背包 ' + kit.bag.length + ' 件・'; k2b = '剩 ' + kit.left + ' 點'; k3 = kit.oath ? '誓約：貼在' + kit.oath + '（' + kit.grade + '）' : '誓約：還沒貼'; }
+    else { k1 = '初始物資：整理好了'; k2 = ''; k3 = ''; }
+    return Object.assign(base, {
+      has: true, none: false, av: D.looks[ch.look].c, init: ch.init, name: ch.name, kind: ch.kind === 'preset' ? '預設角色' : '自訂角色',
+      special: ch.special, normal: ch.normal.join('、'), kit1: k1, kit2: k2, kit2b: k2b || '', kit3: k3, kitBg: kit ? '#E6F0EC' : '#F1EADC',
+      aria: seat + '，' + (coop ? this.name(s.who) + '操作，' : '') + ch.name + '，' + (kit ? '初始物資整理好了' : '初始物資還沒整理') + (ready ? '，準備完成' : '')
+    });
+  }
+  roomHint(st, n) {
+    const coop = st.mode === 'coop';
+    const mine = []; st.seats.forEach((s, i) => { if (s && s.who === 'me') mine.push([s, i]); });
+    const label = (xs) => xs.map((x) => 'P' + (x[1] + 1)).join('、');
+    const noCh = mine.filter((x) => !x[0].ch); const noKit = mine.filter((x) => x[0].ch && !x[0].kit);
+    if (!coop) {
+      if (!n) return '點 P1 的角色卡開角色面板：選角色、整理初始物資。點空位就多一個角色（1～4 個）。';
+      if (noKit.length) return label(noKit) + ' 還沒整理初始物資（照樣可以啟程）。個人書頁不用準備，好了就按「啟程」。';
+      return '都好了就按「啟程」。個人書頁不用準備。';
+    }
+    if (st.ready.me) {
+      const not = st.players.filter((p) => !st.ready[p]);
+      if (not.length) return '你準備好了，等其他人：' + not.map((p) => this.name(p)).join('、') + '。';
+      return st.host === 'me' ? '全員準備好了：按「啟程」。' : '全員準備好了：等房主按「啟程」。';
+    }
+    if (!mine.length) return '你沒有角色可以操作：這樣就是觀戰。';
+    if (noCh.length) return '點你的角色卡（' + label(noCh) + '）開角色面板，先在角色資訊選角色。';
+    if (noKit.length) return '點你的角色卡整理初始物資（' + label(noKit) + '）；整理好就按「準備」。';
+    return '整理好了就按「準備」。房主改設定時，全員（含房主）的準備都會取消。';
+  }
+  roomBtns(st, n) {
+    const coop = st.mode === 'coop'; const host = st.host === 'me'; const out = [];
+    const icons = { icChat: false, icInvite: false, icGear: false, icBack: false, icReady: false, icGo: false };
+    const small = (label, ic, click, aria) => Object.assign({}, icons, { label: label, click: click, aria: aria || label, flex: '0 0 52px', bd: '1px solid #6B5E52', bg: 'transparent', c: '#F6F0E4', fs: 11 }, { ['ic' + ic]: true });
+    if (coop) out.push(small('定型文', 'Chat', () => this.put({ dlg: { kind: 'chat' } }), '定型文和表情'));
+    if (coop) out.push(small('邀請', 'Invite', () => this.put({ dlg: { kind: 'invite' } }), '邀請好友'));
+    if (host) out.push(small('書房設定', 'Gear', () => this.editSetup()));
+    out.push(small('返回', 'Back', () => this.put({ dlg: { kind: 'leave' } }), '返回：離開書房'));
+    if (coop) {
+      const r = !!st.ready.me;
+      out.push(Object.assign({}, icons, { label: r ? '取消準備' : '準備', aria: r ? '取消準備' : '準備', click: () => this.toggleReady(), flex: '1 1 0', bd: r ? '2px solid #8C7F6E' : '0', bg: r ? 'transparent' : '#1D6A72', c: r ? '#F6F0E4' : '#FFFFFF', fs: 14, icReady: !r }));
+    }
+    if (host) {
+      const can = n > 0 && (!coop || st.players.every((p) => st.ready[p]));
+      out.push(Object.assign({}, icons, { label: '啟程', aria: can ? '啟程' : '啟程（還不行，點一下看原因）', click: () => this.depart(), flex: '1 1 0', bd: '0', bg: can ? '#C98A2E' : '#5A4D42', c: can ? '#2A2420' : '#B9AC98', fs: 14, icGo: true }));
+    }
+    return out;
+  }
+  opt(o) { return Object.assign({ isHead: false, isBtn: true, label: '', sub: '', tag: '', tagBg: 'transparent', right: '', rightC: '#1D6A72', dis: 'false', pressed: 'false', bd: '#CBBFAE', bg: '#FFFFFF', c: '#2A2420', subC: '#5E544B', click: () => {} }, o); }
+  head(t) { return { isHead: true, isBtn: false, label: t }; }
+  line(t, strong, color) { return { t: t, fs: strong ? 13 : 12, fw: strong ? 700 : 400, c: color || (strong ? '#2A2420' : '#5E544B') }; }
+  dlgVals(st) {
+    const D = this.data(); const g = st.dlg; const close = () => this.put({ dlg: null });
+    const v = { dlgTitle: '', dlgLines: [], dlgOpts: [], dlgHasInput: false, dlgInputVal: '', dlgInputPh: '', dlgInputAria: '', dlgInput: () => {}, dlgHasEmoji: false, dlgEmoji: [], dlgHasActs: false, dlgActs: [], dlgTop: 190, dlgMaxH: 560, closeDlg: close };
+    const act = (label, click, kind) => ({ label: label, click: click, bd: kind === 'main' ? '0' : (kind === 'danger' ? '0' : '1px solid #8C7F6E'), bg: kind === 'main' ? '#1D6A72' : (kind === 'danger' ? '#9B2C2C' : '#FFFFFF'), c: kind ? '#FFFFFF' : '#2A2420' });
+    const sel = (on) => ({ pressed: on ? 'true' : 'false', bd: on ? '#1D6A72' : '#CBBFAE', bg: on ? '#DCEBEC' : '#FFFFFF' });
+    if (g.kind === 'leave') {
+      const coop = st.mode === 'coop'; const host = st.host === 'me';
+      v.dlgTitle = '離開書房？';
+      v.dlgLines = [this.line(coop ? (host ? '你是房主：離開房間會解散，其他人回書館並看到「房主已離開房間」。' : '離開後你的位置會空出來。') : '回到選模式。', true), this.line('書房不存檔。')];
+      v.dlgHasActs = true; v.dlgActs = [act('留下', close), act('離開', () => this.leave(), 'danger')];
+    } else if (g.kind === 'assign') {
+      const i = g.seat; const s = st.seats[i];
+      v.dlgTitle = s ? 'P' + (i + 1) + '：改由誰操作' : '多開一個角色（P' + (i + 1) + '）';
+      v.dlgLines = [this.line('房主點空位可以多開一個角色，再指定給誰操作；指定的人自己選角色、整理初始物資。'), this.line('改了分配，全員（含房主）的準備都會取消。', true, '#9B2C2C')];
+      v.dlgOpts = st.players.map((p) => this.opt(Object.assign({ label: this.name(p) + (p === 'me' ? '（房主）' : ''), sub: p === 'me' ? '你自己操作這個角色' : this.name(p) + ' 操作', right: (s && s.who === p) ? '現在' : '', click: () => this.assign(i, p) }, sel(!!(s && s.who === p)))));
+      if (s) v.dlgOpts.push(this.opt({ label: '收回這個位置', sub: '空出 P' + (i + 1) + '，這個位置不出戰', c: '#9B2C2C', bd: '#9B2C2C', click: () => this.dropSeat(i) }));
+    } else if (g.kind === 'invite') {
+      v.dlgTitle = '邀請好友';
+      v.dlgLines = [this.line('房間代碼 ' + st.room.code + '：在書館輸入代碼就能加入。', true), this.line('被主動邀請進來的人不用輸入密碼。Steam 好友邀請、分享連結、QR Code 原型不做。')];
+      v.dlgOpts = D.friends.map((f) => {
+        if (f.head) return this.head(f.head);
+        const inRoom = st.players.indexOf(f.who) >= 0; const asked = st.invited.indexOf(f.who) >= 0;
+        return this.opt({ label: this.name(f.who), sub: f.on ? '線上' : '離線', right: inRoom ? '在書房裡' : (asked ? '邀請了' : (f.on ? '邀請' : '')), dis: f.on && !inRoom && !asked ? 'false' : 'true', c: f.on ? '#2A2420' : '#8C7F6E', click: () => { if (f.on) this.invite(f.who); else this.flash(this.name(f.who) + '離線中'); } });
+      });
+    } else if (g.kind === 'chat') {
+      v.dlgTitle = '定型文／表情';
+      v.dlgLines = [this.line('定型文是原型暫定的；表情先用 emoji。選了會顯示在你的角色卡上。')];
+      v.dlgOpts = D.phrases.map((t) => this.opt({ label: t, click: () => { this.put({ dlg: null }); this.say('me', t); } }));
+      v.dlgHasEmoji = true; v.dlgEmoji = D.emoji.map((t) => ({ t: t, aria: '表情 ' + t, click: () => { this.put({ dlg: null }); this.say('me', t); } }));
+      v.dlgTop = 120; v.dlgMaxH = 620;
+    } else if (g.kind === 'enemy') {
+      const n = st.seats.filter((s) => s && s.ch).length; const E = this.enemy(n, st.room.diff); const df = D.diffs[st.room.diff];
+      v.dlgTitle = '角色數和敵人強度';
+      v.dlgLines = [
+        this.line('現在 ' + n + ' 個角色：敵人體力 ×' + this.fmt(E.hp) + '、護甲 ×' + this.fmt(E.arm) + '、抗性 +' + E.res + '%。', true),
+        this.line('難度' + df.name + (df.mul === 1 ? '：不變。' : '：體力、護甲、造成的傷害再 ×' + df.mul + '（跟人數倍率相乘），體力合計 ×' + this.fmt(E.tot) + '。')),
+        this.line('角色越多敵人越強，一個人多開的角色也算。公式見 09 的人數縮放：體力 ×(1＋0.8×(n−1))、護甲 ×(1＋0.15×(n−1))、抗性 ＋12%×(n−1)（最多 75%）；n 是開戰時參戰的角色數，戰鬥中不重算。'),
+        this.line('讀取畫面會再提示一次。')
+      ];
+      v.dlgHasActs = true; v.dlgActs = [act('知道了', close, 'main')];
+    } else if (g.kind === 'card') {
+      v.dlgTitle = '選故事卡';
+      v.dlgLines = [this.line('影響這一局可能出現的地區、軼聞或商人，也可以調整戰鬥數值。名字和效果是 05 的例子；插槽數、能不能不帶還沒定。')];
+      v.dlgOpts = D.cards.map((c, k) => this.opt(Object.assign({ label: c.name, sub: c.fx, click: () => { this.setDraft({ card: k }); this.put({ dlg: null }); } }, sel(st.draft && st.draft.card === k))));
+    } else if (g.kind === 'special') {
+      const d = st.info.draft;
+      v.dlgTitle = '選特殊特質';
+      v.dlgLines = [this.line('從特質一覽選（都還是提案）。特殊特質決定開局帶哪一張誓約。')];
+      v.dlgOpts = D.specials.map((x) => this.opt(Object.assign({ label: x.name, tag: x.st, tagBg: '#EFE7D8', sub: x.fx + '。誓約能貼「' + x.oath.tag + '」', click: () => { this.editDraft({ special: x.name }); this.put({ dlg: null }); } }, sel(d.special === x.name))));
+      v.dlgTop = 60; v.dlgMaxH = 724;
+    } else if (g.kind === 'normal') {
+      const d = st.info.draft; const other = d.normal[1 - g.slot];
+      v.dlgTitle = '選普通特質（第 ' + (g.slot + 1) + ' 個）';
+      v.dlgLines = [this.line('從特質一覽選，兩個不能一樣。快手、挑夫會在初始物資整理多出格子。')];
+      v.dlgOpts = D.normals.map((x) => {
+        const taken = other === x.name;
+        return this.opt(Object.assign({ label: x.name, tag: x.st, tagBg: x.st ? '#EFE7D8' : 'transparent', sub: taken ? '另一格已經選了' : x.fx, dis: taken ? 'true' : 'false', c: taken ? '#8C7F6E' : '#2A2420', click: () => { if (taken) { this.flash('兩個普通特質不能一樣'); return; } this.setNormal(g.slot, x.name); } }, sel(d.normal[g.slot] === x.name)));
+      });
+      v.dlgTop = 40; v.dlgMaxH = 764;
+    } else if (g.kind === 'pass') {
+      const r = D.rooms.find((x) => x.id === g.room);
+      v.dlgTitle = '私人房：輸入密碼';
+      v.dlgLines = [this.line('「' + r.name + '」有密碼。輸入房間代碼加入也一樣要密碼；被主動邀請的人不用。', true), this.line('草圖裡輸入什麼都可以。')];
+      v.dlgHasInput = true; v.dlgInputVal = g.val; v.dlgInputPh = '密碼'; v.dlgInputAria = '密碼';
+      v.dlgInput = (e) => { const el = e && e.target; const s2 = this.cur(); this.put({ dlg: Object.assign({}, s2.dlg, { val: String((el && el.value) || '').slice(0, 8) }) }); };
+      v.dlgHasActs = true; v.dlgActs = [act('取消', close), act('加入', () => this.passJoin(), 'main')];
+    } else if (g.kind === 'spectate') {
+      const r = D.rooms.find((x) => x.id === g.room);
+      v.dlgTitle = '冒險中的隊伍';
+      v.dlgLines = [this.line('「' + r.name + '」正在冒險：共寫篇章一律可以中途加入，加入後先觀戰，房主在事件之間（不在戰鬥播放中）把角色分給你。', true), this.line('草圖沒畫冒險中的畫面。篩選的「冒險中」可以把這類隊伍拿掉。')];
+      v.dlgHasActs = true; v.dlgActs = [act('知道了', close, 'main')];
+    }
+    return v;
+  }
+
+  renderVals() {
+    const st = this.cur(); const D = this.data(); const S = st.scr; const coop = st.mode === 'coop';
+    const v = {
+      isTitle: S === 'title', isMode: S === 'mode', isLib: S === 'lib', isSetup: S === 'setup', isCreating: S === 'creating', isRoom: S === 'room', isInfo: S === 'info', isLoading: S === 'loading',
+      hasHdr: ['mode', 'lib', 'setup', 'room', 'info'].indexOf(S) >= 0,
+      goMode: () => this.go('mode'),
+      noContinue: () => this.flash('草圖沒畫「繼續遊戲」'),
+      noSettings: () => this.flash('草圖沒畫「設定」'),
+      pickSolo: () => this.startSetup('solo'),
+      pickCoop: () => this.go('lib', { mode: 'coop' }),
+      toast: st.toast, hasToast: !!st.toast && S !== 'items', toastTop: S === 'room' ? 604 : (S === 'title' || S === 'mode' ? 700 : 650),
+      showPanel: false, showDlg: false
+    };
+    // header
+    let ht = ''; let hs = ''; let hc = ''; let hcb = 'transparent'; let hb = null; let hbl = ''; let hba = '';
+    if (S === 'mode') { ht = '選擇模式'; hb = () => this.go('title'); hbl = '大廳'; hba = '回到大廳'; }
+    if (S === 'lib') { ht = '書館'; hs = '線上大廳'; hc = '共寫篇章'; hcb = '#7A4510'; hb = () => this.go('mode'); hbl = '模式'; hba = '回到選模式'; }
+    if (S === 'setup') { ht = '書房設定'; hs = st.setupFrom === 'room' ? '建房後修改' : '確定後才建立房間'; hc = coop ? '共寫篇章' : '個人書頁'; hcb = coop ? '#7A4510' : '#1D6A72'; hb = () => this.setupBack(); hbl = '返回'; hba = '返回'; }
+    if (S === 'room') { ht = '書房'; hs = coop ? st.room.name : '隊伍大廳'; hc = coop ? '代碼 ' + st.room.code : '個人書頁'; hcb = coop ? '#7A4510' : '#1D6A72'; }
+    if (S === 'info') { ht = '角色資訊'; hc = 'P' + (st.info.seat + 1) + '・你操作'; hcb = D.seatColors[st.info.seat]; hb = () => this.infoBack(); hbl = '書房'; hba = '回書房（沒按下一步就不換角色）'; }
+    Object.assign(v, { hdrTitle: ht, hdrSub: hs, hdrChip: hc, hdrChipBg: hcb, hdrHasBack: !!hb, hdrNoBack: !hb, hdrBack: hb || (() => {}), hdrBackLabel: hbl, hdrBackAria: hba });
+
+    if (S === 'lib') {
+      const L = st.lib;
+      const chip = (label, on, click, aria) => ({ label: label, click: click, aria: aria, bd: on ? '#1D6A72' : '#8C7F6E', bg: on ? '#DCEBEC' : '#FFFDF8', c: '#2A2420' });
+      const list = D.rooms.filter((r) => (L.showPriv || !r.priv) && (L.showLive || r.state !== 'live') && (!L.fScript || r.script === L.fScript - 1) && (!L.fDiff || r.diff === L.fDiff - 1) && (!L.fSeat || this.roomN(r) < 4));
+      Object.assign(v, {
+        libCode: L.code, codeInput: (e) => this.codeInput(e), codeJoin: () => this.codeJoin(),
+        codeKey: (e) => { if (e && e.nativeEvent && e.nativeEvent.key === 'Enter') this.codeJoin(); },
+        codeBtnBg: L.code.length === 6 ? '#1D6A72' : '#8C7F6E',
+        codeHint: L.bad ? '代碼不用 0、O、1、I、L（打了會自動拿掉）' : '6 碼，不用 0、O、1、I、L，不分大小寫；私人房還要輸入密碼',
+        codeHintC: L.bad ? '#9B2C2C' : '#5E544B',
+        chips: [
+          chip('劇本：' + (L.fScript ? D.scripts[L.fScript - 1].short : '全部'), L.fScript > 0, () => this.setLib({ fScript: (L.fScript + 1) % (D.scripts.length + 1) }), '篩選劇本，點一下換'),
+          chip('難度：' + (L.fDiff ? D.diffs[L.fDiff - 1].name : '全部'), L.fDiff > 0, () => this.setLib({ fDiff: (L.fDiff + 1) % (D.diffs.length + 1) }), '篩選難度，點一下換'),
+          chip('空位：' + (L.fSeat ? '有空位' : '全部'), L.fSeat > 0, () => this.setLib({ fSeat: L.fSeat ? 0 : 1 }), '篩選空位數，點一下換'),
+          chip('冒險中：' + (L.showLive ? '顯示' : '不顯示'), !L.showLive, () => this.setLib({ showLive: !L.showLive }), '冒險中的隊伍要不要列出來，點一下換')
+        ],
+        privOn: L.showPriv ? 'true' : 'false', privBox: L.showPriv ? '#1D6A72' : '#FFFDF8', privMark: L.showPriv ? '✓' : '',
+        togglePriv: () => this.setLib({ showPriv: !L.showPriv }),
+        rooms: list.map((r) => {
+          const n = this.roomN(r); const live = r.state === 'live';
+          return {
+            name: r.name, priv: r.priv, n: n, color: D.scripts[r.script].color,
+            sub: D.scripts[r.script].short + '・' + D.diffs[r.diff].name + '・故事卡 ' + D.cards[r.card].name,
+            st: live ? '冒險中・加入後先觀戰' : '等待中', stBg: live ? '#F1DADA' : '#DCEBEC', stC: live ? '#9B2C2C' : '#1D6A72', bg: live ? '#F7F1E6' : '#FFFDF8',
+            aria: r.name + '，' + (r.priv ? '私人房，' : '') + D.scripts[r.script].short + '，' + D.diffs[r.diff].name + '，' + n + ' 人，' + (live ? '冒險中，加入後先觀戰' : '等待中，點一下加入'),
+            click: () => this.tapRoom(r)
+          };
+        }),
+        noRooms: !list.length, createRoom: () => this.startSetup('coop')
+      });
+    }
+
+    if (S === 'setup') {
+      const d = st.draft;
+      Object.assign(v, {
+        spines: D.scripts.map((s, i) => ({ name: s.short, sel: i === d.script ? 'true' : 'false', h: i === d.script ? 94 : 76, bd: i === d.script ? '#E3B868' : 'transparent', bg: s.color, aria: s.name, click: () => this.setDraft({ script: i }) })),
+        pvBg: D.scripts[d.script].bg, pvName: D.scripts[d.script].name, pvText: D.scripts[d.script].text,
+        diffs: D.diffs.map((x, i) => ({ name: x.name, sub: x.sub, on: i === d.diff ? 'true' : 'false', bd: i === d.diff ? '#1D6A72' : '#CBBFAE', bg: i === d.diff ? '#1D6A72' : '#FFFDF8', c: i === d.diff ? '#FFFFFF' : '#2A2420', click: () => this.setDraft({ diff: i }) })),
+        cardName: D.cards[d.card].name, cardFx: D.cards[d.card].fx, cardAria: '故事卡：' + D.cards[d.card].name + '，點一下換',
+        openCards: () => this.put({ dlg: { kind: 'card' } }),
+        setupCoop: coop, setupSolo: !coop,
+        roomName: d.name, nameInput: (e) => this.setDraft({ name: String((e && e.target && e.target.value) || '').slice(0, 12) }),
+        roomPass: d.pass, passInput: (e) => this.setDraft({ pass: String((e && e.target && e.target.value) || '').slice(0, 8) }),
+        sideOn: d.side ? 'true' : 'false', sideBg: d.side ? '#1D6A72' : '#B9AC98', sideJc: d.side ? 'flex-end' : 'flex-start', toggleSide: () => this.setDraft({ side: !d.side }),
+        secs: d.secs, secsMinus: () => this.setDraft({ secs: Math.max(5, d.secs - 5) }), secsPlus: () => this.setDraft({ secs: Math.min(60, d.secs + 5) }),
+        setupEdit: st.setupFrom === 'room' && coop, setupEditNote: '按「確定」時有改到設定，全員（含房主）的準備都會取消。',
+        setupBack: () => this.setupBack(), setupOk: () => this.setupOk(), setupOkLabel: st.setupFrom === 'room' ? '確定' : '確定（建立房間）'
+      });
+    }
+
+    if (S === 'room') {
+      const R = st.room; const n = st.seats.filter((s) => s && s.ch).length; const E = this.enemy(n, R.diff); const host = st.host === 'me';
+      Object.assign(v, {
+        roomMsg: st.msg || '—', canArrow: host, noArrow: !host,
+        prevScript: () => this.shiftScript(-1), nextScript: () => this.shiftScript(1),
+        roomScript: D.scripts[R.script].name, scriptC: D.scripts[R.script].color,
+        roomSub: D.diffs[R.diff].name + '・故事卡 ' + D.cards[R.card].name + '・支線' + (R.side ? '開' : '關') + '・個人掉落 ' + R.secs + ' 秒',
+        enemyTop: n + ' 個角色', enemyText: '體力 ×' + this.fmt(E.tot), enemyAria: '角色數 ' + n + '，敵人強度 ×' + this.fmt(E.tot) + '，點開看說明',
+        openEnemy: () => this.put({ dlg: { kind: 'enemy' } }),
+        seatCards: st.seats.map((s, i) => this.seatCard(st, s, i)),
+        showPlayers: coop,
+        playerChips: st.players.map((p) => ({ text: this.name(p) + (p === st.host ? '（房主）' : '') + (st.ready[p] ? ' ✓' : ' …'), bg: st.ready[p] ? '#1D6A72' : '#E4D9C6', c: st.ready[p] ? '#FFFFFF' : '#5E544B' })),
+        roomHint: this.roomHint(st, n), roomBtns: this.roomBtns(st, n)
+      });
+      if (st.panel !== null && st.panel !== undefined && st.seats[st.panel]) {
+        const i = st.panel; const s = st.seats[i]; const lock = this.locked();
+        const btn = (label, sub, click, dis) => ({ label: label, sub: sub, click: click, dis: dis ? 'true' : 'false', bd: dis ? '#CBBFAE' : '#1D6A72', bg: dis ? '#F4EEE2' : '#FFFDF8', c: dis ? '#8C7F6E' : '#2A2420', subC: dis ? '#8C7F6E' : '#5E544B' });
+        Object.assign(v, {
+          showPanel: true, panelSeat: 'P' + (i + 1), panelColor: D.seatColors[i], panelName: s.ch ? s.ch.name : '還沒選角色', panelAria: '角色面板：P' + (i + 1),
+          panelBtns: [
+            btn('角色資訊', '選角色（預設或自訂）、看屬性和特質；自訂角色在這裡建', () => this.panelInfo(), lock),
+            btn('初始物資整理', s.ch ? '選憶痕、挑起始物資、貼誓約；每次進來都從 0 開始' : '先在角色資訊選角色', () => this.panelItems(), lock || !s.ch)
+          ],
+          panelLock: lock, panelLockText: '你已經準備了：已準備的玩家不能調整角色、特質、憶痕、裝備。要改就先按「取消準備」。',
+          panelNote: '回頭改物資可以直接進初始物資整理。定型文和表情在最下面那一排。',
+          panelCanDrop: !!s.extra && (!coop || host) && !lock,
+          panelDropLabel: coop ? '收回這個位置' : '拿掉這個角色（空出 P' + (i + 1) + '）',
+          panelDrop: () => this.dropSeat(i), closePanel: () => this.put({ panel: null })
+        });
+      }
+    }
+
+    if (S === 'info') {
+      const inf = st.info; const d = inf.draft; const cust = d.kind === 'custom';
+      const card = (sel, name, init, look, sub, isNew) => {
+        const on = inf.sel === sel;
+        return { isSep: false, isCard: true, sel: on ? 'true' : 'false', name: name, init: init, sub: sub, aria: name + '，' + sub + (on ? '，選取中' : ''),
+          bd: on ? '3px solid #1D6A72' : '1px solid #CBBFAE', bg: on ? '#DCEBEC' : '#FFFDF8',
+          av: isNew ? 'transparent' : D.looks[look].c, avC: isNew ? '#1D6A72' : '#F6F0E4', avBd: isNew ? '2px dashed #1D6A72' : '0',
+          click: () => this.selCard(sel) };
+      };
+      const sep = (t) => ({ isSep: true, isCard: false, label: t });
+      const sum = d.attrs.reduce((s, x) => s + x, 0);
+      const SP = d.special ? this.sp(d.special) : null;
+      const why = this.infoWhy(d);
+      Object.assign(v, {
+        charCards: [sep('預設角色')]
+          .concat(['mage', 'warrior'].map((k) => { const P = D.presets[k]; return card('p:' + k, P.name, P.init, P.look, '預設・只能看'); }))
+          .concat([sep('自訂角色')])
+          .concat(st.customs.map((c) => card('c:' + c.id, c.name, Array.from(c.name)[0] || '？', c.look, '自訂')))
+          .concat([card('new', '新建', '＋', 0, '建新角色', true)]),
+        iAv: D.looks[d.look].c, iInit: cust ? (Array.from(String(d.name || '').trim())[0] || '？') : d.init,
+        iCustom: cust, iPreset: !cust, iName: d.name,
+        iNameInput: (e) => this.editDraft({ name: String((e && e.target && e.target.value) || '').slice(0, 8) }),
+        iKind: cust ? (d.key ? '自訂角色・存在帳號裡；改了按「下一步」會存起來' : '新的自訂角色・按「下一步」就存進帳號，下次還能選') : '預設角色・只能看（星數 ' + d.stars + '，解鎖了專屬傳說物資）',
+        iLook: D.looks[d.look].name, lookPrev: () => this.editDraft({ look: (d.look + D.looks.length - 1) % D.looks.length }), lookNext: () => this.editDraft({ look: (d.look + 1) % D.looks.length }),
+        iAttrNote: cust ? '起始各 2 點、總和 12，每項 0～5' : '預先設定好的（舉例）',
+        iPool: cust ? '還能分配 ' + (12 - sum) : '總和 ' + sum, iPoolC: (cust && sum !== 12) ? '#9B2C2C' : '#1D6A72',
+        attrRows: D.attrNames.map((nm, k) => ({
+          label: nm, v: d.attrs[k], edit: cust,
+          boxes: [0, 1, 2, 3, 4].map((b) => ({ bg: b < d.attrs[k] ? '#1D6A72' : '#FFFFFF' })),
+          minus: () => this.bumpAttr(k, -1), plus: () => this.bumpAttr(k, 1), minusAria: nm + '減 1', plusAria: nm + '加 1',
+          mBg: d.attrs[k] > 0 ? '#FFFDF8' : '#E4D9C6', pBg: (d.attrs[k] < 5 && sum < 12) ? '#FFFDF8' : '#E4D9C6'
+        })),
+        iSpName: SP ? SP.name : '還沒選', iSpSt: SP ? SP.st : '', iSpStBg: SP ? '#EFE7D8' : 'transparent',
+        iSpFx: SP ? SP.fx : '點一下從特質一覽選：決定開局帶哪一張誓約',
+        iSpBs: SP ? 'solid' : 'dashed', iSpBd: cust ? '#1D6A72' : '#CBBFAE', iCur: cust ? 'pointer' : 'default',
+        iSpAria: '特殊特質：' + (SP ? SP.name : '還沒選') + (cust ? '，點一下換' : ''), pickSpecial: () => this.pickSpecial(),
+        iNormals: [0, 1].map((j) => {
+          const N = d.normal[j] ? this.nt(d.normal[j]) : null;
+          return { name: N ? N.name : '還沒選', st: N ? N.st : '', stBg: (N && N.st) ? '#EFE7D8' : 'transparent', fx: N ? N.fx : '點一下從特質一覽選', edit: cust,
+            bs: N ? 'solid' : 'dashed', bd: cust ? '#1D6A72' : '#CBBFAE', cur: cust ? 'pointer' : 'default',
+            aria: '普通特質 ' + (j + 1) + '：' + (N ? N.name : '還沒選') + (cust ? '，點一下換' : ''), click: () => this.pickNormal(j) };
+        }),
+        iOath: SP ? SP.oath.name : '（選了特殊特質才知道）', iOathFx: SP ? '能貼在帶「' + SP.oath.tag + '」的物資上；' + SP.oathFx : '每個特殊特質對應一張誓約',
+        iFoot: cust ? '自訂角色能改名字、外觀、分配屬性，特質也從特質一覽選（普通特質也能選，還沒確認）。同一張角色卡可以重複選。' : '預設角色的屬性、特質都預先設定好，這裡的數字和普通特質是舉例。同一張角色卡可以重複選。',
+        iNextBg: why ? '#5A4D42' : '#1D6A72', infoNext: () => this.infoNext()
+      });
+    }
+
+    if (S === 'loading') {
+      const R = st.room; const chs = []; st.seats.forEach((s, i) => { if (s && s.ch) chs.push([s, i]); });
+      const n = chs.length; const E = this.enemy(n, R.diff); const df = D.diffs[R.diff];
+      Object.assign(v, {
+        ldBg: 'linear-gradient(180deg,#2A2420 0%,#2A2420 45%,' + D.scripts[R.script].color + ' 140%)',
+        ldScript: D.scripts[R.script].name,
+        ldSub: '難度' + df.name + '・故事卡 ' + D.cards[R.card].name + '・' + (coop ? '共寫篇章' : '個人書頁'),
+        ldParty: chs.map((x) => ({ seat: 'P' + (x[1] + 1), name: x[0].ch.name + (coop ? '（' + this.name(x[0].who) + '）' : ''), color: D.seatColors[x[1]] })),
+        ldEnemy1: '角色 ' + n + ' 個：角色越多，敵人越強',
+        ldEnemy2: '敵人體力 ×' + this.fmt(E.hp) + '、護甲 ×' + this.fmt(E.arm) + '、抗性 +' + E.res + '%（人數）',
+        ldEnemy3: '難度' + df.name + (df.mul === 1 ? '：不變' : '：體力、護甲、造成的傷害再 ×' + df.mul),
+        ldPct: st.load, ldDone: st.load >= 100, again: () => this.jump('start')
+      });
+    }
+
+    if (st.dlg && S !== 'items') Object.assign(v, { showDlg: true }, this.dlgVals(st));
+    else Object.assign(v, { closeDlg: () => this.put({ dlg: null }) });
+    return v;
+  }
+}
+  var phone = document.getElementById('phone');
+  var frame = document.getElementById('frame');
+  var flowHost = document.getElementById('flow');
+  var itemsHost = document.getElementById('items');
+  var flowApp = window.MiniDC.Mount(flowHost, document.getElementById('tpl-flow').content, null);
+  var itemsApp = window.MiniDC.Mount(itemsHost, document.getElementById('tpl-items').content, null);
+  var flow = new FlowComponent();
+  flow.onScreen = function (scr) {
+    var on = scr === 'items';
+    if (itemsHost.hidden === on) itemsHost.hidden = !on;
+    if (flowHost.hidden !== on) flowHost.hidden = on;
+  };
+  flow.mountItems = function (seat, ch, from) {
+    class SeatItems extends ItemsComponent {
+      who() { return ch.kind === 'preset' ? ch.key : 'custom'; }
+      lay() { return 'D'; }
+      openFirst() { return null; }
+      traits() { var t = []; if (ch.normal.indexOf('快手') >= 0) t.push('quick'); if (ch.normal.indexOf('挑夫') >= 0) t.push('porter'); return t; }
+      charOf(chars, pool) { return flow.itemsChar(chars, pool, seat, ch); }
+      cameFrom() { return from; }
+      back() { flow.itemsBack(); }
+      finish(sum) { flow.itemsDone(sum); }
+    }
+    itemsApp.use(new SeatItems());
+  };
+  flowApp.use(flow);
+  window.__flow = flow;
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { flow.jump(b.getAttribute('data-go')); }); });
+  var start = new URLSearchParams(location.search).get('start');
+  if (['solo', 'host', 'guest'].indexOf(start) >= 0) flow.jump(start);
+  function fit() {
+    var bar = document.querySelector('.bar');
+    var note = document.querySelector('.note');
+    var h = window.innerHeight - bar.offsetHeight - note.offsetHeight - 42;
+    var vw = document.documentElement.clientWidth;
+    var w = vw - 16;
+    var s = vw < 560 ? Math.min(1.2, w / 390) : Math.max(0.5, Math.min(1.2, w / 390, h / 844));
+    frame.style.width = Math.round(390 * s) + 'px';
+    frame.style.height = Math.round(844 * s) + 'px';
+    phone.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>
+</body>
+</html>

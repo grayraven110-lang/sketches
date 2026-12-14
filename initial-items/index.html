@@ -49,17 +49,17 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"></div></div>
-<p class="note">背包定案用方案 D：清單上面那排的右邊是背包圖示，點數放在圖示旁邊；C、B、A 留著對照。每次進來都從 0 開始：空的無名憶痕、什麼都沒挑。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上，沒貼就按「完成」會提醒一次。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
+<p class="note">背包定案用方案 D：清單上面那排的右邊是背包圖示，點數放在圖示旁邊；C、B、A 留著對照。每次進來都從 0 開始：空的無名憶痕、什麼都沒挑。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上。誓約沒貼或點數沒用完，按「完成」會提醒一次，照樣可以完成。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
 </div>
 <template id="tpl">
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420;user-select:none;-webkit-user-select:none" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" onPointerCancel="{{onLeave}}">
 <header style="position:absolute;left:0;top:0;width:390px;height:52px;box-sizing:border-box;padding:0 10px 0 4px;display:flex;align-items:center;gap:4px;background:#2A2420;color:#F6F0E4">
-<button type="button" aria-label="回到角色資訊" onClick="{{goBack}}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#F6F0E4;cursor:pointer;padding:0">
+<button type="button" aria-label="{{backAria}}" onClick="{{goBack}}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:#F6F0E4;cursor:pointer;padding:0">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
 </button>
 <div style="display:flex;flex-direction:column;line-height:1.25">
 <h1 style="margin:0;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700">初始物資整理</h1>
-<span style="font-size:11px;color:#D9CDB8">角色資訊 › 初始物資整理</span>
+<span style="font-size:11px;color:#D9CDB8">{{crumb}}</span>
 </div>
 <sc-if value="{{ptsInHdr}}" hint-placeholder-val="{{ true }}"><div style="margin-left:auto;display:flex;align-items:baseline;gap:4px;padding:6px 12px;border-radius:999px;background:{{ptsBg}};color:#FFFFFF;font-size:13px">點數<b style="font-size:17px;margin-left:2px">{{left}}</b>／10</div></sc-if>
 </header>
@@ -68,7 +68,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <div style="display:flex;flex-direction:column;line-height:{{crLh}}">
 <span style="font-size:15px;font-weight:700">{{charName}}<span style="font-size:12px;font-weight:500;color:#5E544B;margin-left:6px">{{seat}}</span></span>
 <span style="font-size:12px;color:#5E544B">特殊特質：{{trait}}</span>
-<sc-if value="{{hasTraits}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E544B">普通特質：{{traitsText}}</span></sc-if>
+<sc-if value="{{showNormal}}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E544B">普通特質：{{normalText}}</span></sc-if>
 </div>
 <button type="button" aria-label="{{gridAria}}" aria-haspopup="true" aria-expanded="{{pickExp}}" onClick="{{pickGrid}}" style="margin-left:auto;height:44px;padding:0 10px 0 12px;display:flex;align-items:center;gap:6px;border-radius:10px;border:1px solid #8C7F6E;background:{{gbBg}};color:#2A2420;font:inherit;cursor:pointer">
 <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.25"><span style="font-size:11px;color:#5E544B">憶痕</span><span style="font-size:13px;font-weight:700">{{gridName}} Lv{{gridLv}}</span></span>
@@ -83,7 +83,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div>
 <div style="position:absolute;left:0;top:108px;width:390px;height:64px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px">
 <span style="font-size:12px;font-weight:700;color:#7A4510;width:26px;flex-shrink:0">誓約</span>
-<button type="button" aria-label="{{oathAria}}" onPointerDown="{{oathDown}}" onClick="{{oathClick}}" style="position:relative;width:48px;height:48px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:3px solid #C98A2E;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center;padding:0;cursor:grab;touch-action:none;font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;opacity:{{oathOp}}">{{init}}<span aria-hidden="true" style="position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:#7A4510;color:#F3D9A4;display:flex;align-items:center;justify-content:center"><sc-if value="{{isMage}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 3 4 0-4-1-6 0-9z"></path></svg></sc-if><sc-if value="{{isWarrior}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"></path></svg></sc-if></span></button>
+<button type="button" aria-label="{{oathAria}}" onPointerDown="{{oathDown}}" onClick="{{oathClick}}" style="position:relative;width:48px;height:48px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:3px solid #C98A2E;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center;padding:0;cursor:grab;touch-action:none;font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;opacity:{{oathOp}}">{{init}}<span aria-hidden="true" style="position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:#7A4510;color:#F3D9A4;display:flex;align-items:center;justify-content:center"><sc-if value="{{icFire}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 1 4 3 4 0-4-1-6 0-9z"></path></svg></sc-if><sc-if value="{{icShield}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"></path></svg></sc-if><sc-if value="{{icGear}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"></path></svg></sc-if><sc-if value="{{icCoin}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 7.5v9M9.5 10h5M9.5 14h5"></path></svg></sc-if><sc-if value="{{icCrown}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l-1-9 5 4 4-7 4 7 5-4-1 9z"></path><path d="M5 20h14"></path></svg></sc-if><sc-if value="{{icSwirl}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a2 2 0 1 1 2-2c0 3-3 5-6 4s-4-5-1-8 9-3 11 2-1 10-6 11"></path></svg></sc-if></span></button>
 <div style="display:flex;flex-direction:column;line-height:1.4;width:150px;flex-shrink:0;margin-left:4px">
 <span style="font-size:12px;font-weight:700;color:{{oathC1}}">{{oathL1}}</span>
 <span style="font-size:12px;color:#5E544B">{{oathL2}}</span>
@@ -219,6 +219,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <sc-for list="{{oathCols}}" as="o" hint-placeholder-count="5"><span style="padding:2px 0;text-align:center;background:{{o.bg}};font-weight:{{o.fw}}">{{o.v}}</span></sc-for>
 </div>
 <p style="margin:0;font-size:12px;font-weight:700;color:{{oathC1}}">{{oathNow}}</p>
+<sc-if value="{{oathNote}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#9B2C2C">{{oathNote}}</p></sc-if>
 <p style="margin:0;font-size:11px;line-height:1.5;color:#5E544B">不會自動貼，要自己拖上去；隨時可以拆下來改貼，品級比較低的也行。貼著的物資離開憶痕，誓約就回到上面那一排；局內的誓約由劇本事件給，也放這一排，事件結束時決定給誰。數字都是舉例</p>
 </sc-if>
 <sc-if value="{{dItem}}" hint-placeholder-val="{{ false }}">
@@ -271,7 +272,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div>
 </sc-if>
 <div style="position:absolute;left:0;top:772px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#2A2420">
-<button type="button" onClick="{{goBack}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">角色資訊</button>
+<button type="button" onClick="{{goBack}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">{{backLabel}}</button>
 <button type="button" onClick="{{ready}}" style="flex:1;height:48px;border-radius:10px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">完成</button>
 <button type="button" onClick="{{reset}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">重設</button>
 </div>
@@ -480,6 +481,11 @@ class Component extends DCLogic {
   lay() { return 'C'; }
   openFirst() { return 'oath'; }
   traits() { return []; }
+  // 12/14: hooks for the departure-flow sketch (which character, where 角色資訊 and 完成 go); this page keeps the defaults
+  charOf(chars) { return chars[this.who()]; }
+  cameFrom() { return 'info'; }
+  back() { this.note('草圖沒畫角色資訊頁：這裡會回到編輯角色資訊'); }
+  finish() { this.note('整理好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改'); }
 
   db() {
     if (this._db) return this._db;
@@ -512,14 +518,14 @@ class Component extends DCLogic {
     const gridOrder = ['nameless', 'warrior', 'mage', 'traveler'];
     const chars = {
       mage: {
-        name: '術士', seat: 'P1', trait: '術士', init: '術', gridId: 'nameless',
+        name: '術士', seat: 'P1', trait: '術士', init: '術', icon: 'fire', gridId: 'nameless',
         oath: { name: '術士的誓約', tag: '觸媒', kill: [1, 2, 3, 4, 5], fxName: '灼燒', vals: ['2 層', '4 層', '6 層', '8 層', '10 層'], pre: '開戰給敵人 ', post: '灼燒' },
         ex: 'starbook', exOpen: true, stars: '5／5', pool: pool,
         // 12/14 noon (Q42): every character starts from 0 on an empty 無名憶痕; preset stays empty (the logic tests put their fixtures here)
         preset: { board: [], bag: [] }
       },
       warrior: {
-        name: '巨劍士', seat: 'P2', trait: '巨劍士', init: '巨', gridId: 'nameless',
+        name: '巨劍士', seat: 'P2', trait: '巨劍士', init: '巨', icon: 'shield', gridId: 'nameless',
         oath: { name: '巨劍士的誓約', tag: '重型', kill: [1, 2, 3, 4, 5], fxName: '增傷', vals: ['+3%', '+5%', '+8%', '+12%', '+16%'], pre: '造成的傷害 ', post: '' },
         ex: 'unbending', exOpen: true, stars: '5／5', pool: pool,
         preset: { board: [], bag: [] }
@@ -541,7 +547,7 @@ class Component extends DCLogic {
       { bg: '#F6DDEA', bd: '1px dashed #A23B72', mc: '#A23B72' },
       { bg: 'repeating-linear-gradient(135deg,#F0CDB6 0 4px,#FBF6EC 4px 8px)', bd: '1px dashed #B4572E', mc: '#A89A86' }
     ];
-    this._db = { items: items, c: chars[this.who()], grids: grids, gridOrder: gridOrder, G: G, GC: GC, BC: BC, CELL: CELL };
+    this._db = { items: items, c: this.charOf(chars, pool, items), grids: grids, gridOrder: gridOrder, G: G, GC: GC, BC: BC, CELL: CELL };
     return this._db;
   }
 
@@ -732,6 +738,12 @@ class Component extends DCLogic {
   freeIn(inst) { const IT = this.db().items; return inst.find((x) => IT[x.id].free) || null; }
 
   used(inst) { const IT = this.db().items; return inst.reduce((s, x) => s + IT[x.id].cost, 0); }
+
+  summary(st) {
+    const D = this.db(); const IT = D.items; const nm = (x) => IT[x.id].tname || IT[x.id].name;
+    const host = st.oathOn ? st.inst.find((x) => x.uid === st.oathOn) : null;
+    return { grid: D.grids[st.gid].name, lv: D.grids[st.gid].lv, board: st.inst.filter((x) => x.where === 'board').map(nm), bag: st.inst.filter((x) => x.where === 'bag').map(nm), oath: host ? nm(host) : null, grade: host ? D.G[IT[host.id].g] : null, left: 10 - this.used(st.inst) };
+  }
 
   initial(first) {
     const c = this.db().c; const gid = c.gridId;
@@ -1244,7 +1256,7 @@ class Component extends DCLogic {
     c.pool.forEach((id) => { const k = IT[id].cost; if (costs.indexOf(k) < 0) costs.push(k); });
     costs.sort((a, b) => a - b);
     const groups = costs.map((k) => ({ label: k ? k + ' 點' : '免費・一次一件', lbg: k ? '#2A2420' : '#1D6A72', tiles: c.pool.filter((id) => IT[id].cost === k).map((id) => this.tile(st, id, left)) }));
-    groups.push({ label: IT[c.ex].cost + ' 點・專屬', lbg: '#7A4510', tiles: [this.tile(st, c.ex, left)] });
+    if (c.ex) groups.push({ label: IT[c.ex].cost + ' 點・專屬', lbg: '#7A4510', tiles: [this.tile(st, c.ex, left)] });
 
     const host = st.oathOn ? st.inst.find((x) => x.uid === st.oathOn) : null;
     const hg = host ? IT[host.id].g : -1;
@@ -1307,14 +1319,21 @@ class Component extends DCLogic {
       onUp: (e) => this.up(e),
       onLeave: () => this.leave(),
       sheetDown: () => { this._took = true; },
-      goBack: () => this.note('草圖沒畫角色資訊頁：這裡會回到編輯角色資訊'),
+      goBack: () => this.back(), backLabel: this.cameFrom() === 'room' ? '回書房' : '角色資訊',
+      backAria: this.cameFrom() === 'room' ? '回書房' : '回到角色資訊', crumb: this.cameFrom() === 'room' ? '書房 › 初始物資整理' : '角色資訊 › 初始物資整理',
       pickGrid: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'grid') ? null : { kind: 'grid' }, msg: null, lock: null }); },
       closePicker: () => this.put({ detail: null }),
-      // 12/14 第 36 題: 完成 with the oath not stuck reminds once; pressing again goes on
+      // 12/14 第 36、58 題: 完成 with the oath not stuck, or points left, reminds once (both in one note); pressing again goes on
       ready: () => {
-        const st = this.cur(); const o = this.db().c.oath;
-        if (!st.oathOn && !st.warned) { this.put({ warned: true, msg: o.name + '還沒貼，這一局不會生效：要生效就拖到帶「' + o.tag + '」的物資上；不貼也行，再按一次「完成」' }); this.later(); return; }
-        this.note('整理好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改');
+        const st = this.cur(); const o = this.db().c.oath; const lf = 10 - this.used(st.inst);
+        if (!st.warned && (!st.oathOn || lf > 0)) {
+          let m;
+          if (!st.oathOn && lf > 0) m = o.name + '還沒貼（這一局不會生效），起始物資點數也還剩 ' + lf + ' 點（沒用完就不用了）：不改也行，再按一次「完成」';
+          else if (!st.oathOn) m = o.name + '還沒貼，這一局不會生效：要生效就拖到帶「' + o.tag + '」的物資上；不貼也行，再按一次「完成」';
+          else m = '起始物資點數還剩 ' + lf + ' 點，沒用完就不用了：不挑也行，再按一次「完成」';
+          this.put({ warned: true, msg: m }); this.later(); return;
+        }
+        this.finish(this.summary(st));
       },
       reset: () => { this.setState(Object.assign(this.initial(false), { msg: '重設了：回到剛進來的樣子，無名憶痕、什麼都沒挑（每次進來都從 0 開始）' })); this.later(); },
       closeDetail: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.back) ? { kind: dt.back } : null, lock: null }); },
@@ -1334,12 +1353,14 @@ class Component extends DCLogic {
       left: left, ptsBg: left === 0 ? '#7A4510' : '#1D6A72', ptsInHdr: L !== 'D',
       init: c.init, charName: c.name, seat: c.seat, trait: c.trait,
       hasTraits: T.length > 0, noTraits: T.length === 0, hasQuick: T.indexOf('quick') >= 0, hasPorter: T.indexOf('porter') >= 0,
-      traitsText: T.map((t) => (t === 'quick' ? '快手' : '挑夫')).join('、'), crLh: T.length ? '1.25' : '1.35',
+      traitsText: T.map((t) => (t === 'quick' ? '快手' : '挑夫')).join('、'),
+      showNormal: !!(c.normal && c.normal.length) || T.length > 0, normalText: (c.normal && c.normal.length) ? c.normal.join('、') : T.map((t) => (t === 'quick' ? '快手' : '挑夫')).join('、'),
+      crLh: ((c.normal && c.normal.length) || T.length) ? '1.25' : '1.35',
       gridName: GR.name, gridLv: GR.lv, spText: GR.sp || '沒有',
       gridAria: '憶痕：' + GR.name + ' Lv' + GR.lv + '。按一下換成帳號擁有的其他憶痕，換了會清空憶痕',
       pickExp: kind === 'grid' ? 'true' : 'false', gbBg: kind === 'grid' ? '#DCEBEC' : '#FFFDF8',
       capR: hasSp ? '空著的 ◆ 可以拖到別格' : '點點是 10×10 的板子',
-      isMage: this.who() === 'mage', isWarrior: this.who() === 'warrior',
+      icFire: c.icon === 'fire', icShield: c.icon === 'shield', icGear: c.icon === 'gear', icCoin: c.icon === 'coin', icCrown: c.icon === 'crown', icSwirl: c.icon === 'swirl',
       oathAria: c.oath.name + '：' + (host ? '貼在' + hostName : '還沒貼') + '。拖到憶痕裡帶「' + c.oath.tag + '」的物資上，點一下看效果',
       oathDown: (e) => this.begin(e, { kind: 'oath', from: 'slot' }),
       oathClick: () => { if (this._block) return; this.put({ detail: { kind: 'oath' }, lock: null }); },
@@ -1363,6 +1384,7 @@ class Component extends DCLogic {
       groups: groups,
       showDetail: !!det && kind !== 'grid', dOath: kind === 'oath', dItem: kind === 'item', dBag: kind === 'bag',
       sheetAria: kind === 'oath' ? '誓約說明' : (kind === 'bag' ? '背包' : '物資說明'),
+      oathNote: c.pool.concat(c.ex ? [c.ex] : []).some((id) => IT[id].tags.indexOf(c.oath.tag) >= 0) ? '' : '初始物資池裡還沒有帶「' + c.oath.tag + '」的物資，出發時貼不上（配的免費物資還沒定）',
       oathName: c.oath.name, oathTag: c.oath.tag, fxName: c.oath.fxName, oathCols: oathCols,
       oathNow: host ? '現在：貼在' + hostName + '（' + G[hg] + '），' + this.fxNow(hg) : '現在：還沒貼，拖到憶痕裡帶「' + c.oath.tag + '」的物資上才會生效',
       dName: dName, dGrade: dGrade, dGbg: dGbg, dGbd: dGbd, dCost: dCost, dTags: dTags, dFx: dFx, dWhere: dWhere, dMatch: dMatch, dMatchText: dMatchText,

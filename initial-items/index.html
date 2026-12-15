@@ -49,7 +49,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"></div></div>
-<p class="note">背包定案用方案 D：清單上面那排的右邊是背包圖示，點數放在圖示旁邊；C、B、A 留著對照。第一次進來從 0 開始：空的無名憶痕、什麼都沒挑；整理好（按過「完成」）的角色再進來，會照上次的樣子打開（要在<a href="../departure-flow/">出發流程那份草圖</a>的書房才看得到）。誓約那一排右邊的「預設」可以把現在的憶痕存起來、之後直接讀取（3 格，第 3 格是舉例）；條件不合就讀不了，會列出缺什麼。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上。誓約沒貼或點數沒用完，按「完成」會提醒一次，照樣可以完成。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
+<p class="note">背包定案用方案 D：清單上面那排的右邊是背包圖示，點數放在圖示旁邊；C、B、A 留著對照。第一次進來從 0 開始：空的無名憶痕、什麼都沒挑；整理好（按過「完成」）的角色再進來，會照上次的樣子打開（要在<a href="../departure-flow/">出發流程那份草圖</a>的書房才看得到）。誓約那一排右邊的「預設」可以把現在的憶痕存起來、之後直接讀取：帳號共用，換角色、換特質也讀得到；免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的，第 1 格是舉例）；條件不合就整組讀不了，會列出缺少什麼。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自動貼，要自己拖到憶痕裡帶對應標籤的物資上。誓約沒貼或點數沒用完，按「完成」會提醒一次，照樣可以完成。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
 </div>
 <template id="tpl">
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420;user-select:none;-webkit-user-select:none" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" onPointerCancel="{{onLeave}}">
@@ -261,11 +261,17 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </section>
 </sc-if>
 <sc-if value="{{showPresets}}" hint-placeholder-val="{{ false }}">
-<section aria-label="預設" onPointerDown="{{sheetDown}}" style="position:absolute;right:8px;top:168px;width:356px;max-height:600px;overflow-y:auto;box-sizing:border-box;padding:10px;border-radius:14px;background:#FFFDF8;border:1px solid #B9AC98;box-shadow:0 8px 22px rgba(42,36,32,0.24);display:flex;flex-direction:column;gap:8px;z-index:6">
+<section aria-label="預設" onPointerDown="{{sheetDown}}" style="position:absolute;right:8px;top:168px;width:356px;max-height:600px;overflow:hidden;box-sizing:border-box;padding:10px;border-radius:14px;background:#FFFDF8;border:1px solid #B9AC98;box-shadow:0 8px 22px rgba(42,36,32,0.24);display:flex;flex-direction:column;gap:8px;z-index:6">
 <button type="button" aria-label="關閉" onClick="{{closePresets}}" style="position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;color:#5E544B;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
-<div style="display:flex;align-items:baseline;gap:8px;padding-right:40px;min-height:26px"><h2 style="margin:0;font-size:15px">預設</h2><span style="font-size:11px;color:#5E544B">存現在的憶痕，之後直接讀取</span></div>
-<sc-for list="{{preSlots}}" as="p" hint-placeholder-count="3">
-<div style="display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;border:1px solid {{p.bd}};background:{{p.bg}}">
+<div style="display:flex;align-items:baseline;gap:8px;padding-right:40px;min-height:26px;flex-shrink:0"><h2 style="margin:0;font-size:15px">預設</h2><span style="font-size:11px;color:#5E544B">存現在的憶痕，之後直接讀取</span></div>
+<div role="group" aria-label="草圖用的切換：免費帳號或 VIP 帳號" style="display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:8px;border:1px dashed #B9AC98;flex-shrink:0">
+<span style="font-size:11px;color:#5E544B;line-height:1.3;flex-shrink:0">草圖<br>切換</span>
+<button type="button" aria-pressed="{{preFreeOn}}" onClick="{{preToFree}}" style="flex:1;height:40px;padding:0 6px;border-radius:8px;border:1px solid #8C7F6E;background:{{preFreeBg}};color:{{preFreeFg}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">免費帳號・1 格</button>
+<button type="button" aria-pressed="{{preVipOn}}" onClick="{{preToVip}}" style="flex:1;height:40px;padding:0 6px;border-radius:8px;border:1px solid #8C7F6E;background:{{preVipBg}};color:{{preVipFg}};font:inherit;font-size:12px;font-weight:700;cursor:pointer">VIP 帳號・10 格</button>
+</div>
+<div style="flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{preSlots}}" as="p" hint-placeholder-count="1">
+<div style="display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;border:1px solid {{p.bd}};background:{{p.bg}};flex-shrink:0">
 <div style="display:flex;align-items:center;gap:8px">
 <span aria-hidden="true" style="width:44px;flex-shrink:0;display:flex;justify-content:center"><sc-if value="{{p.has}}" hint-placeholder-val="{{ true }}"><span style="position:relative;display:block;width:{{p.iw}}px;height:{{p.ih}}px"><sc-for list="{{p.mini}}" as="m" hint-placeholder-count="1"><span style="position:absolute;left:{{m.l}}px;top:{{m.t}}px;width:6px;height:6px;box-sizing:border-box;background:{{m.bg}};border:1px solid {{m.bd}}"></span></sc-for></span></sc-if><sc-if value="{{p.empty}}" hint-placeholder-val="{{ false }}"><span style="width:34px;height:34px;box-sizing:border-box;border-radius:8px;border:2px dashed #B9AC98"></span></sc-if></span>
 <span style="display:flex;flex-direction:column;line-height:1.4;flex:1;min-width:0">
@@ -293,7 +299,17 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 </div>
 </sc-for>
-<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5">存的是：憶痕、物資的位置和方向、背包、◆、快手和挑夫的格子、誓約貼在哪。帳號共用 3 格，哪個角色都能讀；條件不合就讀不了，會列出缺什麼。讀取會換掉現在的樣子，按「重設」可以回到剛進來的樣子。格數和存法都還沒確認。</p>
+<sc-if value="{{preLocked}}" hint-placeholder-val="{{ true }}">
+<div role="note" aria-label="{{preLockedAria}}" style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;border:1px dashed #B48A2C;background:#FBF3E2;flex-shrink:0">
+<span aria-hidden="true" style="width:44px;flex-shrink:0;display:flex;justify-content:center;color:#8A6416"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+<span style="display:flex;flex-direction:column;line-height:1.4;flex:1;min-width:0">
+<span style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px">{{preLockedTitle}}<span style="font-size:10px;font-weight:700;color:#FFFFFF;background:#B48A2C;border-radius:4px;padding:1px 5px">VIP</span></span>
+<span style="font-size:11px;color:#5E544B">{{preLockedText}}</span>
+</span>
+</div>
+</sc-if>
+</div>
+<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5;flex-shrink:0">存的是：憶痕、物資的位置和方向、背包、◆、快手和挑夫的格子、誓約貼在哪。帳號共用，哪個角色都能讀：免費帳號 1 格、VIP 帳號 10 格。條件不合就整組讀不了，會列出缺少什麼。讀取會換掉現在的樣子，按「重設」回到這次剛進來的樣子。上面的切換只有草圖有；免費帳號怎麼顯示 VIP 的格子還沒確認。</p>
 </section>
 </sc-if>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}">
@@ -517,10 +533,13 @@ class Component extends DCLogic {
   back() { this.note('草圖沒畫角色資訊頁：這裡會回到編輯角色資訊'); }
   finish() { this.note('整理好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改'); }
   // 12/15: restoreFrom() = the layout this character had when 完成 was last pressed (null = first time, start from 0);
-  // presetsIn() / presetsOut(list) = where the 「預設」 slots are kept (the account in the departure-flow sketch; on this page, while it is open)
+  // presetsIn() / presetsOut(list) = where the 「預設」 slots are kept (the account: in the departure-flow sketch the flow, on the single page its shell)
+  // 12/15 (第 82 題 A): vipIn() / vipOut(v) = whether the account is VIP. A free account has 1 slot, a VIP account 10; the switch in the sheet is only for the sketch
   restoreFrom() { return null; }
   presetsIn() { return null; }
   presetsOut() { return null; }
+  vipIn() { return false; }
+  vipOut() { return null; }
 
   db() {
     if (this._db) return this._db;
@@ -582,13 +601,16 @@ class Component extends DCLogic {
       { bg: '#F6DDEA', bd: '1px dashed #A23B72', mc: '#A23B72' },
       { bg: 'repeating-linear-gradient(135deg,#F0CDB6 0 4px,#FBF6EC 4px 8px)', bd: '1px dashed #B4572E', mc: '#A89A86' }
     ];
-    // 12/15: 「預設」 has 3 slots on the account (not confirmed yet, 第 82 題). Slot 3 is an example saved by a 巨劍士 with 快手, so loading it on another character shows what is missing
-    const presets0 = [null, null, {
+    // 12/15 (第 82 題 A): 「預設」 is kept on the account; a free account has 1 slot, a VIP account 10 (slots: free / vip).
+    // Slot 1 is an example saved by a 巨劍士 with 快手, so loading it on another character shows what is missing
+    const slots = { free: 1, vip: 10 };
+    const presets0 = [{
       example: true, by: { name: '巨劍士', trait: '巨劍士', oathName: '巨劍士的誓約', normal: ['快手'] },
       snap: { gid: 'warrior', sps: [[3, 4], [5, 4]], quick: [4, 5], porter: null, oath: 0,
         inst: [{ id: 'greatsword', where: 'board', x: 2, y: 3, r: 1 }, { id: 'ironshield', where: 'board', x: 2, y: 4, r: 0 }, { id: 'hammer', where: 'board', x: 6, y: 4, r: 0 }, { id: 'water', where: 'bag' }] }
     }];
-    this._db = { items: items, c: this.charOf(chars, pool, items), grids: grids, gridOrder: gridOrder, G: G, GC: GC, BC: BC, CELL: CELL, presets0: presets0 };
+    while (presets0.length < slots.vip) presets0.push(null);
+    this._db = { items: items, c: this.charOf(chars, pool, items), grids: grids, gridOrder: gridOrder, G: G, GC: GC, BC: BC, CELL: CELL, presets0: presets0, slots: slots };
     return this._db;
   }
 
@@ -854,16 +876,24 @@ class Component extends DCLogic {
     this.later();
   }
 
+  // the switch in the 「預設」 sheet: free account (1 slot) or VIP (10). Slots 2-10 stay saved while the account is free, just hidden
+  setVip(v) {
+    if (this._block) return;
+    this.vipOut(!!v);
+    this.put({ vip: !!v, preAsk: null, preBad: null });
+  }
+
   initial(first) {
     const c = this.db().c; const gid = c.gridId;
+    const vip = (this.state && this.state.ok) ? !!this.state.vip : !!this.vipIn();
     // 12/15: a character that was arranged before (完成 pressed) opens the way it was left, not from 0
     const sv = this.restoreFrom();
-    if (sv) return Object.assign(this.fromSnap(sv), { ok: true, warned: false, drag: null, lock: null, msg: null, tab: 'pool', detail: null, presets: this.presetList(), preAsk: null, preBad: null });
+    if (sv) return Object.assign(this.fromSnap(sv), { ok: true, warned: false, drag: null, lock: null, msg: null, tab: 'pool', detail: null, presets: this.presetList(), vip: vip, preAsk: null, preBad: null });
     const inst = []; let n = 1;
     c.preset.board.forEach((p) => { inst.push({ uid: 'u' + n, id: p[0], where: 'board', x: p[1], y: p[2], r: 0 }); n += 1; });
     c.preset.bag.forEach((id) => { inst.push({ uid: 'u' + n, id: id, where: 'bag' }); n += 1; });
     // 12/13: the oath never sticks by itself, so it starts in its row
-    const st = { ok: true, gid: gid, sps: this.spsOf(gid), quick: null, porter: null, inst: inst, oathOn: null, warned: false, n: n, drag: null, lock: null, msg: null, tab: 'pool', detail: (first && this.openFirst() === 'oath') ? { kind: 'oath' } : null, presets: this.presetList(), preAsk: null, preBad: null };
+    const st = { ok: true, gid: gid, sps: this.spsOf(gid), quick: null, porter: null, inst: inst, oathOn: null, warned: false, n: n, drag: null, lock: null, msg: null, tab: 'pool', detail: (first && this.openFirst() === 'oath') ? { kind: 'oath' } : null, presets: this.presetList(), vip: vip, preAsk: null, preBad: null };
     return this.setTraitCells(st);
   }
 
@@ -1425,8 +1455,9 @@ class Component extends DCLogic {
       };
     });
 
-    // 12/15: the 「預設」 sheet (3 slots): what each holds, with a small map of its 憶痕
-    const preSlots = st.presets.map((p, k) => {
+    // 12/15: the 「預設」 sheet (1 slot on a free account, 10 on VIP): what each holds, with a small map of its 憶痕
+    const nSlots = st.vip ? D.slots.vip : D.slots.free;
+    const preSlots = st.presets.slice(0, nSlots).map((p, k) => {
       const ask = st.preAsk === k; const bad = !!(st.preBad && st.preBad.k === k);
       const slot = {
         title: '預設 ' + (k + 1) + (p && p.example ? '（舉例）' : ''), ask: ask, bad: bad, why: bad ? st.preBad.why : [],
@@ -1485,13 +1516,21 @@ class Component extends DCLogic {
         }
         this.finish(this.summary(st));
       },
-      // 12/15: 重設 = back to how the page opened this time: the last 完成 for a character arranged before, else from 0 (not confirmed yet, 第 85 題)
+      // 12/15: 重設 = back to how the page opened this time: the last 完成 for a character arranged before, else from 0 (第 85 題 A)
       reset: () => { const sv = !!this.restoreFrom(); this.setState(Object.assign(this.initial(false), { msg: sv ? '重設了：回到剛進來的樣子（上次按「完成」時整理好的樣子）' : '重設了：回到剛進來的樣子，無名憶痕、什麼都沒挑' })); this.later(); },
       openPresets: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'preset') ? null : { kind: 'preset' }, lock: null, preAsk: null, preBad: null, msg: null }); },
       closePresets: () => this.put({ detail: null, preAsk: null, preBad: null }),
       preSlots: preSlots, showPresets: kind === 'preset',
       preExp: kind === 'preset' ? 'true' : 'false', preBg: kind === 'preset' ? '#DCEBEC' : '#FFFDF8',
-      preAria: '預設：把現在的憶痕存起來，或讀取存好的（3 格，哪個角色都能讀）',
+      preAria: '預設：把現在的憶痕存起來，或讀取存好的（' + (st.vip ? 'VIP 帳號 ' + D.slots.vip : '免費帳號 ' + D.slots.free) + ' 格，哪個角色都能讀）',
+      preToFree: () => this.setVip(false), preToVip: () => this.setVip(true),
+      preFreeOn: st.vip ? 'false' : 'true', preVipOn: st.vip ? 'true' : 'false',
+      preFreeBg: st.vip ? '#FFFDF8' : '#1D6A72', preFreeFg: st.vip ? '#2A2420' : '#FFFFFF',
+      preVipBg: st.vip ? '#8A6416' : '#FFFDF8', preVipFg: st.vip ? '#FFFFFF' : '#2A2420',
+      // 第 86 題 (not confirmed yet): a free account sees one locked card for the VIP slots, not 9 locked slots
+      preLocked: !st.vip, preLockedTitle: '預設 ' + (D.slots.free + 1) + '～' + D.slots.vip,
+      preLockedText: 'VIP 帳號可以存 ' + D.slots.vip + ' 組，免費帳號 ' + D.slots.free + ' 組',
+      preLockedAria: '預設 ' + (D.slots.free + 1) + '～' + D.slots.vip + '：VIP 帳號才有，VIP 帳號可以存 ' + D.slots.vip + ' 組，免費帳號 ' + D.slots.free + ' 組',
       closeDetail: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.back) ? { kind: dt.back } : null, lock: null }); },
       closeAria: (det && det.back) ? '回到背包' : '關閉',
       openBag: () => this.put({ detail: { kind: 'bag' }, lock: null }),
@@ -1560,6 +1599,8 @@ class Component extends DCLogic {
   var q = new URLSearchParams(location.search);
   var cfg = { who: q.get('who') === 'warrior' ? 'warrior' : 'mage', bag: ['A', 'B', 'C', 'D'].indexOf(q.get('bag')) >= 0 ? q.get('bag') : 'D', traits: q.get('traits') === '1' ? '1' : '0' };
   var saved = {};
+  // 「預設」 is kept on the account, so every character on this page sees the same slots and the same free / VIP switch (?vip=1 starts as VIP)
+  var account = { presets: null, vip: q.get('vip') === '1' };
   function key(who, traits) { return who + '|' + traits; }
   function make(who, bag, traits) {
     class Live extends Component {
@@ -1567,6 +1608,10 @@ class Component extends DCLogic {
       lay() { return bag; }
       openFirst() { return null; }
       traits() { return traits === '1' ? ['quick', 'porter'] : []; }
+      presetsIn() { return account.presets; }
+      presetsOut(list) { account.presets = list; }
+      vipIn() { return account.vip; }
+      vipOut(v) { account.vip = v; }
     }
     return new Live();
   }
@@ -1575,7 +1620,7 @@ class Component extends DCLogic {
     if (old && old.state && old.state.ok) saved[key(old.who(), old.traits().length ? '1' : '0')] = old.state;
     var c = make(cfg.who, cfg.bag, cfg.traits);
     var prev = saved[key(cfg.who, cfg.traits)];
-    if (prev) c.state = Object.assign({}, prev, { drag: null, lock: null, detail: null, msg: null, tab: 'pool' });
+    if (prev) c.state = Object.assign({}, prev, { drag: null, lock: null, detail: null, msg: null, tab: 'pool', presets: account.presets || prev.presets, vip: account.vip, preAsk: null, preBad: null });
     app.use(c);
     document.querySelectorAll('[data-bag]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-bag') === cfg.bag)); });
     document.querySelectorAll('[data-who]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-who') === cfg.who)); });

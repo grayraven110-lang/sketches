@@ -904,17 +904,8 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 </div>
 </sc-for>
-<sc-if value="{{preLocked}}" hint-placeholder-val="{{ true }}">
-<div role="note" aria-label="{{preLockedAria}}" style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;border:1px dashed #B48A2C;background:#FBF3E2;flex-shrink:0">
-<span aria-hidden="true" style="width:44px;flex-shrink:0;display:flex;justify-content:center;color:#8A6416"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
-<span style="display:flex;flex-direction:column;line-height:1.4;flex:1;min-width:0">
-<span style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px">{{preLockedTitle}}<span style="font-size:10px;font-weight:700;color:#FFFFFF;background:#B48A2C;border-radius:4px;padding:1px 5px">VIP</span></span>
-<span style="font-size:11px;color:#5E544B">{{preLockedText}}</span>
-</span>
 </div>
-</sc-if>
-</div>
-<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5;flex-shrink:0">存的是：憶痕、物資的位置和方向、背包、◆、快手和挑夫的格子、誓約貼在哪。帳號共用，哪個角色都能讀：免費帳號 1 格、VIP 帳號 10 格。條件不合就整組讀不了，會列出缺少什麼。讀取會換掉現在的樣子，按「重設」回到這次剛進來的樣子。上面的切換只有草圖有；免費帳號怎麼顯示 VIP 的格子還沒確認。</p>
+<p style="margin:0;font-size:11px;color:#5E544B;line-height:1.5;flex-shrink:0">存的是：憶痕、物資的位置和方向、背包、◆、快手和挑夫的格子、誓約貼在哪。帳號共用，哪個角色都能讀；條件不合就整組讀不了，會列出缺少什麼。讀取會換掉現在的樣子，按「重設」回到這次剛進來的樣子。草圖說明：上面的切換只有草圖有；免費帳號只有 1 格，這裡不提 VIP，VIP 帳號的 10 格在買 VIP 卡的時候說明。</p>
 </section>
 </sc-if>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}">
@@ -2135,10 +2126,7 @@ class ItemsComponent extends DCLogic {
       preFreeOn: st.vip ? 'false' : 'true', preVipOn: st.vip ? 'true' : 'false',
       preFreeBg: st.vip ? '#FFFDF8' : '#1D6A72', preFreeFg: st.vip ? '#2A2420' : '#FFFFFF',
       preVipBg: st.vip ? '#8A6416' : '#FFFDF8', preVipFg: st.vip ? '#FFFFFF' : '#2A2420',
-      // 第 86 題 (not confirmed yet): a free account sees one locked card for the VIP slots, not 9 locked slots
-      preLocked: !st.vip, preLockedTitle: '預設 ' + (D.slots.free + 1) + '～' + D.slots.vip,
-      preLockedText: 'VIP 帳號可以存 ' + D.slots.vip + ' 組，免費帳號 ' + D.slots.free + ' 組',
-      preLockedAria: '預設 ' + (D.slots.free + 1) + '～' + D.slots.vip + '：VIP 帳號才有，VIP 帳號可以存 ' + D.slots.vip + ' 組，免費帳號 ' + D.slots.free + ' 組',
+      // 第 86 題 C: a free account sees its 1 slot and nothing about VIP (the 10 slots are explained when the VIP card is bought)
       closeDetail: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.back) ? { kind: dt.back } : null, lock: null }); },
       closeAria: (det && det.back) ? '回到背包' : '關閉',
       openBag: () => this.put({ detail: { kind: 'bag' }, lock: null }),

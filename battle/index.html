@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>戰鬥畫面・互動草圖</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1D6A72}a:hover{color:#134A50}
+button{font-family:inherit}
+@keyframes popUp{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.08)}100%{opacity:0;transform:translateY(-26px)}}
+@keyframes lunge0{0%{transform:translateX(0)}40%{transform:translateX(18px) rotate(6deg)}100%{transform:translateX(0)}}
+@keyframes lunge1{0%{transform:translateX(0)}40%{transform:translateX(18px) rotate(6deg)}100%{transform:translateX(0)}}
+@keyframes elunge0{0%{transform:translateX(0)}40%{transform:translateX(-18px)}100%{transform:translateX(0)}}
+@keyframes elunge1{0%{transform:translateX(0)}40%{transform:translateX(-18px)}100%{transform:translateX(0)}}
+@keyframes rise{0%{transform:translateY(18px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes cutIn{0%{transform:scaleY(0)}12%{transform:scaleY(1)}88%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes iris{0%{clip-path:circle(0% at 50% 45%)}38%{clip-path:circle(80% at 50% 45%)}100%{clip-path:circle(80% at 50% 45%)}}
+@keyframes veilOut{0%{opacity:1}100%{opacity:0}}
+@keyframes ring{0%{transform:scale(0);opacity:0}25%{opacity:1}100%{transform:scale(16);opacity:0}}
+@keyframes transText{0%{opacity:0;transform:translateY(8px)}30%{opacity:0;transform:translateY(8px)}48%{opacity:1;transform:translateY(0)}78%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.pop{position:absolute;pointer-events:none;font-weight:700;white-space:nowrap;text-shadow:0 1px 0 #FFFDF8,0 0 4px #FFFDF8;animation:popUp .9s ease-out forwards;z-index:6}
+</style>
+<style>
+html,body{height:100%}
+body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-serif;-webkit-text-size-adjust:100%}
+.page{min-height:100%;box-sizing:border-box;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bar{width:100%;max-width:760px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px}
+.bar h1{margin:0;font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;white-space:nowrap}
+.bar button{height:36px;padding:0 14px;border:1px solid #8C7F6E;border-radius:10px;background:#FFFDF8;color:#2A2420;font:inherit;font-size:13px;cursor:pointer}
+.bar button:focus-visible{outline:3px solid #C98A2E;outline-offset:2px}
+.frame{position:relative;flex-shrink:0}
+.phone{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(42,36,32,0.28);-webkit-touch-callout:none}
+.note{margin:0;max-width:560px;font-size:12px;line-height:1.6;color:#5E544B;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="bar">
+<h1>戰鬥畫面・互動草圖（直式手機）</h1>
+<button type="button" id="restart">從遇敵重新開始</button>
+</div>
+<div class="frame" id="frame"><div class="phone" id="phone"></div></div>
+<p class="note">一打開是遇敵畫面：劇情對話（點一下顯示全部）、敵人頭像和名字，下面選自動戰鬥或手動戰鬥。自動戰鬥照勝率擲一次，接著是勝負劇情和戰利品。手動戰鬥先播轉場，播完才出現整備憶痕的畫面，按「開戰」開始播放：可以切 ×1／×2／×4，暫停只在單人模式有；點上面的小人看誰的憶痕。打完跳出統計彈窗，放大鏡看各件物資的詳細。草圖只畫單人；劇情文字、戰利品、數值都是舉例。</p>
+</div>
+<template id="tpl">
+<div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420">
+
+<header style="position:absolute;left:0;top:0;width:390px;height:52px;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:#2A2420;color:#F6F0E4">
+<div style="display:flex;flex-direction:column;line-height:1.25"><h1 style="margin:0;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700">霧沼遭遇戰</h1><span style="font-size:11px;color:#D9CDB8">手動戰鬥</span></div>
+<div style="display:flex;align-items:baseline;gap:4px;padding:6px 12px;border-radius:999px;background:#7A4510;color:#FFFFFF;font-size:12px">斬殺線<b style="font-size:16px;margin-left:2px">{{lineText}}</b></div>
+</header>
+
+<div style="position:absolute;left:0;top:52px;width:390px;height:340px;overflow:hidden;background:linear-gradient(#E4ECE6 0,#DCE3D6 55%,#CFC6A8 55%,#C4B994 100%);border-bottom:1px solid #B9AC98">
+<sc-for list="{{chars}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.pick}}" aria-label="看 {{c.name}} 的憶痕" style="position:absolute;left:{{c.x}}px;top:{{c.y}}px;width:84px;height:100px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;color:inherit">
+<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:11px;line-height:13px"><b style="color:{{c.nameColor}}">{{c.name}}</b><span style="color:#5E544B">{{c.hpText}}</span></div>
+<div style="height:6px;background:#B9AC98;border-radius:2px;overflow:hidden;margin-top:1px"><div style="height:100%;width:{{c.hpPct}}%;background:{{c.hpColor}}"></div></div>
+<div style="display:flex;gap:2px;margin-top:1px"><div style="flex:1;height:3px;background:#D9CFBF"><div style="height:100%;width:{{c.paPct}}%;background:#6E7B88"></div></div><div style="flex:1;height:3px;background:#D9CFBF"><div style="height:100%;width:{{c.maPct}}%;background:#76599A"></div></div></div>
+<div style="display:flex;gap:2px;height:12px;margin-top:2px;overflow:hidden"><sc-for list="{{c.st}}" as="s" hint-placeholder-count="1"><span style="font-size:9px;line-height:12px;padding:0 3px;border-radius:3px;color:#FFFFFF;font-weight:700;background:{{s.color}}">{{s.label}}{{s.n}}</span></sc-for></div>
+<sc-if value="{{c.alive}}" hint-placeholder-val="{{ true }}">
+<div style="height:62px;display:flex;justify-content:center;align-items:flex-end;animation:{{c.anim}}">
+<svg width="52" height="62" viewBox="0 0 52 62" aria-hidden="true"><ellipse cx="24" cy="59" rx="16" ry="3" fill="#2A2420" opacity=".18"></ellipse><path d="M14 36 Q24 30 34 36 L36 54 L12 54 Z" fill="{{c.body}}" stroke="#2A2420" stroke-width="1.5"></path><rect x="15" y="53" width="7" height="6" rx="2" fill="#5E544B"></rect><rect x="26" y="53" width="7" height="6" rx="2" fill="#5E544B"></rect><circle cx="24" cy="22" r="13" fill="#F3DCC0" stroke="#2A2420" stroke-width="1.5"></circle><path d="M11 21 Q12 7 24 8 Q36 7 37 20 Q31 13 24 15 Q16 13 11 21 Z" fill="{{c.hair}}" stroke="#2A2420" stroke-width="1.2"></path><circle cx="28" cy="23" r="1.6" fill="#2A2420"></circle><circle cx="33" cy="23" r="1.6" fill="#2A2420"></circle><path d="{{c.weapon}}" stroke="#2A2420" stroke-width="3" stroke-linecap="round" fill="none"></path><circle cx="{{c.gemX}}" cy="{{c.gemY}}" r="{{c.gemR}}" fill="{{c.gem}}" stroke="#2A2420" stroke-width="1"></circle></svg>
+</div>
+</sc-if>
+<sc-if value="{{c.dead}}" hint-placeholder-val="{{ false }}">
+<div style="height:62px;display:flex;justify-content:center;align-items:flex-end;animation:rise .5s ease-out">
+<svg width="56" height="50" viewBox="0 0 56 50" aria-hidden="true"><path d="M18 34 L18 14 Q18 4 28 4 Q38 4 38 14 L38 34 Z" fill="#A8A39A" stroke="#5E544B" stroke-width="1.5"></path><path d="M28 11 V25 M22 16 H34" stroke="#5E544B" stroke-width="2.2" stroke-linecap="round"></path><path d="M2 48 Q28 24 54 48 Z" fill="#8A6A45" stroke="#5E4630" stroke-width="1.5"></path></svg>
+</div>
+</sc-if>
+</button>
+</sc-for>
+<sc-for list="{{chars}}" as="c" hint-placeholder-count="4"><sc-if value="{{c.selected}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:{{c.ringX}}px;top:{{c.ringY}}px;width:52px;height:10px;border-radius:50%;border:2px solid #1D6A72;pointer-events:none"></div></sc-if></sc-for>
+
+<div style="position:absolute;left:206px;top:10px;width:172px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:12px"><b>{{enemyName}}</b><span style="color:#5E544B;font-size:11px">{{enemyHpText}}</span></div>
+<div style="position:relative;height:10px;background:#B9AC98;border-radius:2px;margin-top:2px"><div style="position:absolute;left:0;top:0;bottom:0;width:{{enemyHpPct}}%;background:#9B2C2C;border-radius:2px"></div><div style="position:absolute;top:-4px;bottom:-4px;left:{{linePct}}%;width:3px;margin-left:-1px;background:#7A4510"></div></div>
+<div style="display:flex;gap:3px;margin-top:2px"><div style="flex:1;height:4px;background:#D9CFBF"><div style="height:100%;width:{{enemyPaPct}}%;background:#6E7B88"></div></div><div style="flex:1;height:4px;background:#D9CFBF"><div style="height:100%;width:{{enemyMaPct}}%;background:#76599A"></div></div></div>
+<div style="display:flex;justify-content:space-between;font-size:10px;color:#5E544B"><span>物理護甲 {{enemyPa}}</span><span>魔法護甲 {{enemyMa}}</span></div>
+<div style="display:flex;gap:3px;margin-top:3px;flex-wrap:wrap;min-height:15px"><sc-for list="{{enemySt}}" as="s" hint-placeholder-count="2"><span style="font-size:10px;line-height:15px;padding:0 4px;border-radius:3px;color:#FFFFFF;font-weight:700;background:{{s.color}}">{{s.label}} {{s.n}}</span></sc-for></div>
+</div>
+<div style="position:absolute;left:226px;top:104px;width:140px;height:220px;display:flex;align-items:flex-end;justify-content:center;opacity:{{enemyOpacity}};animation:{{enemyAnim}}">
+<svg width="140" height="200" viewBox="0 0 140 200" aria-hidden="true"><ellipse cx="70" cy="194" rx="50" ry="6" fill="#2A2420" opacity=".18"></ellipse><path d="M70 8 L42 74 L98 74 Z" fill="#3D3550" stroke="#2A2420" stroke-width="2"></path><ellipse cx="70" cy="74" rx="46" ry="8" fill="#3D3550" stroke="#2A2420" stroke-width="2"></ellipse><circle cx="70" cy="92" r="15" fill="#B7C9A8" stroke="#2A2420" stroke-width="2"></circle><circle cx="63" cy="91" r="2.2" fill="#9B2C2C"></circle><circle cx="74" cy="91" r="2.2" fill="#9B2C2C"></circle><path d="M44 192 L56 110 L84 110 L98 192 Z" fill="#4F4766" stroke="#2A2420" stroke-width="2"></path><path d="M30 70 L36 192" stroke="#5E4630" stroke-width="4" stroke-linecap="round"></path><circle cx="29" cy="64" r="9" fill="#4FB3A0" stroke="#2A2420" stroke-width="2"></circle></svg>
+</div>
+
+<sc-for list="{{pops}}" as="p" hint-placeholder-count="0"><div class="pop" style="left:{{p.x}}px;top:{{p.y}}px;font-size:{{p.size}}px;color:{{p.color}}">{{p.text}}</div></sc-for>
+
+<sc-if value="{{cutin}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:0;right:0;top:106px;height:128px;background:#2A2420;border-top:3px solid #C98A2E;border-bottom:3px solid #C98A2E;display:flex;align-items:center;justify-content:center;gap:16px;animation:cutIn 1.6s ease-in-out forwards;z-index:7">
+<div style="font-family:'Noto Serif TC',serif;font-size:34px;font-weight:700;color:#F3D9A4;letter-spacing:6px">斬殺</div>
+<sc-for list="{{cutChars}}" as="k" hint-placeholder-count="2"><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:52px;height:52px;border-radius:50%;border:3px solid #C98A2E;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700">{{k.initial}}</div><span style="font-size:11px;color:#F6F0E4">{{k.name}}</span></div></sc-for>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{inBattle}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:0;top:392px;width:390px;height:48px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:#E6DCCB;border-bottom:1px solid #CBBFAE">
+<span style="font-size:11px;color:#5E544B;width:112px;line-height:1.35">{{modeLabel}}<br>只有房主能操作</span>
+<span style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums">{{timeText}}</span>
+<div style="display:flex;gap:6px;width:112px;justify-content:flex-end">
+<sc-if value="{{showPause}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{togglePlay}}" aria-label="{{playAria}}" style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:#2A2420;border:1px solid #8C7F6E;background:#FFFDF8">
+<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="2.4"></path></svg></sc-if>
+<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2 L12 7 L3 12 Z" fill="currentColor"></path></svg></sc-if>
+</button></sc-if>
+<button type="button" onClick="{{cycleSpeed}}" aria-label="加速，現在 {{speedText}}" style="min-width:56px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0 8px;color:{{spC}};border:1px solid {{spBd}};background:{{spBg}};font-size:13px;font-weight:700"><svg width="16" height="12" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 2 L8 7 L1 12 Z M8 2 L15 7 L8 12 Z" fill="currentColor"></path></svg>{{speedText}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{inPrep}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:0;top:392px;width:390px;height:48px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#E6DCCB;border-bottom:1px solid #CBBFAE">
+<b style="font-size:13px;flex:none">整備憶痕</b><span style="font-size:11px;color:#5E544B">對手：沼澤魔女</span>
+<sc-for list="{{readyChips}}" as="r" hint-placeholder-count="4"><span style="font-size:10px;padding:2px 5px;border-radius:999px;border:1px solid {{r.bd}};background:{{r.bg}};color:{{r.c}};white-space:nowrap">{{r.name}}・{{r.state}}</span></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{boardOn}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:14px;top:446px;width:362px;display:flex;justify-content:space-between;font-size:12px"><span style="font-weight:700">{{selName}}的憶痕・{{gridName}}</span><span style="color:#5E544B">點上面的角色切換</span></div>
+<div role="group" aria-label="{{selName}}的憶痕（10×10 的板子）" style="position: absolute; left: 35px; top: 463px; width: 320px; height: 320px">
+<sc-for list="{{cells}}" as="g" hint-placeholder-count="100"><div aria-hidden="true" style="position:absolute;left:{{g.l}}px;top:{{g.t}}px;width:32px;height:32px;box-sizing:border-box;background:{{g.bg}};border:{{g.bd}};display:flex;align-items:center;justify-content:center;color:{{g.mc}};font-size:11px">{{g.mark}}</div></sc-for>
+<sc-for list="{{icells}}" as="k" hint-placeholder-count="6"><div aria-hidden="true" style="position:absolute;left:{{k.l}}px;top:{{k.t}}px;width:32px;height:32px;box-sizing:border-box;background:{{k.bg}};border:2px solid {{k.bd}};overflow:hidden"><div style="position:absolute;left:0;right:0;bottom:0;height:{{k.fill}}%;background:rgba(42,36,32,.16)"></div></div></sc-for>
+<sc-for list="{{labels}}" as="b" hint-placeholder-count="3"><span style="position:absolute;left:{{b.l}}px;top:{{b.t}}px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#2A2420;pointer-events:none">{{b.short}}</span></sc-for>
+<sc-for list="{{badges}}" as="b" hint-placeholder-count="1"><span aria-label="誓約" style="position:absolute;left:{{b.l}}px;top:{{b.t}}px;width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:2px solid #FFFDF8;background:#9A6418;color:#FFFFFF;font-family:'Noto Serif TC',serif;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:2">{{b.init}}</span></sc-for>
+<sc-if value="{{selDown}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(239,231,216,.78);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#9B2C2C;z-index:3">倒地：物資全部停止，常駐加成也消失</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{inBattle}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:14px;top:794px;width:362px;display:flex;justify-content:space-between;font-size:11px;color:#5E544B"><span><span style="color:#1D6A72">◆</span> 特殊效果格：冷卻加快 10%</span><span>暗色往上長＝冷卻進度</span></div>
+<div style="position:absolute;left:14px;top:812px;width:362px;font-size:11px;color:#5E544B">護甲：<span style="color:#6E7B88;font-weight:700">灰</span>＝物理，<span style="color:#76599A;font-weight:700">紫</span>＝魔法（體力條下面兩條）</div>
+</sc-if>
+<sc-if value="{{inPrep}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:14px;top:796px;width:362px;display:flex;align-items:center;gap:10px">
+<span style="flex:1;font-size:11px;color:#5E544B;line-height:1.4">{{prepHint}}</span>
+<button type="button" onClick="{{ready}}" style="width:140px;height:44px;border-radius:10px;border:0;background:{{readyBg}};color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer">{{readyText}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{inEnc}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:#EFE7D8;z-index:8;display:flex;flex-direction:column">
+<header style="height:52px;flex:none;box-sizing:border-box;padding:0 8px 0 14px;display:flex;align-items:center;justify-content:space-between;background:#2A2420;color:#F6F0E4">
+<div style="display:flex;flex-direction:column;line-height:1.25"><h1 style="margin:0;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700">霧沼</h1><span style="font-size:11px;color:#D9CDB8">劇本・第二章（舉例）</span></div>
+</header>
+<div style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px">
+<button type="button" onClick="{{skipType}}" aria-label="顯示全部文字" style="text-align:left;padding:16px;border-radius:12px;border:1px solid #CBBFAE;background:#FBF6EC;color:#2A2420;cursor:pointer;font-family:'Noto Serif TC',serif;font-size:15px;line-height:1.85;min-height:120px;box-sizing:border-box;white-space:pre-line">{{storyShown}}<sc-if value="{{typing}}" hint-placeholder-val="{{ false }}"><span style="color:#9A6418">▍</span></sc-if></button>
+
+<sc-if value="{{encPre}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+<div style="width:108px;height:108px;box-sizing:border-box;border-radius:50%;border:3px solid #C98A2E;background:#DCE3D6;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 0 0 4px #EFE7D8,0 0 0 5px #B9AC98">
+<svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 L28 46 L72 46 Z" fill="#3D3550" stroke="#2A2420" stroke-width="2"></path><ellipse cx="50" cy="46" rx="36" ry="6" fill="#3D3550" stroke="#2A2420" stroke-width="2"></ellipse><circle cx="50" cy="66" r="17" fill="#B7C9A8" stroke="#2A2420" stroke-width="2"></circle><circle cx="43" cy="64" r="2.5" fill="#9B2C2C"></circle><circle cx="56" cy="64" r="2.5" fill="#9B2C2C"></circle><path d="M44 74 Q50 78 57 73" stroke="#2A2420" stroke-width="1.8" fill="none"></path><path d="M22 100 Q50 80 78 100 Z" fill="#4F4766" stroke="#2A2420" stroke-width="2"></path></svg>
+</div>
+<b style="font-family:'Noto Serif TC',serif;font-size:18px;margin-top:4px">沼澤魔女</b>
+</div>
+</sc-if>
+
+<sc-if value="{{encPick}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{pickAuto}}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:2px solid #1D6A72;background:#FFFDF8;color:#2A2420;cursor:pointer;text-align:left">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:16px">自動戰鬥</b><span style="font-size:12px;color:#5E544B;line-height:1.45">照勝率直接判定輸贏，不播放。勝率用大家現在的憶痕在背景模擬 {{simN}} 場算出來。</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;flex:none;width:68px"><span style="font-size:11px;color:#5E544B">勝率</span><b style="font-size:24px;color:#1D6A72">{{winRate}}%</b></div>
+</button>
+<button type="button" onClick="{{pickManual}}" style="display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:2px solid #8C7F6E;background:#FFFDF8;color:#2A2420;cursor:pointer;text-align:left">
+<b style="font-size:16px">手動戰鬥</b><span style="font-size:12px;color:#5E544B;line-height:1.45">進憶痕編輯頁，所有角色準備好憶痕和狀態後開戰。</span>
+</button>
+</sc-if>
+<sc-if value="{{encAfter}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:12px;color:#5E544B">{{autoSummary}}</div>
+<sc-if value="{{afterReady}}" hint-placeholder-val="{{ false }}">
+<b style="font-size:15px">{{afterTitle}}</b>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{afterRows}}" as="a" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:10px;border:1px solid #D9CFBF;background:#FFFDF8"><div style="width:34px;height:34px;flex:none;box-sizing:border-box;border:2px solid {{a.bd}};background:{{a.bg}};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">{{a.short}}</div><div style="flex:1;display:flex;flex-direction:column;line-height:1.35"><b style="font-size:13px">{{a.name}}</b><span style="font-size:11px;color:#5E544B">{{a.sub}}</span></div></div></sc-for>
+</div>
+<button type="button" onClick="{{backToEnc}}" style="height:48px;border-radius:10px;border:0;background:#1D6A72;color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer">繼續劇情（草圖回到開頭）</button>
+</sc-if>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{revealOn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position:absolute;inset:0;z-index:20;pointer-events:none;background:#1A1512;animation:veilOut .5s ease-out forwards"></div></sc-if>
+<sc-if value="{{transOn}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position:absolute;inset:0;z-index:20;pointer-events:none">
+<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#3A3029 0,#2A2420 60%,#1A1512 100%);animation:iris 1.7s cubic-bezier(.7,0,.3,1) forwards"></div>
+<div style="position:absolute;left:175px;top:360px;width:40px;height:40px;box-sizing:border-box;border:2px solid #C98A2E;border-radius:50%;animation:ring 1.7s ease-out forwards"></div>
+<div style="position:absolute;left:175px;top:360px;width:40px;height:40px;box-sizing:border-box;border:1px solid #F3D9A4;border-radius:50%;animation:ring 1.7s .18s ease-out forwards;opacity:0"></div>
+<div style="position:absolute;left:0;right:0;top:350px;display:flex;flex-direction:column;align-items:center;gap:10px;animation:transText 1.7s ease-in-out forwards;opacity:0">
+<div style="display:flex;align-items:center;gap:12px"><div style="width:56px;height:1px;background:#C98A2E"></div><span style="color:#C98A2E;font-size:12px">◆</span><div style="width:56px;height:1px;background:#C98A2E"></div></div>
+<div style="font-family:'Noto Serif TC',serif;font-size:28px;font-weight:700;color:#F3D9A4">整備憶痕</div>
+<div style="font-size:12px;color:#D9CDB8;letter-spacing:4px">對手・沼澤魔女</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showStats}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(42,36,32,.5);display:flex;align-items:center;justify-content:center;z-index:10">
+<div role="dialog" aria-label="戰鬥結算" style="width:358px;box-sizing:border-box;border-radius:16px;overflow:hidden;background:#EFE7D8;box-shadow:0 10px 30px rgba(42,36,32,.3)">
+<div style="height:52px;box-sizing:border-box;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:#2A2420;color:#F6F0E4"><h2 style="margin:0;font-family:'Noto Serif TC',serif;font-size:20px">{{resultText}}</h2><span style="font-size:12px;color:#D9CDB8">{{resultSub}}</span></div>
+<div style="display:flex;gap:12px;padding:10px 14px 0;font-size:11px;align-items:center"><span><span style="display:inline-block;width:10px;height:10px;background:#B4572E;margin-right:3px"></span>造傷</span><span><span style="display:inline-block;width:10px;height:10px;background:#4F739B;margin-right:3px"></span>承傷</span><span><span style="display:inline-block;width:10px;height:10px;background:#5E8752;margin-right:3px"></span>恢復</span><span style="margin-left:auto;color:#5E544B">最高的人條最長</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:10px 14px">
+<sc-for list="{{statRows}}" as="r" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid #B9AC98;background:#FFFDF8">
+<div style="width:40px;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px"><div style="width:32px;height:32px;border-radius:50%;background:#2A2420;color:#F6F0E4;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700">{{r.initial}}</div><span style="font-size:11px;font-weight:700">{{r.name}}</span></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:9px;background:#EFE7D8;border-radius:2px"><div style="height:100%;width:{{r.dPct}}%;background:#B4572E;border-radius:2px"></div></div><span style="width:34px;font-size:11px;text-align:right">{{r.dealt}}</span></div>
+<div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:9px;background:#EFE7D8;border-radius:2px"><div style="height:100%;width:{{r.tPct}}%;background:#4F739B;border-radius:2px"></div></div><span style="width:34px;font-size:11px;text-align:right">{{r.taken}}</span></div>
+<div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:9px;background:#EFE7D8;border-radius:2px"><div style="height:100%;width:{{r.hPct}}%;background:#5E8752;border-radius:2px"></div></div><span style="width:34px;font-size:11px;text-align:right">{{r.healed}}</span></div>
+</div>
+<button type="button" onClick="{{r.open}}" aria-label="看 {{r.name}} 的物資效果" style="width:44px;height:44px;flex:none;border-radius:10px;border:1px solid #8C7F6E;background:#FFFDF8;color:#2A2420;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="M15 15 L21 21"></path></svg></button>
+</div>
+</sc-for>
+</div>
+<div style="padding:0 14px;font-size:11px;color:#5E544B;line-height:1.5">承傷含護甲擋下的部分。關掉這個視窗之後才發經驗和掉落（草圖沒畫）。</div>
+<div style="padding:12px 14px 14px"><button type="button" onClick="{{backToEnc}}" style="width:100%;height:48px;border-radius:10px;border:0;background:#1D6A72;color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer">確定（草圖回到遇敵畫面）</button></div>
+</div>
+<sc-if value="{{showDetail}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(42,36,32,.35);display:flex;align-items:center;justify-content:center">
+<div role="dialog" aria-label="{{dName}}的物資效果" style="width:340px;max-height:600px;overflow-y:auto;box-sizing:border-box;padding:14px;border-radius:16px;background:#FFFDF8;box-shadow:0 10px 30px rgba(42,36,32,.35)">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">{{dName}}的物資效果</b><button type="button" onClick="{{closeDetail}}" aria-label="關閉" style="width:44px;height:44px;border:0;background:transparent;color:#2A2420;cursor:pointer;padding:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"></path></svg></button></div>
+<div style="font-size:12px;color:#5E544B;margin-bottom:10px">{{dSum}}</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{dItems}}" as="d" hint-placeholder-count="3">
+<div style="display:flex;gap:10px;padding:10px;border-radius:10px;border:1px solid #D9CFBF">
+<div style="width:40px;height:40px;flex:none;box-sizing:border-box;border:2px solid {{d.bd}};background:{{d.bg}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{d.short}}</div>
+<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">{{d.name}}<span style="font-size:11px;font-weight:500;color:#5E544B;margin-left:6px">{{d.grade}}</span></div>
+<sc-for list="{{d.lines}}" as="ln" hint-placeholder-count="2"><div style="font-size:12px;color:#2A2420;line-height:1.5">{{ln.t}}</div></sc-for></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</template>
+<script>
+/* Mini template runtime for the interactive sketch.
+   Renders the same template and the same Component class as the design-canvas files:
+   {{path}} lookups, <sc-if value>, <sc-for list as>, on* handlers, DOM patched in place. */
+(function () {
+  'use strict';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var EXPR = /\{\{\s*([^}]*?)\s*\}\}/g;
+
+  function lookup(scope, path) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var parts = path.split('.');
+    var v;
+    for (var i = 0; i < scope.length; i += 1) {
+      if (scope[i] && Object.prototype.hasOwnProperty.call(scope[i], parts[0])) { v = scope[i][parts[0]]; break; }
+    }
+    for (var j = 1; j < parts.length && v !== undefined && v !== null; j += 1) v = v[parts[j]];
+    return v;
+  }
+  function show(v) { return (v === undefined || v === null || v === false) ? '' : String(v); }
+  function bare(s) { var m = /^\s*\{\{\s*([^}]*?)\s*\}\}\s*$/.exec(s || ''); return m ? m[1] : null; }
+
+  function compileText(str) {
+    var parts = []; var last = 0; var m;
+    EXPR.lastIndex = 0;
+    while ((m = EXPR.exec(str))) {
+      if (m.index > last) parts.push(str.slice(last, m.index));
+      parts.push({ e: m[1] });
+      last = EXPR.lastIndex;
+    }
+    if (last < str.length) parts.push(str.slice(last));
+    var dynamic = parts.some(function (p) { return typeof p !== 'string'; });
+    if (!dynamic) return function () { return str; };
+    return function (scope) {
+      var s = '';
+      for (var i = 0; i < parts.length; i += 1) s += typeof parts[i] === 'string' ? parts[i] : show(lookup(scope, parts[i].e));
+      return s;
+    };
+  }
+
+  function compileKids(node) {
+    var out = [];
+    node.childNodes.forEach(function (ch) { var f = compileNode(ch); if (f) out.push(f); });
+    return out;
+  }
+
+  function compileNode(node) {
+    if (node.nodeType === 3) {
+      var t = node.nodeValue;
+      if (!t.trim() && t.indexOf('\n') >= 0) return null;
+      var tf = compileText(t);
+      return function (scope, out) { out.push({ x: tf(scope) }); };
+    }
+    if (node.nodeType !== 1) return null;
+    var tag = node.localName;
+    if (tag === 'sc-if') {
+      var cond = bare(node.getAttribute('value'));
+      var ik = compileKids(node);
+      return function (scope, out) { if (lookup(scope, cond)) ik.forEach(function (k) { k(scope, out); }); };
+    }
+    if (tag === 'sc-for') {
+      var list = bare(node.getAttribute('list'));
+      var as = node.getAttribute('as');
+      var fk = compileKids(node);
+      return function (scope, out) {
+        var arr = lookup(scope, list) || [];
+        arr.forEach(function (item) {
+          var o = {}; o[as] = item;
+          var sc = [o].concat(scope);
+          fk.forEach(function (k) { k(sc, out); });
+        });
+      };
+    }
+    var ns = node.namespaceURI === SVG_NS ? SVG_NS : null;
+    var attrs = []; var evs = [];
+    Array.prototype.forEach.call(node.attributes, function (a) {
+      var n = a.name;
+      if (n.indexOf('hint-') === 0) return;
+      var b = bare(a.value);
+      if (n.indexOf('on') === 0 && b) { evs.push([n.slice(2).toLowerCase(), b]); return; }
+      attrs.push([n, compileText(a.value)]);
+    });
+    var kids = compileKids(node);
+    return function (scope, out) {
+      var a = {}; var on = {}; var c = [];
+      attrs.forEach(function (p) { a[p[0]] = p[1](scope); });
+      evs.forEach(function (p) { var fn = lookup(scope, p[1]); if (typeof fn === 'function') on[p[0]] = fn; });
+      kids.forEach(function (k) { k(scope, c); });
+      out.push({ t: tag, ns: ns, a: a, on: on, c: c });
+    };
+  }
+
+  function wrapEvent(e, el) {
+    return {
+      clientX: e.clientX, clientY: e.clientY, button: e.button, pointerId: e.pointerId, pointerType: e.pointerType,
+      target: e.target, currentTarget: el, nativeEvent: e, type: e.type,
+      preventDefault: function () { e.preventDefault(); }, stopPropagation: function () {}
+    };
+  }
+  var DIRECT = ['pointerleave', 'pointerenter'];
+
+  function kindOf(v) { return v.t + (v.ns ? '|svg' : ''); }
+  function createEl(v) {
+    if (v.x !== undefined) return document.createTextNode(v.x);
+    var el = v.ns ? document.createElementNS(v.ns, v.t) : document.createElement(v.t);
+    el.__k = kindOf(v);
+    Object.keys(v.a).forEach(function (k) { el.setAttribute(k, v.a[k]); });
+    el.__a = v.a; el.__on = v.on;
+    DIRECT.forEach(function (type) {
+      el.addEventListener(type, function (e) { var h = el.__on && el.__on[type]; if (h) h(wrapEvent(e, el)); });
+    });
+    v.c.forEach(function (ch) { el.appendChild(createEl(ch)); });
+    return el;
+  }
+  function same(d, v) { return v.x !== undefined ? d.nodeType === 3 : (d.nodeType === 1 && d.__k === kindOf(v)); }
+  function patchEl(el, v) {
+    if (v.x !== undefined) { if (el.nodeValue !== v.x) el.nodeValue = v.x; return; }
+    var old = el.__a || {};
+    Object.keys(v.a).forEach(function (k) { if (old[k] !== v.a[k]) el.setAttribute(k, v.a[k]); });
+    Object.keys(old).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(v.a, k)) el.removeAttribute(k); });
+    el.__a = v.a; el.__on = v.on;
+    patchKids(el, v.c);
+  }
+  function patchKids(el, vc) {
+    var dc = el.childNodes;
+    for (var i = 0; i < vc.length; i += 1) {
+      var d = dc[i];
+      if (d && same(d, vc[i])) patchEl(d, vc[i]);
+      else { var n = createEl(vc[i]); if (d) el.replaceChild(n, d); else el.appendChild(n); }
+    }
+    while (dc.length > vc.length) el.removeChild(el.lastChild);
+  }
+
+  function Mount(host, templateRoot, make) {
+    var fns = compileKids(templateRoot);
+    var comp = null; var pending = false;
+    function render() {
+      pending = false;
+      var vals = comp.renderVals();
+      var out = [];
+      fns.forEach(function (f) { f([vals], out); });
+      patchKids(host, out);
+    }
+    function schedule() { if (!pending) { pending = true; requestAnimationFrame(render); } }
+    ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click', 'contextmenu'].forEach(function (type) {
+      host.addEventListener(type, function (e) {
+        var el = e.target;
+        while (el && el !== host) {
+          var h = el.__on && el.__on[type];
+          if (h) h(wrapEvent(e, el));
+          el = el.parentNode;
+        }
+      });
+    });
+    return {
+      use: function (c) {
+        if (comp && comp._timer) { clearTimeout(comp._timer); comp._timer = null; }
+        comp = c; comp.__render = schedule; render();
+      },
+      get: function () { return comp; },
+      render: render
+    };
+  }
+
+  window.MiniDC = {
+    DCLogic: (function () {
+      function DCLogic() { this.state = undefined; }
+      DCLogic.prototype.setState = function (patch) {
+        this.state = Object.assign({}, this.state || {}, patch);
+        if (this.__render) this.__render();
+      };
+      return DCLogic;
+    })(),
+    Mount: Mount
+  };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var DCLogic = window.MiniDC.DCLogic;
+
+var STORY = {
+  intro: '霧越來越濃，腳下的泥沼不時冒出氣泡。\n一陣沙啞的笑聲從霧裡傳來……\n沼澤魔女拄著法杖，擋在你們的面前。\n「迷路的小羊們，留下來陪我吧。」',
+  win: '法杖上的寶石應聲碎裂，魔女的身影隨著一聲尖叫散進霧裡。\n霧氣慢慢退去，泥沼邊露出一條通往深處的小路。\n在魔女消失的地方，留下了一些東西。',
+  lose: '毒霧灌進喉嚨，眼前一片模糊。\n等你們回過神來，已經被逼退到霧沼的邊緣，\n魔女的笑聲還在霧裡迴盪。'
+};
+var ST_COLOR = {'灼燒':'#B4572E','劇毒':'#5E8752','感電':'#9A7B18','冰凍':'#4F739B','暈眩':'#76599A','再生':'#2F7D5B','強化':'#9A6418'};
+var ST_ORDER = ['灼燒','劇毒','感電','冰凍','暈眩','再生','強化'];
+var GC = [{bg:'#DCD3C4',bd:'#8C7F6E'},{bg:'#CFE3C8',bd:'#5E8752'},{bg:'#C9DCEF',bd:'#4F739B'},{bg:'#DCCDEB',bd:'#76599A'},{bg:'#F3D9A4',bd:'#9A6418'}];
+var GN = ['普通','稀有','高級','史詩','傳說'];
+var GRID = ['.####.','######','##**##','######','######'];
+function V(x, y, n){ var a = []; for (var i = 0; i < n; i++) a.push([x, y + i]); return a; }
+function SQ(x, y, w, h){ var a = []; for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) a.push([x + i, y + j]); return a; }
+function onSp(cells){ return cells.some(function(s){ return s[1] === 4 && (s[0] === 4 || s[0] === 5); }); }
+class Component extends DCLogic {
+  constructor(p){ super(p); this.sel = 1; this.speed = 1; this.mode = 'solo'; this.simN = 40; this.winRate = this.calcWin(); this.toEnc(); this.state = { v: 0 }; }
+  reset(seed){
+    this.seed = seed || 11; this.t = 0; this.playing = true; this.cut = null; this.result = null; this.stats = false; this.detail = -1; this.pops = []; this.acc = 0; this.eAtk = 0; this.eAtkAt = 0;
+    this.chars = [
+      { name:'艾琳', hp:120, max:120, pa:100, paMax:100, ma:0, maMax:20, body:'#9B2C2C', hair:'#7A4510', gem:'#C9DCEF', weapon:'M36 44 L48 6', gx:48, gy:6, gr:0, st:{}, x:96, y:84, items:[
+        { n:'巨劍', s:'巨劍', g:1, cells:V(3,2,5), cd:4, dmg:50, ty:'p', strip:50, oath:2, oathFx:'增傷 +5%', amp:0.05 },
+        { n:'塔盾', s:'塔盾', g:2, cells:SQ(4,2,2,3), armor:100 },
+        { n:'礦泉水', s:'水', g:0, cells:[[6,2]], cd:5, heal:10 } ] },
+      { name:'賽拉', hp:120, max:120, pa:0, paMax:20, ma:20, maMax:20, body:'#4F4766', hair:'#2A2420', gem:'#E0703A', weapon:'M36 52 L44 14', gx:44, gy:12, gr:4, st:{}, x:12, y:6, items:[
+        { n:'法杖', s:'法杖', g:0, cells:V(3,2,3), cd:3, dmg:20, ty:'p', trig:true, oath:1, oathFx:'開戰給敵人灼燒 2 層' },
+        { n:'巨石崩落', s:'巨石', g:2, cells:SQ(4,4,2,2), onTrig:80, ty2:'p' },
+        { n:'毒藥', s:'毒藥', g:0, cells:[[6,3]], cd:4, poison:3 } ] },
+      { name:'諾特', hp:60, max:60, pa:0, paMax:20, ma:0, maMax:20, body:'#1D6A72', hair:'#D9CDB8', gem:'#76599A', weapon:'M34 46 L46 20', gx:46, gy:19, gr:3, st:{}, x:12, y:160, items:[
+        { n:'風之傷', s:'風傷', g:3, cells:[[3,2],[3,3],[4,3],[5,3],[3,4],[3,5],[5,5],[5,6]], cd:1, dmg:15, ty:'m', dbl:0.2 },
+        { n:'水晶觸媒', s:'水晶', g:1, cells:V(6,3,2), oath:2, oathFx:'術式時給敵人隨機負面狀態' },
+        { n:'菲尼克斯之羽', s:'羽', g:1, cells:[[6,2]], feather:true } ] },
+      { name:'葛雷', hp:100, max:100, pa:20, paMax:20, ma:0, maMax:20, body:'#5E8752', hair:'#5E544B', gem:'#9A7B18', weapon:'M36 46 L46 24', gx:47, gy:22, gr:3.5, st:{}, x:96, y:236, items:[
+        { n:'長劍', s:'長劍', g:0, cells:V(3,2,3), cd:2, dmg:13, ty:'p' },
+        { n:'綠色草藥', s:'綠草', g:0, cells:[[4,3]], cd:4, heal:20, oath:1, oathFx:'事件檢定獲得物資機率 +10%' },
+        { n:'鐵盾', s:'鐵盾', g:1, cells:V(5,3,2), guard:0.2 } ] }
+    ];
+    this.chars.forEach(function(c){ c.alive = true; c.atk = 0; c.atkAt = 0; c.dealt = 0; c.taken = 0; c.healed = 0;
+      c.items.forEach(function(i){ i.prog = 0; i.flash = 0; i.hits = 0; i.crits = 0; i.dmgDone = 0; i.healDone = 0; i.applied = 0; i.absorbed = 0; i.fired = 0; i.used = false; i.gone = false; i.sp = onSp(i.cells); }); });
+    this.enemy = { name:'沼澤魔女', hp:2080, max:2080, pa:60, paMax:60, ma:40, maMax:40, st:{'灼燒':2} };
+  }
+  componentDidMount(){ var self = this; this.last = Date.now(); this.iv = setInterval(function(){ self.loop(); }, 50); }
+  componentWillUnmount(){ clearInterval(this.iv); clearTimeout(this.to); clearTimeout(this.to2); }
+  rnd(){ this.seed = (this.seed * 9301 + 49297) % 233280; return this.seed / 233280; }
+  bump(){ this.setState({ v: this.state.v + 1 }); }
+  loop(){
+    var now = Date.now(), dt = now - this.last; this.last = now; this.now = now;
+    if (this.phase === 'battle' && this.playing && !this.cut && !this.result) { this.acc += dt * this.speed; while (this.acc >= 100 && !this.cut && !this.result) { this.acc -= 100; this.tick(); } }
+    this.pops = this.pops.filter(function(p){ return now - p.born < 900; });
+    this.bump();
+  }
+  pop(onEnemy, c, text, color, size){
+    var x = onEnemy ? 232 + Math.floor(this.rnd() * 100) : c.x + 10 + Math.floor(this.rnd() * 40);
+    var y = onEnemy ? 110 + Math.floor(this.rnd() * 120) : c.y + 30 + Math.floor(this.rnd() * 30);
+    this.pops.push({ x: x, y: y, text: text, color: color, size: size || 14, born: Date.now() });
+  }
+  hitEnemy(c, it, d, ty){
+    var e = this.enemy, k = ty === 'p' ? 'pa' : 'ma', a = Math.min(e[k], d); e[k] -= a; e.hp -= (d - a);
+    c.dealt += d; it.dmgDone += d;
+  }
+  hitChar(c, d, ty){
+    var g = c.items.filter(function(i){ return i.guard; })[0]; if (g && ty === 'p') d = Math.floor(d * (1 - g.guard));
+    var k = ty === 'p' ? 'pa' : 'ma', a = Math.min(c[k], d); c[k] -= a; c.hp -= (d - a); c.taken += d;
+    if (a && k === 'pa') { var sh = c.items.filter(function(i){ return i.armor; })[0]; if (sh) sh.absorbed += a; }
+    this.pop(false, c, '-' + d, ty === 'p' ? '#B4572E' : '#4F739B', 13);
+  }
+  heal(c, it, n){ var h = Math.min(c.max - c.hp, n); c.hp += h; c.healed += h; it.healDone += h; if (h) this.pop(false, c, '+' + h, '#2F7D5B', 13); }
+  line(){ var s = 0; this.chars.forEach(function(c){ if (c.alive) c.items.forEach(function(i){ if (i.oath && !i.gone) s += i.oath; }); }); return s; }
+  tick(){
+    var self = this, e = this.enemy, now = Date.now();
+    this.t = Math.round((this.t + 0.1) * 10) / 10;
+    var t = this.t, whole = Math.abs(t - Math.round(t)) < 1e-6;
+    this.chars.forEach(function(c){
+      if (!c.alive) return;
+      c.items.forEach(function(it){
+        if (!it.cd || it.gone) return;
+        it.prog += 0.1 / (it.cd / (it.sp ? 1.1 : 1) * (1 + (c.st['冰凍'] || 0) / 100));
+        if (it.prog < 1 - 1e-9) return;
+        it.prog -= 1; it.flash = now; it.fired++;
+        c.atk++; c.atkAt = now;
+        if (it.dmg) {
+          var times = (it.dbl && self.rnd() < it.dbl) ? 2 : 1;
+          for (var n = 0; n < times; n++) {
+            var crit = self.rnd() < 0.15, d = Math.floor(it.dmg * (1 + (it.amp || 0)));
+            if (crit) { d *= 2; it.crits++; }
+            it.hits++; self.hitEnemy(c, it, d, it.ty);
+            self.pop(true, null, '-' + d + (crit ? '!' : ''), it.ty === 'p' ? '#B4572E' : '#4F739B', crit ? 24 : 15);
+            if (it.strip) { var s = Math.min(e.pa, it.strip); e.pa -= s; it.applied += s; }
+          }
+          if (it.trig) { var tg = c.items.filter(function(i){ return i.onTrig; })[0]; if (tg) { tg.fired++; tg.flash = now; tg.hits++; self.hitEnemy(c, tg, tg.onTrig, tg.ty2); self.pop(true, null, '-' + tg.onTrig + ' 巨石', '#B4572E', 17); } }
+        }
+        if (it.heal) self.heal(c, it, it.heal);
+        if (it.poison) { e.st['劇毒'] = (e.st['劇毒'] || 0) + it.poison; it.applied += it.poison; self.pop(true, null, '+' + it.poison + ' 劇毒', '#5E8752', 12); }
+      });
+    });
+    if (whole && t % 3 === 0) {
+      this.eAtk++; this.eAtkAt = now;
+      this.chars.forEach(function(c){ if (!c.alive) return; self.hitChar(c, 15, 'p'); c.st['冰凍'] = (c.st['冰凍'] || 0) + 1; });
+      var nt = this.chars[2]; if (nt.alive && t <= 9) self.hitChar(nt, 40, 'm');
+    }
+    if (whole) {
+      var b = (e.st['灼燒'] || 0) * 2, p = (e.st['劇毒'] || 0) * 2, sa = this.chars[1];
+      if (b) { this.hitEnemy(sa, sa.items[0], b, 'p'); this.pop(true, null, '-' + b + ' 灼燒', '#B4572E', 12); }
+      if (p) { this.hitEnemy(sa, sa.items[2], p, 'm'); this.pop(true, null, '-' + p + ' 劇毒', '#5E8752', 12); }
+    }
+    this.chars.forEach(function(c){
+      if (!c.alive || c.hp > 0) return;
+      var f = c.items.filter(function(i){ return i.feather && !i.gone; })[0];
+      if (f) { f.gone = true; f.used = true; c.hp = Math.floor(c.max * 0.3); c.healed += c.hp; f.healDone += c.hp; self.pop(false, c, '復活', '#9A6418', 16); }
+      else { c.hp = 0; c.alive = false; }
+    });
+    if (e.hp <= e.max * this.line() / 100) {
+      this.cut = this.chars.filter(function(c){ return c.alive && c.items.some(function(i){ return i.oath; }); });
+      this.killAt = t;
+      if (this.sim) { this.result = 'win'; return; }
+      this.to = setTimeout(function(){ e.hp = 0; self.cut = null; self.result = 'win'; self.to = setTimeout(function(){ self.stats = true; }, 800); }, 1600);
+      return;
+    }
+    if (this.chars.every(function(c){ return !c.alive; }) || t >= 30) { this.result = 'lose'; if (!this.sim) this.to = setTimeout(function(){ self.stats = true; }, 800); }
+  }
+  calcWin(){
+    var w = 0; this.sim = true;
+    for (var s = 1; s <= this.simN; s++) { this.reset(s * 7 + 3); while (!this.result) this.tick(); if (this.result === 'win') w++; }
+    this.sim = false; return Math.round(w / this.simN * 100);
+  }
+  toEnc(){ clearTimeout(this.to); clearTimeout(this.to2); this.reset(11); this.phase = 'enc'; this.encStep = 'pick'; this.typeAt = Date.now(); this.typeAll = false; this.transAt = 0; this.revealAt = 0; this.mode = 'solo'; this.votes = null; this.rps = null; this.autoRes = null; this.readyArr = [false, false, false, false]; }
+  later(f, ms){ var self = this; this.to2 = setTimeout(function(){ f(); self.bump(); }, ms); }
+  choose(kind){
+    if (this.mode === 'solo') { this.decide(kind); return; }
+    var self = this, other = kind === 'auto' ? 'manual' : 'auto';
+    this.encStep = 'vote'; this.votes = [kind, null, null, null];
+    var plan = ['auto', 'manual', other];
+    var step = function(k){ if (k > 3) return; self.later(function(){ self.votes[k] = plan[k - 1]; step(k + 1); }, 600); };
+    step(1);
+  }
+  decide(kind){
+    if (kind === 'auto') {
+      var roll = Math.floor(Math.random() * 100) + 1;
+      this.autoRes = { roll: roll, win: roll <= this.winRate }; this.encStep = 'after'; this.typeAt = Date.now(); this.typeAll = false;
+    } else { var self = this; this.phase = 'trans'; this.transAt = Date.now(); this.readyArr = [false, false, false, false]; this.later(function(){ self.phase = 'prep'; self.revealAt = Date.now(); }, 1750); }
+  }
+  rpsPlay(mine){
+    var K = ['石頭', '剪刀', '布'], r = this.rps, picks = {};
+    r.alive.forEach(function(i){ picks[i] = i === 0 ? mine : K[Math.floor(Math.random() * 3)]; });
+    var kinds = {}; r.alive.forEach(function(i){ kinds[picks[i]] = 1; });
+    var ks = Object.keys(kinds); r.picks = picks;
+    if (ks.length !== 2) { r.msg = '第 ' + r.round + ' 輪平手，再猜一次'; r.round++; return; }
+    var beats = { '石頭': '剪刀', '剪刀': '布', '布': '石頭' }, win = beats[ks[0]] === ks[1] ? ks[0] : ks[1];
+    r.alive = r.alive.filter(function(i){ return picks[i] === win; });
+    if (r.alive.length === 1) { r.winner = r.alive[0]; r.msg = this.pname(r.winner) + '贏了，由他決定'; if (r.winner !== 0) r.choice = Math.random() < 0.5 ? 'auto' : 'manual'; }
+    else { r.msg = '出' + win + '的人贏，贏的人再猜'; r.round++; }
+  }
+  pname(i){ return i === 0 ? '你（賽拉）' : this.chars[i === 1 ? 0 : i].name + '的玩家'; }
+  sts(o){ return ST_ORDER.filter(function(k){ return o[k]; }).map(function(k){ return { label:k, n:o[k], color:ST_COLOR[k] }; }); }
+  lines(it){
+    var L = [];
+    if (it.dmg) L.push('出手 ' + it.hits + ' 次' + (it.crits ? '（暴擊 ' + it.crits + ' 次）' : '') + '，造成 ' + it.dmgDone + ' 傷害');
+    else if (it.onTrig) L.push('被觸發 ' + it.hits + ' 次，造成 ' + it.dmgDone + ' 傷害');
+    else if (it.dmgDone) L.push('造成 ' + it.dmgDone + ' 傷害');
+    if (it.strip) L.push('移除敵人物理護甲 ' + it.applied);
+    if (it.poison) L.push('給敵人劇毒共 ' + it.applied + ' 層（劇毒傷害算在這件）');
+    if (it.heal) L.push('使用 ' + it.fired + ' 次，恢復 ' + it.healDone + ' 體力');
+    if (it.armor) L.push('開戰獲得 ' + it.armor + ' 物理護甲，擋下 ' + it.absorbed + ' 傷害');
+    if (it.guard) L.push('受到的武器傷害減少 20%');
+    if (it.feather) L.push(it.used ? '體力歸 0 時復活 1 次，回 ' + it.healDone + ' 體力（觸發後清除）' : '沒有觸發');
+    if (it.trig) L.push('攻擊時觸發術式（巨石崩落）');
+    if (it.sp && it.cd) L.push('在 ◆ 特殊效果格上：冷卻加快 10%');
+    if (it.oath) L.push('誓約：斬殺 ' + it.oath + '%、' + it.oathFx + (it.n === '法杖' ? '（灼燒傷害算在這件）' : ''));
+    return L.map(function(x){ return { t: x }; });
+  }
+  renderVals(){
+    var self = this, e = this.enemy, sel = this.chars[this.sel], line = this.line(), now = this.now || Date.now();
+    var btn = function(on){ return 'width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:' + (on ? '#FFFFFF' : '#2A2420') + ';border:1px solid ' + (on ? '#1D6A72' : '#8C7F6E') + ';background:' + (on ? '#1D6A72' : '#FFFDF8'); };
+    var cells = [];
+    for (var y = 0; y < 10; y++) for (var x = 0; x < 10; x++) {
+      var gx = x - 2, gy = y - 2, ch = (gy >= 0 && gy < GRID.length && gx >= 0 && gx < GRID[0].length) ? GRID[gy][gx] : '.';
+      var k = ch === '#' ? 1 : (ch === '*' ? 2 : 0);
+      cells.push({ l: x * 32, t: y * 32, bg: ['transparent', '#FBF6EC', '#DCEBEC'][k], bd: k ? '1px solid #CBBFAE' : '0', mark: k === 2 ? '◆' : (k ? '' : '·'), mc: k === 2 ? '#1D6A72' : '#A89A86' });
+    }
+    var icells = [], labels = [], badges = [];
+    sel.items.forEach(function(it){
+      if (it.gone) return;
+      var lit = now - it.flash < 220;
+      it.cells.forEach(function(s){ icells.push({ l: s[0] * 32, t: s[1] * 32, bg: lit ? '#FFFDF8' : GC[it.g].bg, bd: GC[it.g].bd, fill: it.cd ? Math.min(100, it.prog * 100) : 0 }); });
+      labels.push({ l: it.cells[0][0] * 32, t: it.cells[0][1] * 32, short: it.s });
+      if (it.oath) badges.push({ l: it.cells[0][0] * 32 + 18, t: it.cells[0][1] * 32 - 6, init: sel.name.charAt(0) });
+    });
+    var mx = { d: 1, t: 1, h: 1 }; this.chars.forEach(function(c){ mx.d = Math.max(mx.d, c.dealt); mx.t = Math.max(mx.t, c.taken); mx.h = Math.max(mx.h, c.healed); });
+    var dc = this.detail >= 0 ? this.chars[this.detail] : null, sec = Math.floor(this.t);
+    return {
+      lineText: line + '%',
+      chars: this.chars.map(function(c, i){
+        var atk = now - c.atkAt < 350;
+        return {
+          name: c.name, x: c.x, y: c.y, alive: c.alive, dead: !c.alive, selected: i === self.sel,
+          ringX: c.x + 14, ringY: c.y + 92, nameColor: i === self.sel ? '#1D6A72' : '#2A2420',
+          hpText: c.hp + '/' + c.max, hpPct: Math.max(0, c.hp / c.max * 100), hpColor: c.hp / c.max < 0.3 ? '#B4572E' : '#5E8752',
+          paPct: c.pa / c.paMax * 100, maPct: c.ma / c.maMax * 100, st: self.sts(c.st),
+          anim: atk ? ('lunge' + (c.atk % 2) + ' .35s ease-out') : 'none',
+          body: c.body, hair: c.hair, gem: c.gem, weapon: c.weapon, gemX: c.gx, gemY: c.gy, gemR: c.gr,
+          pick: function(){ self.sel = i; self.bump(); }
+        };
+      }),
+      enemyName: e.name, enemyOpacity: e.hp > 0 ? 1 : .2, enemyAnim: now - this.eAtkAt < 350 ? ('elunge' + (this.eAtk % 2) + ' .35s ease-out') : 'none',
+      enemyHpText: Math.max(0, e.hp) + ' / ' + e.max, enemyHpPct: Math.max(0, e.hp / e.max * 100), linePct: line,
+      enemyPaPct: e.pa / e.paMax * 100, enemyMaPct: e.ma / e.maMax * 100, enemyPa: e.pa, enemyMa: e.ma, enemySt: this.sts(e.st),
+      pops: this.pops,
+      cutin: !!this.cut, cutChars: (this.cut || []).map(function(c){ return { name: c.name, initial: c.name.charAt(0) }; }),
+      timeText: '00:' + (sec < 10 ? '0' : '') + sec,
+      selName: sel.name, gridName: '無名憶痕 Lv1', selDown: !sel.alive, cells: cells, icells: icells, labels: labels, badges: badges,
+      showStats: this.stats, resultText: this.result === 'win' ? '勝利' : '落敗',
+      resultSub: this.result === 'win' ? '第 ' + this.killAt + ' 秒斬殺' : '撐滿時間仍未打倒敵人',
+      statRows: this.chars.map(function(c, i){ return { name: c.name, initial: c.name.charAt(0), dealt: c.dealt, taken: c.taken, healed: c.healed,
+        dPct: c.dealt / mx.d * 100, tPct: c.taken / mx.t * 100, hPct: c.healed / mx.h * 100, open: function(){ self.detail = i; self.bump(); } }; }),
+      showDetail: !!dc, dName: dc ? dc.name : '', closeDetail: function(){ self.detail = -1; self.bump(); },
+      dSum: dc ? ('造傷 ' + dc.dealt + '・承傷 ' + dc.taken + '・恢復 ' + dc.healed + (dc.alive ? '' : '・戰鬥中倒地')) : '',
+      dItems: dc ? dc.items.map(function(it){ return { name: it.n, short: it.s, grade: GN[it.g], bg: GC[it.g].bg, bd: GC[it.g].bd, lines: self.lines(it) }; }) : [],
+      encPre: this.encStep !== 'after', encAfter: this.encStep === 'after',
+      storyShown: (function(){ var txt = self.encStep === 'after' ? STORY[self.autoRes && self.autoRes.win ? 'win' : 'lose'] : STORY.intro; var n = self.typeAll ? txt.length : Math.floor((now - self.typeAt) / 45); return txt.slice(0, Math.min(n, txt.length)); })(),
+      typing: (function(){ var txt = self.encStep === 'after' ? STORY[self.autoRes && self.autoRes.win ? 'win' : 'lose'] : STORY.intro; return !self.typeAll && (now - self.typeAt) / 45 < txt.length; })(),
+      skipType: function(){ self.typeAll = true; },
+      afterReady: this.encStep === 'after' && (this.typeAll || (now - this.typeAt) / 45 >= STORY[this.autoRes && this.autoRes.win ? 'win' : 'lose'].length),
+      autoSummary: this.autoRes ? '自動戰鬥：勝率 ' + this.winRate + '%，擲 1～100 擲出 ' + this.autoRes.roll + '，' + (this.autoRes.win ? '勝利' : '落敗') : '',
+      afterTitle: this.autoRes && this.autoRes.win ? '戰利品' : '落敗',
+      afterRows: (this.autoRes && this.autoRes.win ? [
+        { name: '經驗 +40', sub: '全隊都拿到（舉例）', short: '經驗', bg: '#F3D9A4', bd: '#9A6418' },
+        { name: '金幣 ×30', sub: '共用掉落，直接進行李區', short: '金幣', bg: '#F3D9A4', bd: '#9A6418' },
+        { name: '霧晶 ×1', sub: '共用掉落（普通・素材），進行李區', short: '霧晶', bg: GC[0].bg, bd: GC[0].bd },
+        { name: '個人掉落：每個角色各一份', sub: '各自三選一（選的畫面草圖沒畫）', short: '光球', bg: GC[1].bg, bd: GC[1].bd }
+      ] : [
+        { name: '沒有戰利品', sub: '落敗沒有掉落', short: '—', bg: '#EFE7D8', bd: '#B9AC98' },
+        { name: '生命 −1、理智 −1', sub: '還能行動的角色都扣（艾琳、賽拉、諾特、葛雷）', short: '−1', bg: '#F6DDEA', bd: '#9B2C2C' },
+        { name: '「戰鬥結束時」的效果照算', sub: '例：詛咒斷劍扣理智', short: '結束', bg: '#EFE7D8', bd: '#8C7F6E' }
+      ]),
+      transOn: this.phase === 'trans', revealOn: this.phase === 'prep' && this.revealAt && now - this.revealAt < 500,
+      inBattle: this.phase === 'battle', inPrep: this.phase === 'prep', inEnc: this.phase === 'enc' || this.phase === 'trans', boardOn: this.phase === 'battle' || this.phase === 'prep',
+      modeLabel: this.mode === 'solo' ? '單人模式' : '多人模式', showPause: this.mode === 'solo', playing: this.playing, paused: !this.playing,
+      playAria: this.playing ? '暫停' : '繼續播放', togglePlay: function(){ self.playing = !self.playing; },
+      speedText: '×' + this.speed, spC: this.speed > 1 ? '#FFFFFF' : '#2A2420', spBd: this.speed > 1 ? '#1D6A72' : '#8C7F6E', spBg: this.speed > 1 ? '#1D6A72' : '#FFFDF8',
+      cycleSpeed: function(){ self.speed = self.speed === 1 ? 2 : (self.speed === 2 ? 4 : 1); },
+      simN: this.simN, winRate: this.winRate,
+      soloPressed: this.mode === 'solo' ? 'true' : 'false', multiPressed: this.mode === 'multi' ? 'true' : 'false',
+      soloBg: this.mode === 'solo' ? '#2A2420' : '#FFFDF8', soloC: this.mode === 'solo' ? '#FFFFFF' : '#2A2420',
+      multiBg: this.mode === 'multi' ? '#2A2420' : '#FFFDF8', multiC: this.mode === 'multi' ? '#FFFFFF' : '#2A2420',
+      setSolo: function(){ self.mode = 'solo'; self.toEnc(); self.bump(); }, setMulti: function(){ self.mode = 'multi'; self.toEnc(); self.bump(); },
+      encPick: this.encStep === 'pick', encVote: this.encStep === 'vote', encRps: this.encStep === 'rps',
+      encNote: this.mode === 'solo' ? '單人：你直接選。' : '多人：每個人投一票，平手就一起猜拳，贏的人決定。（草圖裡其他人的票是安排好的，一定會平手，好看到猜拳）',
+      pickAuto: function(){ self.choose('auto'); }, pickManual: function(){ self.choose('manual'); },
+      voteRows: (this.votes || []).map(function(v, i){ return { name: self.pname(i), vote: v ? (v === 'auto' ? '自動' : '手動') : '投票中…', c: v === 'auto' ? '#1D6A72' : (v ? '#7A4510' : '#8C7F6E') }; }),
+      voteDone: !!(this.votes && this.votes.every(function(v){ return v; })),
+      voteMsg: (function(){ if (!self.votes || !self.votes.every(function(v){ return v; })) return ''; var a = self.votes.filter(function(v){ return v === 'auto'; }).length, m = 4 - a; return a === m ? '自動 ' + a + ' 票、手動 ' + m + ' 票，平手' : (a > m ? '自動' : '手動') + '比較多票'; })(),
+      voteNextText: (this.votes && this.votes.filter(function(v){ return v === 'auto'; }).length === 2) ? '開始猜拳' : '繼續',
+      voteNext: function(){ var a = self.votes.filter(function(v){ return v === 'auto'; }).length; if (a === 2) { self.encStep = 'rps'; self.rps = { alive: [0, 1, 2, 3], round: 1, picks: {}, msg: '', winner: -1 }; } else self.decide(a > 2 ? 'auto' : 'manual'); },
+      rpsRound: this.rps ? this.rps.round : 1, rpsMsg: this.rps ? this.rps.msg : '',
+      rpsRows: [0, 1, 2, 3].map(function(i){ var r = self.rps || { alive: [], picks: {} }, in_ = r.alive.indexOf(i) >= 0, w = r.winner === i; return { name: self.pname(i), pick: r.picks[i] || '—', op: in_ || w ? 1 : .45, bd: w ? '#1D6A72' : '#D9CFBF', bg: w ? '#DCEBEC' : '#FFFDF8' }; }),
+      rpsMine: !!(this.rps && this.rps.winner < 0 && this.rps.alive.indexOf(0) >= 0),
+      rpsBtns: ['石頭', '剪刀', '布'].map(function(k){ return { label: k, go: function(){ self.rpsPlay(k); } }; }),
+      rpsWinMe: !!(this.rps && this.rps.winner === 0), rpsWinOther: !!(this.rps && this.rps.winner > 0),
+      pickAutoFinal: function(){ self.decide('auto'); }, pickManualFinal: function(){ self.decide('manual'); },
+      rpsGo: function(){ self.decide(self.rps.choice); },
+      showAuto: !!this.autoRes, autoText: this.autoRes && this.autoRes.win ? '勝利' : '落敗', autoColor: this.autoRes && this.autoRes.win ? '#1D6A72' : '#9B2C2C',
+      autoRoll: this.autoRes ? this.autoRes.roll : 0, autoRule: '擲 1～100，' + this.winRate + ' 以下就贏',
+      autoLines: (this.autoRes && this.autoRes.win ? ['經驗和掉落跟手動戰鬥一樣發', '「戰鬥結束時」的效果照算'] : ['還能行動的角色生命和理智都 −1', '沒有掉落；「戰鬥結束時」的效果照算']).map(function(t){ return { t: t }; }),
+      backToEnc: function(){ self.toEnc(); self.bump(); },
+      readyChips: this.mode === 'solo' ? [] : this.chars.map(function(c, i){ var r = self.readyArr[i]; return { name: c.name, state: r ? '好了' : '準備中', bd: r ? '#1D6A72' : '#8C7F6E', bg: r ? '#DCEBEC' : '#FFFDF8', c: r ? '#1D6A72' : '#5E544B' }; }),
+      prepHint: this.mode === 'solo' ? '整理好每個角色的憶痕後開戰（草圖的憶痕不能拖，拖的操作看初始物資整理草圖）' : '每個人整理好自己角色的憶痕後按準備，全員準備好就開戰',
+      readyText: this.mode === 'solo' ? '開戰' : (this.readyArr[1] ? '已準備' : '準備'), readyBg: this.mode === 'multi' && this.readyArr[1] ? '#8C7F6E' : '#1D6A72',
+      ready: function(){
+        if (self.mode === 'solo') { self.phase = 'battle'; self.playing = true; return; }
+        if (self.readyArr[1]) return; self.readyArr[1] = true;
+        var order = [0, 2, 3], k = 0;
+        var nx = function(){ if (k >= order.length) { self.later(function(){ self.phase = 'battle'; self.playing = true; }, 500); return; } self.later(function(){ self.readyArr[order[k]] = true; k++; nx(); }, 600); };
+        nx();
+      }
+    };
+  }
+}
+  var phone = document.getElementById('phone');
+  var frame = document.getElementById('frame');
+  var app = window.MiniDC.Mount(phone, document.getElementById('tpl').content, null);
+  function stop(c) {
+    if (c && typeof c.componentWillUnmount === 'function') c.componentWillUnmount();
+  }
+  function go() {
+    var old = app.get();
+    stop(old);
+    var c = new Component({});
+    app.use(c);
+    if (typeof c.componentDidMount === 'function') c.componentDidMount();
+  }
+  document.getElementById('restart').addEventListener('click', go);
+  function fit() {
+    var bar = document.querySelector('.bar');
+    var note = document.querySelector('.note');
+    var h = window.innerHeight - bar.offsetHeight - note.offsetHeight - 42;
+    var vw = document.documentElement.clientWidth;
+    var w = vw - 16;
+    var s = vw < 560 ? Math.min(1.2, w / 390) : Math.max(0.5, Math.min(1.2, w / 390, h / 844));
+    frame.style.width = Math.round(390 * s) + 'px';
+    frame.style.height = Math.round(844 * s) + 'px';
+    phone.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+  go();
+})();
+</script>
+</body>
+</html>

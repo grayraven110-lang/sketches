@@ -54,7 +54,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"><div class="host" id="flow"></div><div class="host" id="items" hidden></div></div></div>
-<p class="note">出發的整個流程：從大廳（標題畫面）畫到讀取畫面。大廳的「繼續旅途」打開存檔列表：個人書頁和共寫篇章的存檔欄位分開，各 3 格（格數是舉例），共寫篇章的存檔只在房主那邊；欄位滿了還要開新的旅途，草圖先做成選一格覆蓋（還沒定）。「隨機旅途」抽劇本、故事卡和角色（預設角色和自訂角色都會抽到），按「出發」直接開始，初始物資由程式自動配好。右上角的記憶碎片和下面一排的回憶、圖鑑、選項先放空頁；背包、紀錄是旅途中才能用。「新旅途」選個人書頁或共寫篇章，書房設定分三步：房間條件（只有共寫篇章）、劇本和難度、故事卡（故事卡就是支線）。大廳、劇本書架、故事卡、角色資訊照介面示意圖①～③的內容畫，樣子跟初始物資整理頁一樣；規則照現在的企劃文件。共寫篇章的書友都是假的示意，會自己加入、選角色、整理、準備。書房裡還沒選角色的位置，點卡片直接進角色資訊，選好再接初始物資整理；選好角色之後點卡片，才會出現角色資訊、初始物資整理兩個選項。初始物資整理就是<a href="../initial-items/">另一份草圖</a>的方案 D：第一次進來從 0 開始，整理好（按過「完成」）的角色再進來照上次的樣子；誓約那一排右邊的「預設」可以存、讀憶痕，帳號共用，免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的），條件不合會整組讀不了、列出缺少什麼。右上角的怪物圖示點開看角色數和敵人強度。劇本、故事卡、房間、存檔、角色的名字、數字和特質都是舉例。</p>
+<p class="note">出發的整個流程：從大廳（標題畫面）畫到讀取畫面。大廳的「繼續旅途」打開存檔列表：個人書頁和共寫篇章的存檔欄位分開，各 3 格（格數是舉例），共寫篇章的存檔只在房主那邊；欄位滿了還要開新的旅途，草圖先做成選一格覆蓋（還沒定）。「隨機旅途」抽劇本、故事卡和角色（預設角色和自訂角色都會抽到），按「出發」直接開始，初始物資由程式自動配好。右上角的記憶碎片和下面一排的回憶、圖鑑、選項先放空頁；背包、紀錄是旅途中才能用。「新旅途」選個人書頁或共寫篇章，書房設定分三步：房間條件（只有共寫篇章）、劇本和難度、故事卡（故事卡就是支線）。大廳、劇本書架、故事卡、角色資訊照介面示意圖①～③的內容畫，樣子跟初始物資整理頁一樣；規則照現在的企劃文件。共寫篇章的書友都是假的示意，會自己加入、選角色、整理、準備。書房裡還沒選角色的位置，點卡片直接進角色資訊，選好再接初始物資整理；選好角色之後點卡片，才會出現角色資訊、初始物資整理兩個選項。初始物資整理就是<a href="../initial-items/">另一份草圖</a>的方案 D：第一次進來從 0 開始，整理好（按過「完成」）的角色再進來照上次的樣子；誓約那一排右邊的「預設」可以存、讀憶痕，帳號共用，免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的），條件不合會整組讀不了、列出缺少什麼；下面那排的「自動排版」按一下就挑好物資、擺進憶痕、貼好誓約。右上角的怪物圖示點開看角色數和敵人強度。劇本、故事卡、房間、存檔、角色的名字、數字和特質都是舉例。</p>
 </div>
 <template id="tpl-flow">
 <div class="fl" style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420">
@@ -945,6 +945,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 <div style="position:absolute;left:0;top:772px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#2A2420">
 <button type="button" onClick="{{goBack}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">{{backLabel}}</button>
+<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="height:48px;padding:0 10px;flex-shrink:0;display:flex;align-items:center;gap:4px;border-radius:10px;border:1px solid #C98A2E;background:transparent;color:#F3D9A4;font:inherit;font-size:13px;font-weight:700;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動排版</button>
 <button type="button" onClick="{{ready}}" style="flex:1;height:48px;border-radius:10px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">完成</button>
 <button type="button" onClick="{{reset}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">重設</button>
 </div>
@@ -1431,6 +1432,188 @@ class ItemsComponent extends DCLogic {
 
   used(inst) { const IT = this.db().items; return inst.reduce((s, x) => s + IT[x.id].cost, 0); }
 
+  // ---- 12/16 「自動排版」：憶痕裡還什麼都沒擺時，按一下就把盡可能好、適合的物資放進憶痕，誓約也貼好 ----
+  // The sketch's way of doing it (not decided yet; the rules page lists it as the sketch's reading):
+  // choosing, compared in this order: the oath can stick, on the highest grade it can get; the most points used;
+  // the most items with the oath's tag (the special trait's tag); the most 加成點 met; the highest grades in total;
+  // a free item when one is allowed; dearer items before several cheap ones.
+  // placing: biggest first; ◆ under items that use them; 加成點 met; tight, toward the top left.
+  // Items already in the 憶痕 stay where they are and the bag stays as it is: it only adds, with the points and cells left.
+  // ◆ and the cells 快手 / 挑夫 add stay where they are. The oath goes on the highest-grade item it can stick to.
+  spLikes(k, gid) {
+    const sp = this.db().grids[gid].sp || '';
+    const has = (t) => (it) => it.tags.indexOf(t) >= 0;
+    if (k === 3 || /武器/.test(sp)) return has('武器');
+    if (/術式/.test(sp)) return has('術式');
+    if (/冷卻/.test(sp)) return (it) => /每 [\d.]+ 秒/.test(it.fx) || it.tags.indexOf('武器') >= 0;
+    return () => !!sp;
+  }
+
+  autoPlan(st) {
+    const D = this.db(); const IT = D.items; const c = D.c; const tag = c.oath.tag;
+    const mem = this.mem(st); const K = this.kinds(st);
+    const likes = { 2: this.spLikes(2, st.gid), 3: this.spLikes(3, st.gid) };
+    const fixed = st.inst.filter((x) => x.where === 'board');
+    const left = 10 - this.used(st.inst);
+    const have = {}; st.inst.forEach((x) => { have[x.id] = (have[x.id] || 0) + 1; });
+    const free0 = !!this.freeIn(st.inst);
+    const units = c.pool.concat(c.ex ? [c.ex] : []).filter((id, i, a) => {
+      const it = IT[id];
+      if (!it || a.indexOf(id) !== i || (it.exclusive && !c.exOpen) || (it.free && free0)) return false;
+      return (have[id] || 0) < it.max && it.cost <= left;
+    }).map((id) => ({ id: id, it: IT[id], room: IT[id].free ? 1 : IT[id].max - (have[id] || 0) }));
+    units.sort((a, b) => b.it.cost - a.it.cost);
+    // every set the points allow (at most one free item), the empty one too
+    const sets = []; const pick = [];
+    const walk = (i, budget, fr) => {
+      if (i === units.length) { sets.push(pick.slice()); return; }
+      walk(i + 1, budget, fr);
+      const u = units[i];
+      for (let k = 1; k <= u.room && u.it.cost * k <= budget; k += 1) {
+        if (u.it.free && fr) break;
+        for (let j = 0; j < k; j += 1) pick.push(u.id);
+        walk(i + 1, budget - u.it.cost * k, fr || !!u.it.free);
+        pick.length -= k;
+      }
+    };
+    walk(0, left, free0);
+    const cmp = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i += 1) { const x = a[i] === undefined ? -1e9 : a[i]; const y = b[i] === undefined ? -1e9 : b[i]; if (x !== y) return x > y ? 1 : -1; } return 0; };
+    const fixedIt = fixed.map((x) => IT[x.id]);
+    const setKey = (ids) => {
+      const its = ids.map((id) => IT[id]); const all = fixedIt.concat(its);
+      const hosts = all.filter((it) => it.tags.indexOf(tag) >= 0);
+      const og = hosts.length ? Math.max.apply(null, hosts.map((it) => it.g)) : -1;
+      let ub = 0;
+      all.forEach((it, i) => (it.bonus || []).forEach((g) => { if (all.some((o, j) => j !== i && o.tags.indexOf(g.tag) >= 0)) ub += 1; }));
+      const top = its.map((it) => it.cost).sort((a, b) => b - a);
+      while (top.length < 10) top.push(-1);
+      return { head: [og >= 0 ? 1 : 0, og, its.reduce((s, it) => s + it.cost, 0), its.filter((it) => it.tags.indexOf(tag) >= 0).length], ub: ub,
+        tail: [its.reduce((s, it) => s + it.g, 0), its.some((it) => it.free) ? 1 : 0].concat(top) };
+    };
+    const ranked = sets.map((ids) => ({ ids: ids, k: setKey(ids) }));
+    ranked.sort((a, b) => cmp(b.k.head.concat([b.k.ub], b.k.tail), a.k.head.concat([a.k.ub], a.k.tail)));
+    // cells of the 憶痕 that are free now, and the items already there
+    const open = []; const occ0 = []; const base = [];
+    for (let i = 0; i < 100; i += 1) occ0.push(0);
+    const toAbs = (id, r, x, y) => ({ cells: this.shp(id, r).map((s) => [x + s[0], y + s[1]]), bonus: this.bonusR(id, r).map((g) => ({ tag: g.tag, pts: g.pts.map((p) => [x + p[0], y + p[1]]) })) });
+    fixed.forEach((x) => { const a = toAbs(x.id, x.r || 0, x.x, x.y); base.push({ id: x.id, it: IT[x.id], cells: a.cells, bonus: a.bonus, fixed: true }); a.cells.forEach((p) => { occ0[p[1] * 10 + p[0]] = base.length; }); });
+    for (let y = 0; y < 10; y += 1) for (let x = 0; x < 10; x += 1) if (mem[y][x] && !occ0[y * 10 + x]) open.push([x, y]);
+    const metBy = (items, occ, P, i) => P.bonus.map((g) => g.pts.some((p) => {
+      if (p[0] < 0 || p[1] < 0 || p[0] > 9 || p[1] > 9) return false;
+      const q = occ[p[1] * 10 + p[0]];
+      return !!q && q - 1 !== i && items[q - 1].it.tags.indexOf(g.tag) >= 0;
+    }));
+    const W = 16;
+    // beam search over the places of the items in a set (biggest first); score = [加成點 met, ◆ used, tightness, toward the top left]
+    const bySize = (a, b) => (IT[b].shape.length - IT[a].shape.length) || (IT[b].cost - IT[a].cost) || (a < b ? -1 : a > b ? 1 : 0);
+    const groupsOf = (id) => (IT[id].bonus || []).length;
+    // biggest first; when that leaves a 加成點 unmet that could be met, try again with the items that have 加成點 first
+    const place = (ids, ub) => {
+      const a = placeIn(ids.slice().sort(bySize));
+      if (!a || a.s[0] >= ub) return a;
+      const b = placeIn(ids.slice().sort((p, q) => (groupsOf(q) - groupsOf(p)) || bySize(p, q)));
+      return (b && cmp(b.s.slice(0, 4), a.s.slice(0, 4)) > 0) ? b : a;
+    };
+    const placeIn = (order) => {
+      let beam = [{ items: base, occ: occ0, s: [0, 0, 0, 0, 0], sig: '' }];
+      beam[0].s[0] = base.reduce((n, P, i) => n + metBy(base, occ0, P, i).filter(Boolean).length, 0);
+      // tags the items still to come carry: a 加成點 left open for one of them counts as hope while the beam runs
+      const later = order.map((_, n) => { const t = {}; order.slice(n + 1).forEach((q) => IT[q].tags.forEach((g) => { t[g] = true; })); return t; });
+      for (let n = 0; n < order.length; n += 1) {
+        const id = order[n]; const it = IT[id];
+        const rots = []; const shapes = {};
+        [0, 1, 2, 3].forEach((r) => { const key = JSON.stringify(this.shp(id, r)) + (it.bonus ? '#' + r : ''); if (!shapes[key]) { shapes[key] = true; rots.push(r); } });
+        const next = []; const seen = {};
+        beam.forEach((S) => {
+          rots.forEach((r) => {
+            const sh = this.shp(id, r);
+            open.forEach((o) => {
+              const x = o[0] - sh[0][0]; const y = o[1] - sh[0][1];
+              for (let i = 0; i < sh.length; i += 1) { const bx = x + sh[i][0]; const by = y + sh[i][1]; if (bx < 0 || by < 0 || bx > 9 || by > 9 || !mem[by][bx] || S.occ[by * 10 + bx]) return; }
+              const sig = S.sig + '|' + id + '@' + x + ',' + y + 'r' + r;
+              const a = toAbs(id, r, x, y);
+              const P = { id: id, it: it, x: x, y: y, r: r, cells: a.cells, bonus: a.bonus };
+              const items = S.items.concat([P]); const occ = S.occ.slice();
+              a.cells.forEach((p) => { occ[p[1] * 10 + p[0]] = items.length; });
+              let met = 0; let hope = 0;
+              items.forEach((Q, i) => {
+                metBy(items, occ, Q, i).forEach((ok, gi) => {
+                  if (ok) { met += 1; return; }
+                  const g = Q.bonus[gi];
+                  if (later[n][g.tag] && g.pts.some((q) => q[0] >= 0 && q[1] >= 0 && q[0] <= 9 && q[1] <= 9 && mem[q[1]][q[0]] && !occ[q[1] * 10 + q[0]])) hope += 1;
+                });
+              });
+              let sp = 0; let tight = 0; let far = 0;
+              a.cells.forEach((p) => {
+                const k = K[p[1]][p[0]];
+                if ((k === 2 || k === 3) && likes[k](it)) sp += 1;
+                far += p[1] * 10 + p[0];
+                [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach((d) => {
+                  const nx = p[0] + d[0]; const ny = p[1] + d[1];
+                  if (nx < 0 || ny < 0 || nx > 9 || ny > 9 || !mem[ny][nx]) tight += 1;
+                  else if (occ[ny * 10 + nx] && occ[ny * 10 + nx] !== items.length) tight += 2;
+                });
+              });
+              const s = [met, S.s[1] + sp, S.s[2] + tight, S.s[3] - far, met + hope];
+              const canon = items.filter((Q) => !Q.fixed).map((Q) => Q.id + '@' + Q.x + ',' + Q.y + 'r' + Q.r).sort().join('|');
+              if (seen[canon]) return;
+              seen[canon] = true;
+              next.push({ items: items, occ: occ, s: s, sig: sig });
+            });
+          });
+        });
+        if (!next.length) return null;
+        next.sort((p, q) => cmp([q.s[4]].concat(q.s), [p.s[4]].concat(p.s)));
+        beam = next.slice(0, W);
+      }
+      return beam[0];
+    };
+    let best = null; let tried = 0;
+    for (let i = 0; i < ranked.length; i += 1) {
+      const R = ranked[i];
+      if (best && cmp(R.k.head.concat([R.k.ub], R.k.tail), best.key.slice(0, 5 + R.k.tail.length)) < 0) break;
+      if (tried >= 80) break;
+      tried += 1;
+      const lay = place(R.ids, R.k.ub);
+      if (!lay) continue;
+      const key = R.k.head.concat([lay.s[0]], R.k.tail, [lay.s[1], lay.s[2], lay.s[3]]);
+      if (!best || cmp(key, best.key) > 0) best = { ids: R.ids, lay: lay, key: key };
+    }
+    if (!best) best = { ids: [], lay: { items: base }, key: [] };
+    // the oath: on the highest-grade item it can stick to (the one it is on stays if nothing is higher)
+    const now = st.oathOn ? st.inst.find((x) => x.uid === st.oathOn) : null;
+    let n = st.n; const added = [];
+    const inst = st.inst.slice();
+    best.lay.items.filter((P) => !P.fixed).forEach((P) => { const uid = 'u' + n; n += 1; P.uid = uid; added.push(P.id); inst.push({ uid: uid, id: P.id, where: 'board', x: P.x, y: P.y, r: P.r }); });
+    const hosts = inst.filter((x) => x.where === 'board' && IT[x.id].tags.indexOf(tag) >= 0);
+    let host = now;
+    hosts.forEach((x) => { if (!host || IT[x.id].g > IT[host.id].g) host = x; });
+    return { inst: inst, n: n, oathOn: host ? host.uid : null, added: added, pts: added.reduce((s, id) => s + IT[id].cost, 0), left: left, moved: !!(now && host && host.uid !== now.uid), tried: tried };
+  }
+
+  autoArrange() {
+    if (this._block) return;
+    const st = this.cur(); const D = this.db(); const IT = D.items; const c = D.c;
+    const p = this.autoPlan(st);
+    const nm = (id) => IT[id].tname || IT[id].name;
+    const cnt = {}; const names = [];
+    p.added.forEach((id) => { if (!cnt[id]) names.push(id); cnt[id] = (cnt[id] || 0) + 1; });
+    names.sort((a, b) => (IT[b].cost - IT[a].cost) || (IT[b].g - IT[a].g));
+    const parts = [];
+    if (p.added.length) parts.push('擺進' + names.map((id) => nm(id) + (cnt[id] > 1 ? ' ×' + cnt[id] : '')).join('、') + (p.pts ? '（' + p.pts + ' 點）' : '（免費）'));
+    const host = p.oathOn ? p.inst.find((x) => x.uid === p.oathOn) : null;
+    if (host && p.oathOn !== st.oathOn) parts.push((p.moved ? '誓約換貼到' : '誓約貼在') + nm(host.id) + '上（' + D.G[IT[host.id].g] + '：' + this.fxNow(IT[host.id].g) + '）');
+    if (!host) parts.push(c.pool.concat(c.ex ? [c.ex] : []).some((id) => IT[id].tags.indexOf(c.oath.tag) >= 0) ? '帶「' + c.oath.tag + '」的物資點數不夠或放不下，誓約貼不上' : '池子裡沒有帶「' + c.oath.tag + '」的物資，誓約貼不上');
+    const lf = p.left - p.pts;
+    if (lf > 0) parts.push('還剩 ' + lf + ' 點：剩下的物資點數不夠或放不下');
+    let msg;
+    if (!p.added.length && p.oathOn === st.oathOn) msg = '自動排版：沒有能再補的了' + (host ? '，誓約也已經貼在' + nm(host.id) + '上' : '') + (lf > 0 ? '（還剩 ' + lf + ' 點，剩下的物資點數不夠或放不下）' : '（點數用完了）') + '；已經擺好的不會動';
+    else msg = '自動排版：' + parts.join('；');
+    this.put({ inst: p.inst, n: p.n, oathOn: p.oathOn, lock: null, detail: null, preAsk: null, preBad: null, warned: false, drag: null, msg: msg });
+    this.later(6000);
+  }
+
+
   summary(st) {
     const D = this.db(); const IT = D.items; const nm = (x) => IT[x.id].tname || IT[x.id].name;
     const host = st.oathOn ? st.inst.find((x) => x.uid === st.oathOn) : null;
@@ -1530,9 +1713,9 @@ class ItemsComponent extends DCLogic {
 
   put(patch) { this.setState(Object.assign({}, this.cur(), patch)); }
 
-  later() {
+  later(ms) {
     if (this._timer) clearTimeout(this._timer);
-    this._timer = setTimeout(() => { this._timer = null; if (this.state && this.state.ok) this.put({ msg: null }); }, 2800);
+    this._timer = setTimeout(() => { this._timer = null; if (this.state && this.state.ok) this.put({ msg: null }); }, ms || 2800);
   }
 
   note(msg) { this.put({ msg: msg }); this.later(); }
@@ -2129,6 +2312,9 @@ class ItemsComponent extends DCLogic {
       onUp: (e) => this.up(e),
       onLeave: () => this.leave(),
       sheetDown: () => { this._took = true; },
+      // 12/16: 「自動排版」
+      autoGo: () => this.autoArrange(),
+      autoAria: '自動排版：用剩下的點數挑最好、最適合的物資擺進憶痕，誓約貼在品級最高、能貼的那件上；已經擺的物資和背包不會動',
       goBack: () => this.back(), backLabel: this.cameFrom() === 'room' ? '回書房' : '角色資訊',
       backAria: this.cameFrom() === 'room' ? '回書房' : '回到角色資訊', crumb: this.cameFrom() === 'room' ? '書房 › 初始物資整理' : '角色資訊 › 初始物資整理',
       pickGrid: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'grid') ? null : { kind: 'grid' }, msg: null, lock: null }); },

@@ -54,7 +54,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"><div class="host" id="flow"></div><div class="host" id="items" hidden></div></div></div>
-<p class="note">出發的整個流程：從大廳（標題畫面）畫到讀取畫面。大廳的「繼續旅途」打開存檔列表：個人書頁和共寫篇章的存檔欄位分開，各 3 格（格數是舉例），共寫篇章的存檔只在房主那邊；欄位滿了還要開新的旅途，草圖先做成選一格覆蓋（還沒定）。「隨機旅途」抽劇本、故事卡和角色（預設角色和自訂角色都會抽到），按「出發」直接開始，初始物資由程式照「自動整理」的挑法配好：從最好的 5 組裡隨機選一組（5 組是舉例）。右上角的記憶碎片和下面一排的回憶、圖鑑、選項先放空頁；背包、紀錄是旅途中才能用。「新旅途」選個人書頁或共寫篇章，書房設定分三步：房間條件（只有共寫篇章）、劇本和難度、故事卡（故事卡就是支線）。大廳、劇本書架、故事卡、角色資訊照介面示意圖①～③的內容畫，樣子跟初始物資整理頁一樣；規則照現在的企劃文件。共寫篇章的書友都是假的示意，會自己加入、選角色、整理、準備。書房裡還沒選角色的位置，點卡片直接進角色資訊，選好再接初始物資整理；選好角色之後點卡片，才會出現角色資訊、初始物資整理兩個選項。初始物資整理就是<a href="../initial-items/">另一份草圖</a>的方案 D：第一次進來從 0 開始，整理好（按過「完成」）的角色再進來照上次的樣子；誓約那一排右邊的「預設」可以存、讀憶痕，帳號共用，免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的），條件不合會整組讀不了、列出缺少什麼；初始物資池那一排左邊的「自動整理」按一下就挑好物資、擺進憶痕、貼好誓約。右上角的怪物圖示點開看角色數和敵人強度。劇本、故事卡、房間、存檔、角色的名字、數字和特質都是舉例。</p>
+<p class="note">出發的整個流程：從大廳（標題畫面）畫到讀取畫面。大廳的「繼續旅途」打開存檔列表：個人書頁和共寫篇章的存檔欄位分開，各 3 格（格數是舉例），共寫篇章的存檔只在房主那邊；欄位滿了還要開新的旅途，草圖先做成選一格覆蓋（還沒定）。「隨機旅途」抽劇本、故事卡和角色（預設角色和自訂角色都會抽到），按「出發」直接開始，初始物資由程式照「自動配置」的挑法配好：從最好的 5 組裡隨機選一組（5 組是舉例）。右上角的記憶碎片和下面一排的回憶、圖鑑、選項先放空頁；背包、紀錄是旅途中才能用。「新旅途」選個人書頁或共寫篇章，書房設定分三步：房間條件（只有共寫篇章）、劇本和難度、故事卡（故事卡就是支線）。大廳、劇本書架、故事卡、角色資訊照介面示意圖①～③的內容畫，樣子跟初始物資配置頁一樣；規則照現在的企劃文件。共寫篇章的書友都是假的示意，會自己加入、選角色、配置、準備。書房裡還沒選角色的位置，點卡片直接進角色資訊，選好再接初始物資配置；選好角色之後點卡片，才會出現角色資訊、初始物資配置兩個選項。初始物資配置就是<a href="../initial-items/">另一份草圖</a>的方案 D：第一次進來從 0 開始，配置好（按過「完成」）的角色再進來照上次的樣子；誓約那一排右邊的「預設」可以存、讀憶痕，帳號共用，免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的），條件不合會整組讀不了、列出缺少什麼；初始物資池那一排左邊的「自動配置」按一下就挑好物資、擺進憶痕、貼好誓約，旁邊是「重設」，最下面那排只有「完成」（回書房或角色資訊用左上角的返回）。右上角的怪物圖示點開看角色數和敵人強度。劇本、故事卡、房間、存檔、角色的名字、數字和特質都是舉例。</p>
 </div>
 <template id="tpl-flow">
 <div class="fl" style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420">
@@ -559,7 +559,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div>
 </sc-if>
 <div style="height:82px;flex-shrink:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 12px;background:#2A2420">
-<sc-if value="{{iActNext}}"><button type="button" aria-disabled="{{iNextDis}}" onClick="{{infoNext}}" style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background-color:{{iNextBg}};color:{{iNextC}};font:inherit;font-size:16px;font-weight:700;cursor:pointer">下一步：初始物資整理</button><sc-if value="{{iHasWhy}}"><span style="font-size:11px;color:#D9CDB8">{{iWhy}}</span></sc-if></sc-if>
+<sc-if value="{{iActNext}}"><button type="button" aria-disabled="{{iNextDis}}" onClick="{{infoNext}}" style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background-color:{{iNextBg}};color:{{iNextC}};font:inherit;font-size:16px;font-weight:700;cursor:pointer">下一步：初始物資配置</button><sc-if value="{{iHasWhy}}"><span style="font-size:11px;color:#D9CDB8">{{iWhy}}</span></sc-if></sc-if>
 <sc-if value="{{iActBuy}}"><button type="button" onClick="{{unlockChar}}" style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;background-color:#76599A;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">解鎖角色<img src="{{img.frag}}" alt="記憶碎片" width="24" height="24" style="display:block"><span style="font-family:Cinzel,serif">×{{iCost}}</span></button><span style="font-size:11px;color:#D9CDB8">要不要解鎖還沒定，碎片數是舉例</span></sc-if>
 <sc-if value="{{iActNo}}"><button type="button" aria-disabled="true" onClick="{{iNoWhy}}" style="width:100%;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed #8C7F6E;background:transparent;border-radius:10px;color:#B9AC98;font:inherit;cursor:pointer"><span style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700">解鎖角色<img src="{{img.frag}}" alt="記憶碎片" width="20" height="20" style="display:block;filter:grayscale(1);opacity:.5"><span style="font-family:Cinzel,serif">×{{iCost}}</span></span><span style="font-size:11px;color:#A89A86">{{iNoText}}</span></button></sc-if>
 </div>
@@ -693,7 +693,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
 </button>
 <div style="display:flex;flex-direction:column;line-height:1.25">
-<h1 style="margin:0;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700">初始物資整理</h1>
+<h1 style="margin:0;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700">初始物資配置</h1>
 <span style="font-size:11px;color:#D9CDB8">{{crumb}}</span>
 </div>
 <sc-if value="{{ptsInHdr}}" hint-placeholder-val="{{ true }}"><div style="margin-left:auto;display:flex;align-items:baseline;gap:4px;padding:6px 12px;border-radius:999px;background:{{ptsBg}};color:#FFFFFF;font-size:13px">點數<b style="font-size:17px;margin-left:2px">{{left}}</b>／10</div></sc-if>
@@ -775,14 +775,16 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 <div style="position:absolute;left:0;top:{{listTop}}px;width:390px;height:{{listH}}px;box-sizing:border-box;background:{{listBg}};border-top:1px solid #CBBFAE">
 <sc-if value="{{showHdr}}" hint-placeholder-val="{{ true }}">
-<div style="height:28px;box-sizing:border-box;padding:0 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px">
-<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="height:24px;padding:0 8px;flex-shrink:0;display:flex;align-items:center;gap:3px;border-radius:6px;border:1px solid #C98A2E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:12px;font-weight:700;cursor:pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B07A1E;flex-shrink:0"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動整理</button>
-<span style="color:#5E544B">拖回這裡＝不帶</span>
+<div style="height:28px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:6px;font-size:12px">
+<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="height:24px;padding:0 8px;flex-shrink:0;display:flex;align-items:center;gap:3px;border-radius:6px;border:1px solid #C98A2E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:12px;font-weight:700;cursor:pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B07A1E;flex-shrink:0"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動配置</button>
+<button type="button" onClick="{{reset}}" style="height:24px;padding:0 8px;flex-shrink:0;border-radius:6px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:12px;cursor:pointer">重設</button>
+<span style="margin-left:auto;color:#5E544B">拖回這裡＝不帶</span>
 </div>
 </sc-if>
 <sc-if value="{{layD}}" hint-placeholder-val="{{ false }}">
 <div style="height:52px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:12px">
-<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="height:44px;padding:0 12px;flex-shrink:0;display:flex;align-items:center;gap:5px;border-radius:10px;border:1px solid #C98A2E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:13px;font-weight:700;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B07A1E;flex-shrink:0"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動整理</button>
+<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="height:44px;padding:0 12px;flex-shrink:0;display:flex;align-items:center;gap:5px;border-radius:10px;border:1px solid #C98A2E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:13px;font-weight:700;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B07A1E;flex-shrink:0"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動配置</button>
+<button type="button" onClick="{{reset}}" style="height:44px;padding:0 12px;flex-shrink:0;border-radius:10px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:13px;cursor:pointer">重設</button>
 <div style="margin-left:auto;display:flex;align-items:baseline;gap:3px;padding:5px 10px;border-radius:999px;background:{{ptsBg}};color:#FFFFFF;font-size:12px;flex-shrink:0">點數<b style="font-size:16px;margin-left:2px">{{left}}</b>／10</div>
 <button type="button" aria-label="{{bagIconAria}}" aria-expanded="{{bagIconExp}}" onClick="{{toggleBag}}" style="position:relative;width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:10px;border:2px solid {{bagIconBd}};background:{{bagIconBg}};color:#2A2420;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer">
 <sc-if value="{{bagIconShut}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M9 6V5a3 3 0 0 1 6 0v1"></path><path d="M8 14h8v4H8z"></path></svg></sc-if>
@@ -793,7 +795,8 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 <sc-if value="{{layB}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;align-items:center;height:44px;box-sizing:border-box;border-bottom:1px solid #CBBFAE">
-<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="width:92px;height:34px;margin:0 4px 0 8px;padding:0;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:8px;border:1px solid #C98A2E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:12px;font-weight:700;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B07A1E;flex-shrink:0"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動整理</button>
+<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="width:92px;height:34px;margin:0 4px 0 8px;padding:0;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:8px;border:1px solid #C98A2E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:12px;font-weight:700;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B07A1E;flex-shrink:0"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動配置</button>
+<button type="button" onClick="{{reset}}" style="width:52px;height:34px;margin:0 4px 0 0;padding:0;flex-shrink:0;border-radius:8px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:12px;cursor:pointer">重設</button>
 <div role="tablist" aria-label="物資" style="flex:1;display:flex;height:43px">
 <button type="button" role="tab" aria-selected="{{tabPoolSel}}" onClick="{{tabPool}}" style="flex:1;height:43px;box-sizing:border-box;border:0;border-bottom:3px solid {{tpBd}};background:transparent;font:inherit;font-size:13px;font-weight:{{tpFw}};color:{{tpC}};cursor:pointer">初始物資池</button>
 <button type="button" role="tab" aria-selected="{{tabBagSel}}" onClick="{{tabBag}}" style="flex:1;height:43px;box-sizing:border-box;border:0;border-bottom:3px solid {{tbBd}};background:{{tbBg}};font:inherit;font-size:13px;font-weight:{{tbFw}};color:{{tbC}};cursor:pointer">背包・{{bagCount}} 件</button>
@@ -947,9 +950,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div>
 </sc-if>
 <div style="position:absolute;left:0;top:772px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#2A2420">
-<button type="button" onClick="{{goBack}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">{{backLabel}}</button>
 <button type="button" onClick="{{ready}}" style="flex:1;height:48px;border-radius:10px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">完成</button>
-<button type="button" onClick="{{reset}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">重設</button>
 </div>
 <sc-if value="{{ghostItem}}" hint-placeholder-val="{{ false }}">
 <div aria-hidden="true" style="position:absolute;left:{{gi.l}}px;top:{{gi.t}}px;width:{{gi.w}}px;height:{{gi.h}}px;pointer-events:none;opacity:0.85;transform:{{gi.tf}};transform-origin:100% 100%">
@@ -1163,7 +1164,7 @@ class ItemsComponent extends DCLogic {
   charOf(chars) { return chars[this.who()]; }
   cameFrom() { return 'info'; }
   back() { this.note('草圖沒畫角色資訊頁：這裡會回到編輯角色資訊'); }
-  finish() { this.note('整理好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改'); }
+  finish() { this.note('配置好了，回到書房（草圖沒畫書房）。要出發時在書房按「準備」，按了就不能再改'); }
   // 12/15: restoreFrom() = the layout this character had when 完成 was last pressed (null = first time, start from 0);
   // presetsIn() / presetsOut(list) = where the 「預設」 slots are kept (the account: in the departure-flow sketch the flow, on the single page its shell)
   // 12/15 (第 82 題 A): vipIn() / vipOut(v) = whether the account is VIP. A free account has 1 slot, a VIP account 10; the switch in the sheet is only for the sketch
@@ -1434,7 +1435,7 @@ class ItemsComponent extends DCLogic {
 
   used(inst) { const IT = this.db().items; return inst.reduce((s, x) => s + IT[x.id].cost, 0); }
 
-  // ---- 12/16 「自動整理」：憶痕裡還什麼都沒擺時，按一下就把盡可能好、適合的物資放進憶痕，誓約也貼好 ----
+  // ---- 12/16 「自動配置」：憶痕裡還什麼都沒擺時，按一下就把盡可能好、適合的物資放進憶痕，誓約也貼好 ----
   // How it picks and places (第 106～108 題 A, 2026-12-16):
   // choosing, compared in this order: the oath can stick, on the highest grade it can get; the most points used;
   // the most items with the oath's tag (the special trait's tag); the most 加成點 met; the highest grades in total;
@@ -1616,8 +1617,8 @@ class ItemsComponent extends DCLogic {
     const lf = p.left - p.pts;
     if (lf > 0) parts.push('還剩 ' + lf + ' 點：剩下的物資點數不夠或放不下');
     let msg;
-    if (!p.added.length && p.oathOn === st.oathOn) msg = '自動整理：沒有能再補的了' + (host ? '，誓約也已經貼在' + nm(host.id) + '上' : '') + (lf > 0 ? '（還剩 ' + lf + ' 點，剩下的物資點數不夠或放不下）' : '（點數用完了）') + '；已經擺好的不會動';
-    else msg = '自動整理：' + parts.join('；');
+    if (!p.added.length && p.oathOn === st.oathOn) msg = '自動配置：沒有能再補的了' + (host ? '，誓約也已經貼在' + nm(host.id) + '上' : '') + (lf > 0 ? '（還剩 ' + lf + ' 點，剩下的物資點數不夠或放不下）' : '（點數用完了）') + '；已經擺好的不會動';
+    else msg = '自動配置：' + parts.join('；');
     this.put({ inst: p.inst, n: p.n, oathOn: p.oathOn, lock: null, detail: null, preAsk: null, preBad: null, warned: false, drag: null, msg: msg });
     this.later(6000);
   }
@@ -1788,7 +1789,7 @@ class ItemsComponent extends DCLogic {
     if (L === 'C' && p.y >= 506 && p.y < 574) return { type: 'bag' };
     if (L === 'D' && p.x >= 328 && p.y >= 506 && p.y < g.listTop + 52) return { type: 'bag' };
     if ((L === 'A' || L === 'D') && st.detail && st.detail.kind === 'bag' && p.y >= g.sheetTop && p.y < g.sheetTop + g.sheetH) return { type: 'bag' };
-    if (L === 'B' && p.y >= 512 && p.y < 556) return { type: p.x >= 247 ? 'bag' : 'list' };
+    if (L === 'B' && p.y >= 512 && p.y < 556) return { type: p.x >= 275 ? 'bag' : 'list' };
     if (L === 'B' && p.y >= 556 && p.y < 772) return { type: st.tab === 'bag' ? 'bag' : 'list' };
     if (p.y >= g.listTop && p.y < 772) return { type: 'list' };
     return { type: 'none' };
@@ -2321,11 +2322,11 @@ class ItemsComponent extends DCLogic {
       onUp: (e) => this.up(e),
       onLeave: () => this.leave(),
       sheetDown: () => { this._took = true; },
-      // 12/16: 「自動整理」
+      // 12/16: 「自動配置」
       autoGo: () => this.autoArrange(),
-      autoAria: '自動整理：用剩下的點數挑最好、最適合的物資擺進憶痕，誓約貼在品級最高、能貼的那件上；已經擺的物資和背包不會動',
-      goBack: () => this.back(), backLabel: this.cameFrom() === 'room' ? '回書房' : '角色資訊',
-      backAria: this.cameFrom() === 'room' ? '回書房' : '回到角色資訊', crumb: this.cameFrom() === 'room' ? '書房 › 初始物資整理' : '角色資訊 › 初始物資整理',
+      autoAria: '自動配置：用剩下的點數挑最好、最適合的物資擺進憶痕，誓約貼在品級最高、能貼的那件上；已經擺的物資和背包不會動',
+      goBack: () => this.back(),
+      backAria: this.cameFrom() === 'room' ? '回書房' : '回到角色資訊', crumb: this.cameFrom() === 'room' ? '書房 › 初始物資配置' : '角色資訊 › 初始物資配置',
       pickGrid: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'grid') ? null : { kind: 'grid' }, msg: null, lock: null }); },
       closePicker: () => this.put({ detail: null }),
       // 12/14 第 36、58 題: 完成 with the oath not stuck, or points left, reminds once (both in one note); pressing again goes on
@@ -2341,7 +2342,7 @@ class ItemsComponent extends DCLogic {
         this.finish(this.summary(st));
       },
       // 12/15: 重設 = back to how the page opened this time: the last 完成 for a character arranged before, else from 0 (第 85 題 A)
-      reset: () => { const sv = !!this.restoreFrom(); this.setState(Object.assign(this.initial(false), { msg: sv ? '重設了：回到剛進來的樣子（上次按「完成」時整理好的樣子）' : '重設了：回到剛進來的樣子，無名憶痕、什麼都沒挑' })); this.later(); },
+      reset: () => { const sv = !!this.restoreFrom(); this.setState(Object.assign(this.initial(false), { msg: sv ? '重設了：回到剛進來的樣子（上次按「完成」時配置好的樣子）' : '重設了：回到剛進來的樣子，無名憶痕、什麼都沒挑' })); this.later(); },
       openPresets: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'preset') ? null : { kind: 'preset' }, lock: null, preAsk: null, preBad: null, msg: null }); },
       closePresets: () => this.put({ detail: null, preAsk: null, preBad: null }),
       preSlots: preSlots, showPresets: kind === 'preset',
@@ -2439,7 +2440,7 @@ var FLOW_IMG = {
 "cha": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmMWI4Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNlMmIwNGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YTVhMTQiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InN0ZWVsIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2I5YzRjZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzViNjY3MCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0id29vZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q0OWE2MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdhNGEyNCIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibGVhdGhlciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2IwN2E0YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVlM2ExZSIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icmVkIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY5YThhIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2MwMjYyZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVlMGQxMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JlZW4iIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNkNmY1YTAiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjNmFhODNhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmQ1NTEyIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJibHVlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjY2ZlOGZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzRmOGZkNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFkM2Q3MyIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icHVycGxlIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTZjOGZmIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzhhNGZjOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNhMWE2MyIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0idGVhbCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2M5ZmZmNCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMzZmIzYTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNDVhNTAiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhcmNoIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmJmMWQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDljNDlhIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJzdG9uZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2QwZDNkOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZjNzA3NyIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ2xhc3MiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiIHN0b3Atb3BhY2l0eT0iLjkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiY2Q4ZTYiIHN0b3Atb3BhY2l0eT0iLjQ1Ii8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJmaXJlIiBjeD0iLjUiIGN5PSIuNyIgcj0iLjYiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZjZiMCIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiNmZmI0M2EiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkMjQzMWEiLz48L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9Im9yYlIiIGN4PSIuMzUiIGN5PSIuMyIgcj0iLjc1Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmQwYzgiLz48c3RvcCBvZmZzZXQ9Ii4zNSIgc3RvcC1jb2xvcj0iI2UwNDczYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMGEwZSIvPjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0ib3JiVCIgY3g9Ii4zNSIgY3k9Ii4zIiByPSIuNzUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q4ZmZmNiIvPjxzdG9wIG9mZnNldD0iLjM1IiBzdG9wLWNvbG9yPSIjM2ZjMGE4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGIzYTMzIi8+PC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJvcmJFIiBjeD0iLjM1IiBjeT0iLjMiIHI9Ii43NSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNWE0YTNhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTUxMDBjIi8+PC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJzaGFkZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNhMmYzZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMGQxMiIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz48ZyBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik04IDQ2IEwxMiAxOCBMMjQgMzIgTDMyIDEyIEw0MCAzMiBMNTIgMTggTDU2IDQ2IFoiIGZpbGw9InVybCgjZ29sZCkiIHN0cm9rZT0iIzJhMTcwOSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iOCIgeT0iNDYiIHdpZHRoPSI0OCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjMmExNzA5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjUwIiByPSIyLjYiIGZpbGw9InVybCgjcmVkKSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iNTAiIHI9IjIiIGZpbGw9InVybCgjYmx1ZSkiLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjUwIiByPSIyIiBmaWxsPSJ1cmwoI2JsdWUpIi8+PC9nPjwvc3ZnPg=="
 };
 // Departure-flow sketch (2026-12-14; answers 43–59, plus the 10/29 interface mock-ups ①～③ for the look; 2026-12-15: 書房設定 in steps):
-// 大廳 → 選模式 → 書館 → 書房設定（房間條件 → 劇本和難度 → 故事卡；個人書頁沒有房間條件）→ 書房 → 角色資訊 → 初始物資整理 → 讀取畫面.
+// 大廳 → 選模式 → 書館 → 書房設定（房間條件 → 劇本和難度 → 故事卡；個人書頁沒有房間條件）→ 書房 → 角色資訊 → 初始物資配置 → 讀取畫面.
 // Every name, number, picture and room here is an example. The 書友 in 共寫篇章 are fake: they join, pick, arrange and get ready by themselves.
 class FlowComponent extends DCLogic {
   data() {
@@ -2500,7 +2501,7 @@ class FlowComponent extends DCLogic {
     // 立繪都是示意圖的佔位圖
     const looks = [{ img: 'erin', name: '立繪 1' }, { img: 'avatar', name: '立繪 2' }, { img: 'hood', name: '立繪 3' }, { img: 'witch', name: '立繪 4' }];
     // 預設角色：名字和介紹照示意圖，屬性照 02 的原型暫定數值（順序：力量、敏捷、體質、智力、感知、魅力，總和 12），
-    // 特殊、普通特質由企劃從特質一覽配好（第 68 題 A），這裡配的是舉例。items 是初始物資整理那份草圖裡同一個特殊特質的角色（專屬傳說物資跟著它）。
+    // 特殊、普通特質由企劃從特質一覽配好（第 68 題 A），這裡配的是舉例。items 是初始物資配置那份草圖裡同一個特殊特質的角色（專屬傳說物資跟著它）。
     const presets = {
       erin: { kind: 'preset', key: 'erin', name: '艾琳', init: '艾', look: 0, items: 'warrior', cost: 0, attrs: [4, 3, 2, 1, 1, 1], special: '巨劍士', normal: ['軍械匠', '快手'], stars: '5／5', bio: '失去騎士團的劍士，帶著一枚來歷不明的戒指走進霧沼。' },
       sera: { kind: 'preset', key: 'sera', name: '賽拉', init: '賽', look: 1, items: 'mage', cost: 0, attrs: [0, 1, 2, 3, 4, 2], special: '術士', normal: ['急救兵', '守夜人'], stars: '5／5', bio: '被聖堂派往邊境的年輕祭司，相信每盞燭火都有人守候。' },
@@ -2573,7 +2574,7 @@ class FlowComponent extends DCLogic {
       saves: keep ? keep.saves : this.saves0(),
       customs: keep ? keep.customs : D.customs0.map((c) => Object.assign({}, c, { attrs: c.attrs.slice(), normal: c.normal.slice() })),
       nextCustom: keep ? keep.nextCustom : 2,
-      // 12/15: the 初始物資整理 page's 「預設」 slots (null = its own 10 slots, slot 1 an example) and whether the account is VIP
+      // 12/15: the 初始物資配置 page's 「預設」 slots (null = its own 10 slots, slot 1 an example) and whether the account is VIP
       // (第 82 題 A: a free account has 1 slot, a VIP account 10; the switch in the sheet is only for the sketch)
       presets: keep ? keep.presets : null, vip: keep ? !!keep.vip : false
     };
@@ -2676,7 +2677,7 @@ class FlowComponent extends DCLogic {
     return this.presetChar(who.indexOf('p:') === 0 ? who.slice(2) : 'erin');
   }
   toRandom() { const r = this.roll(); this.put({ rnd: r, tph: 'random' }); }
-  // 第 61、104 題 B：按「出發」直接開始，不進書房；初始物資由程式自動配（shell 的 makeAutoKit：照「自動整理」的挑法，從最好的 5 組裡隨機選一組，第 109 題 A）
+  // 第 61、104 題 B：按「出發」直接開始，不進書房；初始物資由程式自動配（shell 的 makeAutoKit：照「自動配置」的挑法，從最好的 5 組裡隨機選一組，第 109 題 A）
   rndGo(pick) {
     const st = this.cur(); const r = st.rnd; if (!r) return;
     if (!pick && !this.hasFree('solo')) { this.put({ dlg: { kind: 'ow', g: 'solo', then: 'random', sel: null } }); return; }
@@ -2829,7 +2830,7 @@ class FlowComponent extends DCLogic {
       ? { grid: '戰士憶痕', lv: 1, board: ['巨劍', '鐵盾'], bag: ['礦泉水'], oath: '巨劍', grade: '稀有', left: 2 }
       : { grid: '術士憶痕', lv: 1, board: ['法杖', '巨石崩落', '法袍'], bag: ['礦泉水'], oath: '法杖', grade: '普通', left: 2 };
   }
-  // the character the 初始物資整理 page gets (its own items, pool and grids stay as they are)
+  // the character the 初始物資配置 page gets (its own items, pool and grids stay as they are)
   itemsChar(chars, pool, i, ch) {
     const S = this.sp(ch.special);
     const base = (ch.kind === 'preset' && ch.items && chars[ch.items]) ? chars[ch.items] : null;
@@ -2915,7 +2916,7 @@ class FlowComponent extends DCLogic {
     if (st.mode === 'coop') this.resetReady('房主換了劇本（' + D.scripts[nk].name + '）');
     else this.put({ msg: '換了劇本：' + D.scripts[nk].name });
   }
-  // 12/15: a seat with no character goes straight to 角色資訊 (then 初始物資整理); the 角色面板 with its two choices is only for a character already chosen
+  // 12/15: a seat with no character goes straight to 角色資訊 (then 初始物資配置); the 角色面板 with its two choices is only for a character already chosen
   tapSeat(i) {
     const st = this.cur(); const s = st.seats[i];
     if (!s) {
@@ -2980,7 +2981,7 @@ class FlowComponent extends DCLogic {
     const st = this.cur(); const i = st.itemsSeat; const seats = st.seats.slice();
     seats[i] = Object.assign({}, seats[i], { kit: sum });
     this.go('room', { seats: seats });
-    this.flash('P' + (i + 1) + ' 的初始物資整理好了' + (st.mode === 'coop' ? '；都好了就按「準備」' : ''));
+    this.flash('P' + (i + 1) + ' 的初始物資配置好了' + (st.mode === 'coop' ? '；都好了就按「準備」' : ''));
   }
   toggleReady() {
     const st = this.cur(); const r = Object.assign({}, st.ready); r.me = !r.me;
@@ -3202,13 +3203,13 @@ class FlowComponent extends DCLogic {
         aria: seat + '，' + this.name(s.who) + '操作，還沒選角色' + (ready ? '，準備完成' : '') });
     }
     const kit = s.kit; let k1; let k2; let k2b = ''; let k3;
-    if (!kit) { k1 = '初始物資：還沒整理'; k2 = me ? '點卡片開角色面板' : this.name(s.who) + ' 整理中……'; k3 = ''; }
+    if (!kit) { k1 = '初始物資：還沒配置'; k2 = me ? '點卡片開角色面板' : this.name(s.who) + ' 配置中……'; k3 = ''; }
     else if (me) { k1 = '初始物資：' + kit.grid + ' Lv' + kit.lv; k2 = '憶痕 ' + kit.board.length + ' 件・背包 ' + kit.bag.length + ' 件・'; k2b = '剩 ' + kit.left + ' 點'; k3 = kit.oath ? '誓約：貼在' + kit.oath + '（' + kit.grade + '）' : '誓約：還沒貼'; }
-    else { k1 = '初始物資：整理好了'; k2 = ''; k3 = ''; }
+    else { k1 = '初始物資：配置好了'; k2 = ''; k3 = ''; }
     return Object.assign(base, {
       has: true, none: false, img: this.lookImg(ch.look), name: ch.name, kind: ch.kind === 'preset' ? '預設角色' : '自訂角色',
       special: ch.special, normal: ch.normal.join('、'), kit1: k1, kit2: k2, kit2b: k2b || '', kit3: k3, kitBg: kit ? '#E6F0EC' : '#F1EADC',
-      aria: seat + '，' + (coop ? this.name(s.who) + '操作，' : '') + ch.name + '，' + (kit ? '初始物資整理好了' : '初始物資還沒整理') + (ready ? '，準備完成' : '')
+      aria: seat + '，' + (coop ? this.name(s.who) + '操作，' : '') + ch.name + '，' + (kit ? '初始物資配置好了' : '初始物資還沒配置') + (ready ? '，準備完成' : '')
     });
   }
   roomHint(st, n) {
@@ -3217,8 +3218,8 @@ class FlowComponent extends DCLogic {
     const label = (xs) => xs.map((x) => 'P' + (x[1] + 1)).join('、');
     const noCh = mine.filter((x) => !x[0].ch); const noKit = mine.filter((x) => x[0].ch && !x[0].kit);
     if (!coop) {
-      if (!n) return '點 P1 的角色卡選角色：直接進角色資訊，接著整理初始物資。點空位就多一個角色（1～4 個）。';
-      if (noKit.length) return label(noKit) + ' 還沒整理初始物資（照樣可以啟程）。個人書頁不用準備，好了就按「啟程」。';
+      if (!n) return '點 P1 的角色卡選角色：直接進角色資訊，接著配置初始物資。點空位就多一個角色（1～4 個）。';
+      if (noKit.length) return label(noKit) + ' 還沒配置初始物資（照樣可以啟程）。個人書頁不用準備，好了就按「啟程」。';
       return '都好了就按「啟程」。個人書頁不用準備。';
     }
     if (st.ready.me) {
@@ -3227,9 +3228,9 @@ class FlowComponent extends DCLogic {
       return st.host === 'me' ? '全員準備好了：按「啟程」。' : '全員準備好了：等房主按「啟程」。';
     }
     if (!mine.length) return '你沒有角色可以操作：這樣就是觀戰。';
-    if (noCh.length) return '點你的角色卡（' + label(noCh) + '）選角色：直接進角色資訊，接著整理初始物資。';
-    if (noKit.length) return '點你的角色卡整理初始物資（' + label(noKit) + '）；整理好就按「準備」。';
-    return '整理好了就按「準備」。房主改設定時，全員（含房主）的準備都會取消。';
+    if (noCh.length) return '點你的角色卡（' + label(noCh) + '）選角色：直接進角色資訊，接著配置初始物資。';
+    if (noKit.length) return '點你的角色卡配置初始物資（' + label(noKit) + '）；配置好就按「準備」。';
+    return '配置好了就按「準備」。房主改設定時，全員（含房主）的準備都會取消。';
   }
   roomBtns(st, n) {
     const coop = st.mode === 'coop'; const host = st.host === 'me'; const out = [];
@@ -3265,7 +3266,7 @@ class FlowComponent extends DCLogic {
     } else if (g.kind === 'assign') {
       const i = g.seat; const s = st.seats[i];
       v.dlgTitle = s ? 'P' + (i + 1) + '：改由誰操作' : '多開一個角色（P' + (i + 1) + '）';
-      v.dlgLines = [this.line('房主點空位可以多開一個角色，再指定給誰操作；指定的人自己選角色、整理初始物資。'), this.line('改了分配，全員（含房主）的準備都會取消。', true, '#9B2C2C')];
+      v.dlgLines = [this.line('房主點空位可以多開一個角色，再指定給誰操作；指定的人自己選角色、配置初始物資。'), this.line('改了分配，全員（含房主）的準備都會取消。', true, '#9B2C2C')];
       v.dlgOpts = st.players.map((p) => this.opt(Object.assign({ label: this.name(p) + (p === 'me' ? '（房主）' : ''), sub: p === 'me' ? '你自己操作這個角色' : this.name(p) + ' 操作', right: (s && s.who === p) ? '現在' : '', click: () => this.assign(i, p) }, sel(!!(s && s.who === p)))));
       if (s) v.dlgOpts.push(this.opt({ label: '收回這個位置', sub: '空出 P' + (i + 1) + '，這個位置不出戰', c: '#9B2C2C', bd: '#9B2C2C', click: () => this.dropSeat(i) }));
     } else if (g.kind === 'invite') {
@@ -3538,7 +3539,7 @@ class FlowComponent extends DCLogic {
           };
         }),
         oath: SP ? SP.oath.name : '（選了特殊特質才知道）', oathFx: SP ? '能貼在帶「' + SP.oath.tag + '」的物資上；' + SP.oathFx : '每個特殊特質對應一張誓約',
-        foot: '自訂角色能改名字、立繪、分配屬性，特殊特質和普通特質都從特質一覽選。示意圖的「身分特質、專屬特質」照企劃文件改叫普通特質、特殊特質；示意圖的初始裝備改成初始物資整理。'
+        foot: '自訂角色能改名字、立繪、分配屬性，特殊特質和普通特質都從特質一覽選。示意圖的「身分特質、專屬特質」照企劃文件改叫普通特質、特殊特質；示意圖的初始裝備改成初始物資配置。'
       };
     }
     if (!('iActNext' in v)) {
@@ -3556,7 +3557,7 @@ class FlowComponent extends DCLogic {
       Object.assign(v, {
         pkOpen: true, pkClose: () => this.put({ pk: null }), pkMaxH: 700,
         pkTitle: isSp ? '選特殊特質' : '選普通特質（第 ' + (g.slot + 1) + ' 個）', pkTitleC: isSp ? '#76599A' : '#2A2420',
-        pkNote: isSp ? '從特質一覽選（都還是提案）。特殊特質決定開局帶哪一張誓約。' : '從特質一覽選，兩個不能一樣。快手、挑夫會在初始物資整理多出格子。',
+        pkNote: isSp ? '從特質一覽選（都還是提案）。特殊特質決定開局帶哪一張誓約。' : '從特質一覽選，兩個不能一樣。快手、挑夫會在初始物資配置多出格子。',
         pkOpts: list.map((x) => {
           const on = curName === x.name; const taken = other === x.name;
           return {
@@ -3679,8 +3680,8 @@ class FlowComponent extends DCLogic {
         Object.assign(v, {
           showPanel: true, panelSeat: 'P' + (i + 1), panelColor: D.seatColors[i], panelName: s.ch ? s.ch.name : '還沒選角色', panelAria: '角色面板：P' + (i + 1),
           panelBtns: [
-            btn('角色資訊', '換角色（預設或自訂）、看屬性和特質；換了角色，初始物資要重新整理', () => this.panelInfo(), lock),
-            btn('初始物資整理', !s.ch ? '先在角色資訊選角色' : (s.kit ? '照上次整理好的樣子打開，改完按「完成」' : '還沒整理：選憶痕、挑起始物資、貼誓約'), () => this.panelItems(), lock || !s.ch)
+            btn('角色資訊', '換角色（預設或自訂）、看屬性和特質；換了角色，初始物資要重新配置', () => this.panelInfo(), lock),
+            btn('初始物資配置', !s.ch ? '先在角色資訊選角色' : (s.kit ? '照上次配置好的樣子打開，改完按「完成」' : '還沒配置：選憶痕、挑起始物資、貼誓約'), () => this.panelItems(), lock || !s.ch)
           ],
           panelLock: lock, panelLockText: '你已經準備了：已準備的玩家不能調整角色、特質、憶痕、裝備。要改就先按「取消準備」。',
           panelNote: '角色選好之後點卡片才會出現這兩個選項；新角色點卡片會直接進角色資訊。定型文和表情在最下面那一排。',
@@ -3720,7 +3721,7 @@ class FlowComponent extends DCLogic {
           { t: '背包：' + (kit.bag.length ? kit.bag.join('、') : '沒有') },
           { t: kit.oath ? '誓約：貼在' + kit.oath + '（' + kit.grade + '）' : '誓約：沒有能貼的物資，留在誓約那排' }
         ] : [],
-        ldKitNote: '配法：照「自動整理」的挑法，從最好的 5 組裡隨機選一組，每次不一樣（5 組是舉例）。',
+        ldKitNote: '配法：照「自動配置」的挑法，從最好的 5 組裡隨機選一組，每次不一樣（5 組是舉例）。',
         ldHasEnemy: true, ldEnemyTop: kit ? 12 : 22,
         ldEnemy1: '角色 ' + n + ' 個：角色越多，敵人越強',
         ldEnemy2: '敵人體力 ×' + this.fmt(E.hp) + '、護甲 ×' + this.fmt(E.arm) + '、抗性 +' + E.res + '%（人數）',
@@ -3767,8 +3768,8 @@ class FlowComponent extends DCLogic {
     }
     itemsApp.use(new SeatItems());
   };
-  // 第 104 題 B、第 109 題 A：隨機旅途的初始物資由程式照「自動整理」的挑法配，從最好的 5 組裡隨機選一組（5 組是舉例）。
-  // An empty 無名憶痕 with the character's 快手／挑夫 cells; the 初始物資整理 page's autoPlan(st, { top: 5 }) picks and places.
+  // 第 104 題 B、第 109 題 A：隨機旅途的初始物資由程式照「自動配置」的挑法配，從最好的 5 組裡隨機選一組（5 組是舉例）。
+  // An empty 無名憶痕 with the character's 快手／挑夫 cells; the 初始物資配置 page's autoPlan(st, { top: 5 }) picks and places.
   flow.makeAutoKit = function (ch, rand) {
     class AutoItems extends ItemsComponent {
       who() { return (ch.kind === 'preset' && ch.items) || 'custom'; }

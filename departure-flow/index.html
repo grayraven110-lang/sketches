@@ -560,7 +560,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 <div style="height:82px;flex-shrink:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 12px;background:#2A2420">
 <sc-if value="{{iActNext}}"><button type="button" aria-disabled="{{iNextDis}}" onClick="{{infoNext}}" style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background-color:{{iNextBg}};color:{{iNextC}};font:inherit;font-size:16px;font-weight:700;cursor:pointer">下一步：初始物資整理</button><sc-if value="{{iHasWhy}}"><span style="font-size:11px;color:#D9CDB8">{{iWhy}}</span></sc-if></sc-if>
-<sc-if value="{{iActBuy}}"><button type="button" onClick="{{unlockChar}}" style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;background-color:#76599A;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">解鎖角色<img src="{{img.frag}}" alt="記憶碎片" width="24" height="24" style="display:block"><span style="font-family:Cinzel,serif">×{{iCost}}</span></button><span style="font-size:11px;color:#D9CDB8">花記憶碎片解鎖（碎片數是舉例）</span></sc-if>
+<sc-if value="{{iActBuy}}"><button type="button" onClick="{{unlockChar}}" style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;background-color:#76599A;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">解鎖角色<img src="{{img.frag}}" alt="記憶碎片" width="24" height="24" style="display:block"><span style="font-family:Cinzel,serif">×{{iCost}}</span></button><span style="font-size:11px;color:#D9CDB8">要不要解鎖還沒定，碎片數是舉例</span></sc-if>
 <sc-if value="{{iActNo}}"><button type="button" aria-disabled="true" onClick="{{iNoWhy}}" style="width:100%;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed #8C7F6E;background:transparent;border-radius:10px;color:#B9AC98;font:inherit;cursor:pointer"><span style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700">解鎖角色<img src="{{img.frag}}" alt="記憶碎片" width="20" height="20" style="display:block;filter:grayscale(1);opacity:.5"><span style="font-family:Cinzel,serif">×{{iCost}}</span></span><span style="font-size:11px;color:#A89A86">{{iNoText}}</span></button></sc-if>
 </div>
 </div>
@@ -3249,7 +3249,7 @@ class FlowComponent extends DCLogic {
     });
     let fc = { color: '#7A4510', title: '點一張故事卡', hasKind: false, kind: '', kindBd: '#CBBFAE', kindC: '#5E544B', hasTags: false, tags: [],
       text: '故事卡就是支線：夾進書頁的故事卡，會在這次旅途中以支線的形式出現。也可以一張都不夾。',
-      foot: '插槽 5 個照示意圖畫，可以一張都不夾。故事卡的名字、圖、內容和推薦特質是舉例。' };
+      foot: '插槽 5 個、可以一張都不夾是照示意圖畫的，插槽數和能不能不帶還沒定。故事卡的名字、圖、內容和推薦特質是舉例。' };
     if (cd.focus >= 0) {
       const c = D.cards[cd.focus];
       if (c.locked) fc = Object.assign({}, fc, { color: '#76599A', title: '未解鎖的故事卡', text: '解鎖條件：' + c.hint, foot: '解鎖條件是示意圖的例子。' });
@@ -3269,7 +3269,7 @@ class FlowComponent extends DCLogic {
       cardsBack: () => this.setupBack(), cardsGo: () => this.setupFinish(),
       cardsGoLabel: edit ? '完成' : (coop ? '建立房間' : '進書房'),
       cardsEdit: edit && coop, cardsEditNote: this.editNote(),
-      skipNote: added.length ? '' : '不夾故事卡也可以直接' + (edit ? '完成' : (coop ? '建立房間' : '進書房'))
+      skipNote: added.length ? '' : '不夾故事卡也可以直接' + (edit ? '完成' : (coop ? '建立房間' : '進書房')) + '（照示意圖，還沒定）'
     };
   }
 

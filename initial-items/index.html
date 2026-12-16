@@ -49,7 +49,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"></div></div>
-<p class="note">背包定案用方案 D：清單上面那排的右邊是背包圖示，點數放在圖示旁邊；C、B、A 留著對照。第一次進來從 0 開始：空的無名憶痕、什麼都沒挑；整理好（按過「完成」）的角色再進來，會照上次的樣子打開（要在<a href="../departure-flow/">出發流程那份草圖</a>的書房才看得到）。誓約那一排右邊的「預設」可以把現在的憶痕存起來、之後直接讀取：帳號共用，換角色、換特質也讀得到；免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的，第 1 格是舉例）；條件不合就整組讀不了，會列出缺少什麼。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自己貼上去，要拖到憶痕裡帶對應標籤的物資上，或按下面的「自動排版」。下面那排的「自動排版」用剩下的點數挑最好、最適合這個角色的物資擺進憶痕，誓約貼在品級最高、能貼的那件上；已經擺的物資和背包不會動（挑法和擺法還沒定，草圖先這樣做）。誓約沒貼或點數沒用完，按「完成」會提醒一次，照樣可以完成。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
+<p class="note">背包定案用方案 D：清單上面那排的右邊是背包圖示，點數放在圖示旁邊；C、B、A 留著對照。第一次進來從 0 開始：空的無名憶痕、什麼都沒挑；整理好（按過「完成」）的角色再進來，會照上次的樣子打開（要在<a href="../departure-flow/">出發流程那份草圖</a>的書房才看得到）。誓約那一排右邊的「預設」可以把現在的憶痕存起來、之後直接讀取：帳號共用，換角色、換特質也讀得到；免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的，第 1 格是舉例）；條件不合就整組讀不了，會列出缺少什麼。物資拖進憶痕或背包，拖回清單就是不帶；背包裡的物資拖出背包或按右鍵也是不帶。免費物資一次只能帶一件；誓約不會自己貼上去，要拖到憶痕裡帶對應標籤的物資上，或按下面的「自動排版」。下面那排的「自動排版」用剩下的點數挑最好、最適合這個角色的物資擺進憶痕，誓約貼在品級最高、能貼的那件上；已經擺的物資和背包不會動。誓約沒貼或點數沒用完，按「完成」會提醒一次，照樣可以完成。點一下憶痕裡的物資會選取它、顯示說明，再點它的一格就以那格為中心轉 90 度。空著的 ◆、快手和挑夫多的格子可以拖；右上角可以換憶痕，換了會清空憶痕。點數、形狀、數值和名字都是舉例。</p>
 </div>
 <template id="tpl">
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420;user-select:none;-webkit-user-select:none" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerLeave="{{onLeave}}" onPointerCancel="{{onLeave}}">
@@ -795,13 +795,14 @@ class Component extends DCLogic {
   used(inst) { const IT = this.db().items; return inst.reduce((s, x) => s + IT[x.id].cost, 0); }
 
   // ---- 12/16 「自動排版」：憶痕裡還什麼都沒擺時，按一下就把盡可能好、適合的物資放進憶痕，誓約也貼好 ----
-  // The sketch's way of doing it (not decided yet; the rules page lists it as the sketch's reading):
+  // How it picks and places (第 106～108 題 A, 2026-12-16):
   // choosing, compared in this order: the oath can stick, on the highest grade it can get; the most points used;
   // the most items with the oath's tag (the special trait's tag); the most 加成點 met; the highest grades in total;
   // a free item when one is allowed; dearer items before several cheap ones.
   // placing: biggest first; ◆ under items that use them; 加成點 met; tight, toward the top left.
   // Items already in the 憶痕 stay where they are and the bag stays as it is: it only adds, with the points and cells left.
   // ◆ and the cells 快手 / 挑夫 add stay where they are. The oath goes on the highest-grade item it can stick to.
+  // autoPlan(st, { top: 5 }) keeps the best 5 sets and picks one of them at random: the 隨機旅途 kit (第 109 題 A).
   spLikes(k, gid) {
     const sp = this.db().grids[gid].sp || '';
     const has = (t) => (it) => it.tags.indexOf(t) >= 0;
@@ -811,7 +812,7 @@ class Component extends DCLogic {
     return () => !!sp;
   }
 
-  autoPlan(st) {
+  autoPlan(st, opt) {
     const D = this.db(); const IT = D.items; const c = D.c; const tag = c.oath.tag;
     const mem = this.mem(st); const K = this.kinds(st);
     const likes = { 2: this.spLikes(2, st.gid), 3: this.spLikes(3, st.gid) };
@@ -930,18 +931,24 @@ class Component extends DCLogic {
       }
       return beam[0];
     };
-    let best = null; let tried = 0;
+    // keep the best `top` sets (1 for the button); with more, one of them is picked at random
+    const top = Math.max(1, (opt && opt.top) || 1); const rand = (opt && opt.rand) || Math.random;
+    const keep = []; let tried = 0;
     for (let i = 0; i < ranked.length; i += 1) {
       const R = ranked[i];
-      if (best && cmp(R.k.head.concat([R.k.ub], R.k.tail), best.key.slice(0, 5 + R.k.tail.length)) < 0) break;
+      const bar = keep.length >= top ? keep[top - 1].key : null;
+      if (bar && cmp(R.k.head.concat([R.k.ub], R.k.tail), bar.slice(0, 5 + R.k.tail.length)) < 0) break;
       if (tried >= 80) break;
       tried += 1;
       const lay = place(R.ids, R.k.ub);
       if (!lay) continue;
       const key = R.k.head.concat([lay.s[0]], R.k.tail, [lay.s[1], lay.s[2], lay.s[3]]);
-      if (!best || cmp(key, best.key) > 0) best = { ids: R.ids, lay: lay, key: key };
+      keep.push({ ids: R.ids, lay: lay, key: key });
+      keep.sort((a, b) => cmp(b.key, a.key));
+      if (keep.length > top) keep.length = top;
     }
-    if (!best) best = { ids: [], lay: { items: base }, key: [] };
+    const choice = keep.length > 1 ? Math.min(keep.length - 1, Math.floor(rand() * keep.length)) : 0;
+    const best = keep.length ? keep[choice] : { ids: [], lay: { items: base }, key: [] };
     // the oath: on the highest-grade item it can stick to (the one it is on stays if nothing is higher)
     const now = st.oathOn ? st.inst.find((x) => x.uid === st.oathOn) : null;
     let n = st.n; const added = [];
@@ -950,7 +957,7 @@ class Component extends DCLogic {
     const hosts = inst.filter((x) => x.where === 'board' && IT[x.id].tags.indexOf(tag) >= 0);
     let host = now;
     hosts.forEach((x) => { if (!host || IT[x.id].g > IT[host.id].g) host = x; });
-    return { inst: inst, n: n, oathOn: host ? host.uid : null, added: added, pts: added.reduce((s, id) => s + IT[id].cost, 0), left: left, moved: !!(now && host && host.uid !== now.uid), tried: tried };
+    return { inst: inst, n: n, oathOn: host ? host.uid : null, added: added, pts: added.reduce((s, id) => s + IT[id].cost, 0), left: left, moved: !!(now && host && host.uid !== now.uid), tried: tried, choice: choice, of: keep.length, sets: keep.map((K) => K.ids.slice()) };
   }
 
   autoArrange() {

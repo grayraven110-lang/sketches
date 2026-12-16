@@ -54,7 +54,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"><div class="host" id="flow"></div><div class="host" id="items" hidden></div></div></div>
-<p class="note">出發的整個流程：從大廳（標題畫面）畫到讀取畫面。大廳的「繼續旅途」打開存檔列表：個人書頁和共寫篇章的存檔欄位分開，各 3 格（格數是舉例），共寫篇章的存檔只在房主那邊；欄位滿了還要開新的旅途，草圖先做成選一格覆蓋（還沒定）。「隨機旅途」抽劇本、故事卡和角色（預設角色和自訂角色都會抽到），按「出發」直接開始，初始物資由程式照「自動排版」的挑法配好：從最好的 5 組裡隨機選一組（5 組是舉例）。右上角的記憶碎片和下面一排的回憶、圖鑑、選項先放空頁；背包、紀錄是旅途中才能用。「新旅途」選個人書頁或共寫篇章，書房設定分三步：房間條件（只有共寫篇章）、劇本和難度、故事卡（故事卡就是支線）。大廳、劇本書架、故事卡、角色資訊照介面示意圖①～③的內容畫，樣子跟初始物資整理頁一樣；規則照現在的企劃文件。共寫篇章的書友都是假的示意，會自己加入、選角色、整理、準備。書房裡還沒選角色的位置，點卡片直接進角色資訊，選好再接初始物資整理；選好角色之後點卡片，才會出現角色資訊、初始物資整理兩個選項。初始物資整理就是<a href="../initial-items/">另一份草圖</a>的方案 D：第一次進來從 0 開始，整理好（按過「完成」）的角色再進來照上次的樣子；誓約那一排右邊的「預設」可以存、讀憶痕，帳號共用，免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的），條件不合會整組讀不了、列出缺少什麼；下面那排的「自動排版」按一下就挑好物資、擺進憶痕、貼好誓約。右上角的怪物圖示點開看角色數和敵人強度。劇本、故事卡、房間、存檔、角色的名字、數字和特質都是舉例。</p>
+<p class="note">出發的整個流程：從大廳（標題畫面）畫到讀取畫面。大廳的「繼續旅途」打開存檔列表：個人書頁和共寫篇章的存檔欄位分開，各 3 格（格數是舉例），共寫篇章的存檔只在房主那邊；欄位滿了還要開新的旅途，草圖先做成選一格覆蓋（還沒定）。「隨機旅途」抽劇本、故事卡和角色（預設角色和自訂角色都會抽到），按「出發」直接開始，初始物資由程式照「自動整理」的挑法配好：從最好的 5 組裡隨機選一組（5 組是舉例）。右上角的記憶碎片和下面一排的回憶、圖鑑、選項先放空頁；背包、紀錄是旅途中才能用。「新旅途」選個人書頁或共寫篇章，書房設定分三步：房間條件（只有共寫篇章）、劇本和難度、故事卡（故事卡就是支線）。大廳、劇本書架、故事卡、角色資訊照介面示意圖①～③的內容畫，樣子跟初始物資整理頁一樣；規則照現在的企劃文件。共寫篇章的書友都是假的示意，會自己加入、選角色、整理、準備。書房裡還沒選角色的位置，點卡片直接進角色資訊，選好再接初始物資整理；選好角色之後點卡片，才會出現角色資訊、初始物資整理兩個選項。初始物資整理就是<a href="../initial-items/">另一份草圖</a>的方案 D：第一次進來從 0 開始，整理好（按過「完成」）的角色再進來照上次的樣子；誓約那一排右邊的「預設」可以存、讀憶痕，帳號共用，免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的），條件不合會整組讀不了、列出缺少什麼；初始物資池那一排左邊的「自動整理」按一下就挑好物資、擺進憶痕、貼好誓約。右上角的怪物圖示點開看角色數和敵人強度。劇本、故事卡、房間、存檔、角色的名字、數字和特質都是舉例。</p>
 </div>
 <template id="tpl-flow">
 <div class="fl" style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420">
@@ -775,14 +775,14 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 <div style="position:absolute;left:0;top:{{listTop}}px;width:390px;height:{{listH}}px;box-sizing:border-box;background:{{listBg}};border-top:1px solid #CBBFAE">
 <sc-if value="{{showHdr}}" hint-placeholder-val="{{ true }}">
-<div style="height:28px;box-sizing:border-box;padding:7px 12px 0;display:flex;justify-content:space-between;font-size:12px">
-<span style="font-weight:700">初始物資池・照點數分</span>
+<div style="height:28px;box-sizing:border-box;padding:0 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px">
+<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="height:24px;padding:0 8px;flex-shrink:0;display:flex;align-items:center;gap:3px;border-radius:6px;border:1px solid #C98A2E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:12px;font-weight:700;cursor:pointer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B07A1E;flex-shrink:0"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動整理</button>
 <span style="color:#5E544B">拖回這裡＝不帶</span>
 </div>
 </sc-if>
 <sc-if value="{{layD}}" hint-placeholder-val="{{ false }}">
 <div style="height:52px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;font-size:12px">
-<span style="font-weight:700">初始物資池・照點數分</span>
+<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="height:44px;padding:0 12px;flex-shrink:0;display:flex;align-items:center;gap:5px;border-radius:10px;border:1px solid #C98A2E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:13px;font-weight:700;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B07A1E;flex-shrink:0"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動整理</button>
 <div style="margin-left:auto;display:flex;align-items:baseline;gap:3px;padding:5px 10px;border-radius:999px;background:{{ptsBg}};color:#FFFFFF;font-size:12px;flex-shrink:0">點數<b style="font-size:16px;margin-left:2px">{{left}}</b>／10</div>
 <button type="button" aria-label="{{bagIconAria}}" aria-expanded="{{bagIconExp}}" onClick="{{toggleBag}}" style="position:relative;width:44px;height:44px;flex-shrink:0;box-sizing:border-box;border-radius:10px;border:2px solid {{bagIconBd}};background:{{bagIconBg}};color:#2A2420;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer">
 <sc-if value="{{bagIconShut}}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"></path><path d="M9 6V5a3 3 0 0 1 6 0v1"></path><path d="M8 14h8v4H8z"></path></svg></sc-if>
@@ -792,9 +792,12 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div>
 </sc-if>
 <sc-if value="{{layB}}" hint-placeholder-val="{{ false }}">
-<div role="tablist" aria-label="物資" style="display:flex;height:44px;box-sizing:border-box;border-bottom:1px solid #CBBFAE">
-<button type="button" role="tab" aria-selected="{{tabPoolSel}}" onClick="{{tabPool}}" style="flex:1;height:44px;box-sizing:border-box;border:0;border-bottom:3px solid {{tpBd}};background:transparent;font:inherit;font-size:13px;font-weight:{{tpFw}};color:{{tpC}};cursor:pointer">初始物資池</button>
-<button type="button" role="tab" aria-selected="{{tabBagSel}}" onClick="{{tabBag}}" style="flex:1;height:44px;box-sizing:border-box;border:0;border-bottom:3px solid {{tbBd}};background:{{tbBg}};font:inherit;font-size:13px;font-weight:{{tbFw}};color:{{tbC}};cursor:pointer">背包・{{bagCount}} 件</button>
+<div style="display:flex;align-items:center;height:44px;box-sizing:border-box;border-bottom:1px solid #CBBFAE">
+<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="width:92px;height:34px;margin:0 4px 0 8px;padding:0;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:8px;border:1px solid #C98A2E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:12px;font-weight:700;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#B07A1E;flex-shrink:0"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動整理</button>
+<div role="tablist" aria-label="物資" style="flex:1;display:flex;height:43px">
+<button type="button" role="tab" aria-selected="{{tabPoolSel}}" onClick="{{tabPool}}" style="flex:1;height:43px;box-sizing:border-box;border:0;border-bottom:3px solid {{tpBd}};background:transparent;font:inherit;font-size:13px;font-weight:{{tpFw}};color:{{tpC}};cursor:pointer">初始物資池</button>
+<button type="button" role="tab" aria-selected="{{tabBagSel}}" onClick="{{tabBag}}" style="flex:1;height:43px;box-sizing:border-box;border:0;border-bottom:3px solid {{tbBd}};background:{{tbBg}};font:inherit;font-size:13px;font-weight:{{tbFw}};color:{{tbC}};cursor:pointer">背包・{{bagCount}} 件</button>
+</div>
 </div>
 </sc-if>
 <sc-if value="{{showPool}}" hint-placeholder-val="{{ true }}">
@@ -945,7 +948,6 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 <div style="position:absolute;left:0;top:772px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#2A2420">
 <button type="button" onClick="{{goBack}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">{{backLabel}}</button>
-<button type="button" aria-label="{{autoAria}}" onClick="{{autoGo}}" style="height:48px;padding:0 10px;flex-shrink:0;display:flex;align-items:center;gap:4px;border-radius:10px;border:1px solid #C98A2E;background:transparent;color:#F3D9A4;font:inherit;font-size:13px;font-weight:700;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L14 10"></path><path d="M15 3v3"></path><path d="M15 12v3"></path><path d="M10 7.5h-3"></path><path d="M23 7.5h-3"></path><path d="M18.5 4.5l-1.5 1.5"></path><path d="M13 10l-1.5 1.5"></path></svg>自動排版</button>
 <button type="button" onClick="{{ready}}" style="flex:1;height:48px;border-radius:10px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">完成</button>
 <button type="button" onClick="{{reset}}" style="height:48px;padding:0 12px;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;font-size:13px;cursor:pointer">重設</button>
 </div>
@@ -1432,7 +1434,7 @@ class ItemsComponent extends DCLogic {
 
   used(inst) { const IT = this.db().items; return inst.reduce((s, x) => s + IT[x.id].cost, 0); }
 
-  // ---- 12/16 「自動排版」：憶痕裡還什麼都沒擺時，按一下就把盡可能好、適合的物資放進憶痕，誓約也貼好 ----
+  // ---- 12/16 「自動整理」：憶痕裡還什麼都沒擺時，按一下就把盡可能好、適合的物資放進憶痕，誓約也貼好 ----
   // How it picks and places (第 106～108 題 A, 2026-12-16):
   // choosing, compared in this order: the oath can stick, on the highest grade it can get; the most points used;
   // the most items with the oath's tag (the special trait's tag); the most 加成點 met; the highest grades in total;
@@ -1614,8 +1616,8 @@ class ItemsComponent extends DCLogic {
     const lf = p.left - p.pts;
     if (lf > 0) parts.push('還剩 ' + lf + ' 點：剩下的物資點數不夠或放不下');
     let msg;
-    if (!p.added.length && p.oathOn === st.oathOn) msg = '自動排版：沒有能再補的了' + (host ? '，誓約也已經貼在' + nm(host.id) + '上' : '') + (lf > 0 ? '（還剩 ' + lf + ' 點，剩下的物資點數不夠或放不下）' : '（點數用完了）') + '；已經擺好的不會動';
-    else msg = '自動排版：' + parts.join('；');
+    if (!p.added.length && p.oathOn === st.oathOn) msg = '自動整理：沒有能再補的了' + (host ? '，誓約也已經貼在' + nm(host.id) + '上' : '') + (lf > 0 ? '（還剩 ' + lf + ' 點，剩下的物資點數不夠或放不下）' : '（點數用完了）') + '；已經擺好的不會動';
+    else msg = '自動整理：' + parts.join('；');
     this.put({ inst: p.inst, n: p.n, oathOn: p.oathOn, lock: null, detail: null, preAsk: null, preBad: null, warned: false, drag: null, msg: msg });
     this.later(6000);
   }
@@ -1786,7 +1788,7 @@ class ItemsComponent extends DCLogic {
     if (L === 'C' && p.y >= 506 && p.y < 574) return { type: 'bag' };
     if (L === 'D' && p.x >= 328 && p.y >= 506 && p.y < g.listTop + 52) return { type: 'bag' };
     if ((L === 'A' || L === 'D') && st.detail && st.detail.kind === 'bag' && p.y >= g.sheetTop && p.y < g.sheetTop + g.sheetH) return { type: 'bag' };
-    if (L === 'B' && p.y >= 512 && p.y < 556) return { type: p.x >= 195 ? 'bag' : 'list' };
+    if (L === 'B' && p.y >= 512 && p.y < 556) return { type: p.x >= 247 ? 'bag' : 'list' };
     if (L === 'B' && p.y >= 556 && p.y < 772) return { type: st.tab === 'bag' ? 'bag' : 'list' };
     if (p.y >= g.listTop && p.y < 772) return { type: 'list' };
     return { type: 'none' };
@@ -2319,9 +2321,9 @@ class ItemsComponent extends DCLogic {
       onUp: (e) => this.up(e),
       onLeave: () => this.leave(),
       sheetDown: () => { this._took = true; },
-      // 12/16: 「自動排版」
+      // 12/16: 「自動整理」
       autoGo: () => this.autoArrange(),
-      autoAria: '自動排版：用剩下的點數挑最好、最適合的物資擺進憶痕，誓約貼在品級最高、能貼的那件上；已經擺的物資和背包不會動',
+      autoAria: '自動整理：用剩下的點數挑最好、最適合的物資擺進憶痕，誓約貼在品級最高、能貼的那件上；已經擺的物資和背包不會動',
       goBack: () => this.back(), backLabel: this.cameFrom() === 'room' ? '回書房' : '角色資訊',
       backAria: this.cameFrom() === 'room' ? '回書房' : '回到角色資訊', crumb: this.cameFrom() === 'room' ? '書房 › 初始物資整理' : '角色資訊 › 初始物資整理',
       pickGrid: () => { const dt = this.cur().detail; this.put({ detail: (dt && dt.kind === 'grid') ? null : { kind: 'grid' }, msg: null, lock: null }); },
@@ -2674,7 +2676,7 @@ class FlowComponent extends DCLogic {
     return this.presetChar(who.indexOf('p:') === 0 ? who.slice(2) : 'erin');
   }
   toRandom() { const r = this.roll(); this.put({ rnd: r, tph: 'random' }); }
-  // 第 61、104 題 B：按「出發」直接開始，不進書房；初始物資由程式自動配（shell 的 makeAutoKit：照「自動排版」的挑法，從最好的 5 組裡隨機選一組，第 109 題 A）
+  // 第 61、104 題 B：按「出發」直接開始，不進書房；初始物資由程式自動配（shell 的 makeAutoKit：照「自動整理」的挑法，從最好的 5 組裡隨機選一組，第 109 題 A）
   rndGo(pick) {
     const st = this.cur(); const r = st.rnd; if (!r) return;
     if (!pick && !this.hasFree('solo')) { this.put({ dlg: { kind: 'ow', g: 'solo', then: 'random', sel: null } }); return; }
@@ -3718,7 +3720,7 @@ class FlowComponent extends DCLogic {
           { t: '背包：' + (kit.bag.length ? kit.bag.join('、') : '沒有') },
           { t: kit.oath ? '誓約：貼在' + kit.oath + '（' + kit.grade + '）' : '誓約：沒有能貼的物資，留在誓約那排' }
         ] : [],
-        ldKitNote: '配法：照「自動排版」的挑法，從最好的 5 組裡隨機選一組，每次不一樣（5 組是舉例）。',
+        ldKitNote: '配法：照「自動整理」的挑法，從最好的 5 組裡隨機選一組，每次不一樣（5 組是舉例）。',
         ldHasEnemy: true, ldEnemyTop: kit ? 12 : 22,
         ldEnemy1: '角色 ' + n + ' 個：角色越多，敵人越強',
         ldEnemy2: '敵人體力 ×' + this.fmt(E.hp) + '、護甲 ×' + this.fmt(E.arm) + '、抗性 +' + E.res + '%（人數）',
@@ -3765,7 +3767,7 @@ class FlowComponent extends DCLogic {
     }
     itemsApp.use(new SeatItems());
   };
-  // 第 104 題 B、第 109 題 A：隨機旅途的初始物資由程式照「自動排版」的挑法配，從最好的 5 組裡隨機選一組（5 組是舉例）。
+  // 第 104 題 B、第 109 題 A：隨機旅途的初始物資由程式照「自動整理」的挑法配，從最好的 5 組裡隨機選一組（5 組是舉例）。
   // An empty 無名憶痕 with the character's 快手／挑夫 cells; the 初始物資整理 page's autoPlan(st, { top: 5 }) picks and places.
   flow.makeAutoKit = function (ch, rand) {
     class AutoItems extends ItemsComponent {

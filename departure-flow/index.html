@@ -67,7 +67,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <h1 style="margin:-36px 0 0;font-family:'Noto Serif TC',serif;font-size:30px;font-weight:900;letter-spacing:8px;color:#2A2420;text-shadow:0 0 6px #EFE7D8,0 0 14px #EFE7D8">（遊戲名稱）</h1>
 <p style="margin:6px 0 0;font-family:Cinzel,serif;font-size:12px;letter-spacing:4px;color:#7A4510">WORKING TITLE</p>
 <p style="margin:8px 0 0;font-size:11px;color:#8C7F6E">大廳（標題畫面）：名稱和背景都還沒定</p>
-<div style="margin-top:auto;margin-bottom:16px;width:310px;display:flex;flex-direction:column;gap:10px">
+<div style="margin-top:auto;margin-bottom:44px;width:310px;display:flex;flex-direction:column;gap:10px">
 <sc-if value="{{hasSave}}">
 <button type="button" aria-label="{{saveAria}}" onClick="{{continueTrip}}" style="display:flex;align-items:center;gap:10px;min-height:62px;box-sizing:border-box;padding:6px 10px 6px 8px;border:1px solid #CBBFAE;border-radius:12px;background:#FFFDF8;color:#2A2420;font:inherit;text-align:left;cursor:pointer">
 <span style="width:46px;height:46px;flex-shrink:0;box-sizing:border-box;border-radius:8px;border:1px solid #D9CFBF;overflow:hidden;background:#F7F1E6"><img src="{{saveImg}}" alt="" width="46" height="46" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></span>
@@ -129,11 +129,6 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div>
 </sc-if>
 </div>
-<nav aria-label="主選單" style="height:68px;flex-shrink:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #D9CFBF;background:#FFFDF8">
-<sc-for list="{{nav}}" as="n">
-<button type="button" aria-label="{{n.aria}}" aria-disabled="{{n.dis}}" onClick="{{n.click}}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;border:0;background:transparent;color:{{n.c}};font:inherit;font-size:11px;cursor:pointer"><img src="{{n.img}}" alt="" width="30" height="30" style="display:block;filter:{{n.filter}}">{{n.label}}</button>
-</sc-for>
-</nav>
 </div>
 </sc-if>
 
@@ -193,7 +188,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <span aria-hidden="true" style="width:84px;height:84px;box-sizing:border-box;border-radius:20px;border:1px dashed #B9AC98;background:#F4EEE2;display:flex;align-items:center;justify-content:center"><img src="{{blankImg}}" alt="" width="52" height="52" style="display:block;opacity:.8"></span>
 <h2 style="margin:4px 0 0;font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;letter-spacing:2px">{{blankTitle}}</h2>
 <p style="margin:0;font-size:13px;line-height:1.7;color:#5E544B">{{blankText}}</p>
-<p style="margin:0;font-size:11px;line-height:1.6;color:#8C7F6E">大廳下面那排和記憶碎片都放進大廳；還沒做的先放空頁。</p>
+<p style="margin:0;font-size:11px;line-height:1.6;color:#8C7F6E">記憶碎片點了打開什麼還沒定，先放空頁。</p>
 <button type="button" onClick="{{blankBack}}" style="margin-top:8px;width:200px;height:46px;border:1px solid #8C7F6E;border-radius:10px;background:transparent;color:#2A2420;font:inherit;font-size:15px;font-weight:700;cursor:pointer">回到大廳</button>
 </div>
 </sc-if>
@@ -2666,7 +2661,7 @@ class FlowComponent extends DCLogic {
     this.go('loading', { mode: 'solo', role: 'host', host: 'me', cont: { g: g, k: k }, curSave: { g: g, k: k }, room: null, seats: null, players: [], ready: {}, load: 0, bubble: null, msg: '', toast: '' });
     this.tickLoad();
   }
-  // 第 63 題 B：大廳下面那排和記憶碎片都放，還沒做的放空頁（背包、紀錄照示意圖是旅途中才能用）
+  // 大廳右上角的記憶碎片點了先放空頁（大廳下面那排 12/17 拿掉了）
   openBlank(key) { this.go('blank', { blank: key }); }
   roll() {
     const st = this.cur(); const D = this.data();
@@ -3344,8 +3339,6 @@ class FlowComponent extends DCLogic {
 
   titleVals(st) {
     const D = this.data(); const IMG = this.img(); const L = this.latestSave(st); const cnt = this.saveCount(st);
-    const navOff = (label, img) => ({ label: label, img: img, dis: 'true', aria: label + '（旅途中才能用）', c: '#A89A86', filter: 'grayscale(1) opacity(.45)', click: () => this.flash(label + '：旅途中才能用') });
-    const navOn = (label, img, key) => ({ label: label, img: img, dis: 'false', aria: label, c: '#2A2420', filter: 'none', click: () => this.openBlank(key) });
     const v = {
       fragAria: '記憶碎片 ' + st.shards + '，點一下打開', shards: st.shards, openFrag: () => this.openBlank('frag'),
       hasSave: !!L, saveAria: L ? '繼續旅途：一共 ' + cnt + ' 個存檔，最近的是' + this.saveTitle(L.s) + '・' + L.s.who : '', saveImg: L ? IMG[L.s.img] : '',
@@ -3355,7 +3348,6 @@ class FlowComponent extends DCLogic {
       tModal: !!st.tph && !st.dlg, tRandom: st.tph === 'random', tQuit: st.tph === 'quit', tLabel: st.tph === 'quit' ? '旅途結束' : '隨機旅途',
       tClose: () => this.put({ tph: null }), rndGo: () => this.rndGo(), reroll: () => this.reroll(),
       quitText: st.quit ? st.quit.text : '', quitN: st.quit ? st.quit.n : 0, quitSlot: st.quit ? st.quit.slot : '',
-      nav: [navOff('背包', IMG.navBag), navOff('紀錄', IMG.navLog), navOn('回憶', IMG.frag, 'memory'), navOn('圖鑑', IMG.navCodex, 'codex'), navOn('選項', IMG.navOpt, 'options')],
       rnd: null
     };
     if (st.tph === 'random' && st.rnd) {
@@ -3611,7 +3603,7 @@ class FlowComponent extends DCLogic {
     };
     // header
     let ht = ''; let hs = ''; let hc = ''; let hcb = 'transparent'; let hb = null; let hbl = ''; let hba = '';
-    const blank = S === 'blank' ? ({ memory: ['回憶', 'frag', '局外成長（回憶）的頁面還沒做。'], codex: ['圖鑑', 'navCodex', '圖鑑的頁面還沒做。'], options: ['選項', 'navOpt', '設定（選項）的頁面還沒做。'], frag: ['記憶碎片', 'frag', '記憶碎片（局外資源，旅途結束時拿到）的頁面還沒做。'] }[st.blank] || ['（空頁）', 'frag', '']) : null;
+    const blank = S === 'blank' ? ({ frag: ['記憶碎片', 'frag', '記憶碎片（局外資源，旅途結束時拿到）的頁面還沒做。'] }[st.blank] || ['（空頁）', 'frag', '']) : null;
     if (S === 'mode') { ht = '選擇模式'; hs = '新旅途'; hb = () => this.go('title'); hbl = '大廳'; hba = '回到大廳'; }
     if (S === 'saves') { ht = '繼續旅途'; hs = '選一個存檔'; hb = () => this.go('title'); hbl = '大廳'; hba = '回到大廳'; }
     if (S === 'blank') { ht = blank[0]; hs = '還沒做'; hb = () => this.go('title'); hbl = '大廳'; hba = '回到大廳'; }

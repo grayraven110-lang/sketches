@@ -190,13 +190,13 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <span style="font-size:12px;color:#5E544B">{{r.sub}}</span>
 </span>
 <span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
-<span style="font-size:13px;font-weight:700">{{r.n}}／4</span>
+<span style="font-size:13px;font-weight:700;color:{{r.nC}}">{{r.n}}／{{r.cap}}</span>
 <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:{{r.stBg}};color:{{r.stC}};white-space:nowrap">{{r.st}}</span>
 </span>
 </button>
 </sc-for>
 <sc-if value="{{noRooms}}"><p style="margin:24px 0 0;text-align:center;font-size:13px;color:#5E544B">沒有符合篩選的隊伍</p></sc-if>
-<p style="margin:4px 0 0;font-size:11px;line-height:1.6;color:#5E544B">房間都是假的示意。點等待中的隊伍就加入（自動坐進下一個空位）；冒險中的隊伍加入後先觀戰。有鎖的是私人房，要輸入密碼。</p>
+<p style="margin:4px 0 0;font-size:11px;line-height:1.6;color:#5E544B">房間都是假的示意。人數是「現在／上限」。點等待中的隊伍就加入（自動坐進下一個空位）；冒險中的隊伍照房主的設定觀戰或加入。有鎖的是私人房，要輸入密碼。不公開的房間不會列在這裡，只能輸入代碼或被邀請（例：W3QY7P）。</p>
 </div>
 <div style="position:absolute;left:0;top:720px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;background:#2A2420">
 <button type="button" onClick="{{createRoom}}" style="flex:1;height:50px;border-radius:12px;border:0;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">建立隊伍（成為房主）</button>
@@ -209,18 +209,48 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <div class="scr" style="position:absolute;left:0;top:0;width:390px;height:720px;overflow-y:auto;box-sizing:border-box;padding:16px 14px;display:flex;flex-direction:column;gap:14px">
 <p style="margin:0;font-size:12px;line-height:1.6;color:#5E544B">{{condIntro}}</p>
 <div style="display:flex;flex-direction:column;gap:8px">
-<h3 style="margin:0;font-size:13px;letter-spacing:2px;color:#2A2420">房間條件</h3>
+<h3 style="margin:0;font-size:13px;letter-spacing:2px;color:#2A2420">房間</h3>
 <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5E544B"><span style="width:64px;flex-shrink:0">房間名稱</span><input type="text" maxlength="12" value="{{roomName}}" onInput="{{nameInput}}" style="flex:1;min-width:0;height:42px;box-sizing:border-box;padding:0 10px;border-radius:3px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:14px"></label>
 <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5E544B"><span style="width:64px;flex-shrink:0">密碼</span><input type="text" maxlength="8" autocomplete="off" placeholder="選填：有密碼就是私人房" value="{{roomPass}}" onInput="{{passInput}}" style="flex:1;min-width:0;height:42px;box-sizing:border-box;padding:0 10px;border-radius:3px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:14px"></label>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#2A2420">不公開</b><span style="font-size:11px;color:#5E544B">書館不列出，只能輸入房間代碼或被邀請加入</span></span>
+<b aria-hidden="true" style="width:20px;flex-shrink:0;text-align:right;font-size:13px;color:{{hideSw.txtC}}">{{hideSw.txt}}</b>
+<button type="button" role="switch" aria-checked="{{hideSw.on}}" aria-label="不公開" onClick="{{hideSw.click}}" style="position:relative;width:52px;height:30px;flex-shrink:0;border-radius:999px;border:0;background:{{hideSw.bg}};cursor:pointer;padding:0"><span aria-hidden="true" style="position:absolute;top:3px;left:{{hideSw.knob}}px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.3)"></span></button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="margin:0;font-size:13px;letter-spacing:2px;color:#2A2420">人數和中途加入</h3>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#2A2420">人數上限</b><span style="font-size:11px;color:#5E544B">含房主。人少時有人操作多個角色</span></span>
+<button type="button" aria-label="人數上限少 1 人" onClick="{{capMinus}}" style="width:40px;height:40px;flex-shrink:0;border-radius:3px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:18px;cursor:pointer;padding:0">−</button>
+<b style="width:52px;flex-shrink:0;text-align:center;font-size:15px;color:#2A2420">{{cap}} 人</b>
+<button type="button" aria-label="人數上限多 1 人" onClick="{{capPlus}}" style="width:40px;height:40px;flex-shrink:0;border-radius:3px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:18px;cursor:pointer;padding:0">＋</button>
 </div>
 <div style="display:flex;align-items:center;gap:10px;min-height:44px">
-<span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#2A2420">個人掉落的選擇秒數</b><span style="font-size:11px;color:#5E544B">一人操作多個角色時，每個角色輪流各自倒數</span></span>
-<button type="button" aria-label="少 5 秒" onClick="{{secsMinus}}" style="width:40px;height:40px;border-radius:3px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:18px;cursor:pointer;padding:0">−</button>
-<b style="width:52px;text-align:center;font-size:15px;color:#2A2420">{{secs}} 秒</b>
-<button type="button" aria-label="多 5 秒" onClick="{{secsPlus}}" style="width:40px;height:40px;border-radius:3px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:18px;cursor:pointer;padding:0">＋</button>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#2A2420">開放中途加入</b><span style="font-size:11px;color:#5E544B">冒險中，房主可以把空的角色分給新進來的人</span></span>
+<b aria-hidden="true" style="width:20px;flex-shrink:0;text-align:right;font-size:13px;color:{{midSw.txtC}}">{{midSw.txt}}</b>
+<button type="button" role="switch" aria-checked="{{midSw.on}}" aria-label="開放中途加入" onClick="{{midSw.click}}" style="position:relative;width:52px;height:30px;flex-shrink:0;border-radius:999px;border:0;background:{{midSw.bg}};cursor:pointer;padding:0"><span aria-hidden="true" style="position:absolute;top:3px;left:{{midSw.knob}}px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.3)"></span></button>
 </div>
-<div style="display:flex;align-items:center;gap:10px;min-height:44px;opacity:0.6">
-<span style="flex:1;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#2A2420">其他細節設定</b><span style="font-size:11px;color:#5E544B">有哪些還沒定</span></span>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#2A2420">開放觀戰</b><span style="font-size:11px;color:#5E544B">冒險中，沒分到角色的人也能進來看</span></span>
+<b aria-hidden="true" style="width:20px;flex-shrink:0;text-align:right;font-size:13px;color:{{watchSw.txtC}}">{{watchSw.txt}}</b>
+<button type="button" role="switch" aria-checked="{{watchSw.on}}" aria-label="開放觀戰" onClick="{{watchSw.click}}" style="position:relative;width:52px;height:30px;flex-shrink:0;border-radius:999px;border:0;background:{{watchSw.bg}};cursor:pointer;padding:0"><span aria-hidden="true" style="position:absolute;top:3px;left:{{watchSw.knob}}px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.3)"></span></button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="margin:0;font-size:13px;letter-spacing:2px;color:#2A2420">倒數秒數</h3>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#2A2420">個人掉落的選擇秒數</b><span style="font-size:11px;color:#5E544B">一人操作多個角色時，每個角色輪流各自倒數</span></span>
+<button type="button" aria-label="個人掉落少 5 秒" onClick="{{secsMinus}}" style="width:40px;height:40px;flex-shrink:0;border-radius:3px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:18px;cursor:pointer;padding:0">−</button>
+<b style="width:52px;flex-shrink:0;text-align:center;font-size:15px;color:#2A2420">{{secs}} 秒</b>
+<button type="button" aria-label="個人掉落多 5 秒" onClick="{{secsPlus}}" style="width:40px;height:40px;flex-shrink:0;border-radius:3px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:18px;cursor:pointer;padding:0">＋</button>
+</div>
+<div style="display:flex;align-items:center;gap:10px;min-height:44px">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4"><b style="font-size:13px;color:#2A2420">投票和推派的秒數</b><span style="font-size:11px;color:#5E544B">故事選項的投票和一人檢定的推派共用</span></span>
+<button type="button" aria-label="投票和推派少 5 秒" onClick="{{voteMinus}}" style="width:40px;height:40px;flex-shrink:0;border-radius:3px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:18px;cursor:pointer;padding:0">−</button>
+<b style="width:52px;flex-shrink:0;text-align:center;font-size:15px;color:#2A2420">{{vote}} 秒</b>
+<button type="button" aria-label="投票和推派多 5 秒" onClick="{{votePlus}}" style="width:40px;height:40px;flex-shrink:0;border-radius:3px;border:1px solid #8C7F6E;background:#FFFFFF;color:#2A2420;font:inherit;font-size:18px;cursor:pointer;padding:0">＋</button>
+</div>
 </div>
 <sc-if value="{{condEdit}}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#9B2C2C">{{condEditNote}}</p></sc-if>
 <p style="margin:0;font-size:11px;line-height:1.6;color:#8C7F6E">支線就是故事卡，在故事卡那一步夾，這裡不另外設開關。</p>
@@ -2534,20 +2564,31 @@ class FlowComponent extends DCLogic {
       { check: '用在察覺與直覺：聽見牆後的呼吸聲、發現草叢裡的捕獸夾、看穿笑臉背後的謊言。傳說感知敏銳到極點的人，能聽見亡者的低語，預見明日的風暴。', mock: '提高理智點上限，每 3 點多 1 點理智。', cap: '感知也決定理智上限（怎麼算還沒定）。' },
       { check: '用在與人打交道：說服守門人放行、跟奸商殺價、讓憤怒的群眾冷靜下來。傳說魅力無雙的人，一句話就能讓敵軍倒戈，讓國王屈膝。', mock: '提高夥伴卡的數量上限，每 3 點多 1 張。' }
     ];
-    const names = { me: '你', a: '書友A', b: '書友B', c: '書友C', d: '書友D', e: '書友E', f: '書友F', g: '書友G', h: '書友H', j: '書友J', k: '書友K', m: '書友M', n: '書友N', q: '書友Q', r: '書友R', s: '書友S' };
+    const names = { me: '你', a: '書友A', b: '書友B', c: '書友C', d: '書友D', e: '書友E', f: '書友F', g: '書友G', h: '書友H', j: '書友J', k: '書友K', m: '書友M', n: '書友N', q: '書友Q', r: '書友R', s: '書友S', t: '書友T', u: '書友U', v: '書友V', w: '書友W', x: '書友X', y: '書友Y', z: '書友Z', p: '書友P' };
     const seatColors = ['#B4572E', '#2F6DB5', '#2E8B57', '#76599A'];
     // 房間代碼不用 0、O、1、I、L
+    // 12/17 房間條件：cap 人數上限（2～4 人，含房主）、watch 開放觀戰、mid 開放中途加入、hide 不公開（書館不列出，只能用代碼或邀請加入）、vote 投票和推派的秒數
     const rooms = [
-      { id: 'r1', name: '一起慢慢玩', script: 0, diff: 1, cards: [0, 2], state: 'wait', priv: false, code: 'K7P2QX', members: [{ who: 'c', ch: 'erin' }, { who: 'd', ch: 'sera' }] },
-      { id: 'r2', name: '新手歡迎', script: 1, diff: 0, cards: [4], state: 'wait', priv: false, code: 'M4TR8W', members: [{ who: 'c', ch: 'sera' }] },
-      { id: 'r3', name: '朋友限定', script: 0, diff: 2, cards: [], state: 'wait', priv: true, code: 'Q9ZX3N', members: [{ who: 'c', ch: 'erin' }, { who: 'd', ch: 'sera' }, { who: 'g', ch: 'erin' }] },
+      { id: 'r1', name: '一起慢慢玩', script: 0, diff: 1, cards: [0, 2], state: 'wait', priv: false, code: 'K7P2QX', cap: 4, members: [{ who: 'c', ch: 'erin' }, { who: 'd', ch: 'sera' }] },
+      { id: 'r2', name: '新手歡迎', script: 1, diff: 0, cards: [4], state: 'wait', priv: false, code: 'M4TR8W', cap: 3, members: [{ who: 'c', ch: 'sera' }] },
+      { id: 'r3', name: '朋友限定', script: 0, diff: 2, cards: [], state: 'wait', priv: true, code: 'Q9ZX3N', cap: 4, members: [{ who: 'c', ch: 'erin' }, { who: 'd', ch: 'sera' }, { who: 'g', ch: 'erin' }] },
+      // 人數到上限就滿了（這間上限 2 人）
+      { id: 'r7', name: '兩人行', script: 1, diff: 1, cards: [3], state: 'wait', priv: false, code: 'X2YH6P', cap: 2, members: [{ who: 't', ch: 'sera' }, { who: 'u', ch: 'grey' }] },
       // 冒險中的隊伍：party 是 4 個角色和操作的人。who 是 null 的角色，原本的人離開了，暫由房主操作，房主可以分給中途加入的人
-      { id: 'r4', name: '速攻', script: 1, diff: 1, cards: [1], state: 'live', priv: false, code: 'R5GH2V', chapter: '第三章', event: '燭火下的告解室', choices: ['推開告解室的門', '先在外面聽'],
+      { id: 'r4', name: '速攻', script: 1, diff: 1, cards: [1], state: 'live', priv: false, code: 'R5GH2V', cap: 4, watch: true, mid: true, vote: 15, chapter: '第三章', event: '燭火下的告解室', choices: ['推開告解室的門', '先在外面聽'],
         party: [{ who: 'h', ch: 'erin' }, { who: 'h', ch: 'sera' }, { who: 'j', ch: 'grey' }, { who: 'k', ch: 'erin' }] },
-      { id: 'r5', name: '週末團', script: 0, diff: 1, cards: [5, 6], state: 'live', priv: false, code: 'T6WJ9C', chapter: '第二章', event: '霧中的渡口', choices: ['搭渡船過河', '沿著河岸繞路'],
+      { id: 'r5', name: '週末團', script: 0, diff: 1, cards: [5, 6], state: 'live', priv: false, code: 'T6WJ9C', cap: 4, watch: true, mid: true, vote: 15, chapter: '第二章', event: '霧中的渡口', choices: ['搭渡船過河', '沿著河岸繞路'],
         party: [{ who: 'm', ch: 'sera' }, { who: 'n', ch: 'erin' }, { who: 'q', ch: 'grey' }, { who: null, ch: 'erin', left: 'r' }] },
+      // 不開放中途加入：只能觀戰，空的角色房主不分給觀戰的人
+      { id: 'r8', name: '看看就好', script: 1, diff: 0, cards: [], state: 'live', priv: false, code: 'Z7KC3M', cap: 4, watch: true, mid: false, vote: 20, chapter: '第一章', event: '修道院的鐘聲', choices: ['走向鐘樓', '先找院長'],
+        party: [{ who: 'v', ch: 'grey' }, { who: 'w', ch: 'sera' }, { who: 'w', ch: 'erin' }, { who: null, ch: 'erin', left: 'x' }] },
+      // 不開放觀戰：有空的角色才能進來，進來先等房主分角色
+      { id: 'r9', name: '專心攻略', script: 0, diff: 2, cards: [2], state: 'live', priv: false, code: 'P3NV8D', cap: 4, watch: false, mid: true, vote: 10, chapter: '第二章', event: '沼地的燈火', choices: ['跟著燈火走', '原地紮營'],
+        party: [{ who: 'y', ch: 'erin' }, { who: 'y', ch: 'grey' }, { who: null, ch: 'sera', left: 'p' }, { who: 'z', ch: 'erin' }] },
       // 劇本自己還沒解鎖的房間也能加入，跟著房主玩
-      { id: 'r6', name: '沉鐘探險', script: 2, diff: 1, cards: [], state: 'wait', priv: false, code: 'V8NB4K', members: [{ who: 's', ch: 'sera' }] }
+      { id: 'r6', name: '沉鐘探險', script: 2, diff: 1, cards: [], state: 'wait', priv: false, code: 'V8NB4K', cap: 4, members: [{ who: 's', ch: 'sera' }] },
+      // 不公開：書館不列出，只能輸入代碼或被邀請
+      { id: 'r10', name: '祕密基地', script: 0, diff: 1, cards: [], state: 'wait', priv: false, hide: true, code: 'W3QY7P', cap: 4, members: [{ who: 'g', ch: 'grey' }] }
     ];
     const phrases = ['設定改了，請確認', '我準備好了', '等我一下', '要出發囉', '你好', '謝謝'];
     const emoji = ['😀', '👍', '🙏', '⏳', '🎉', '❓'];
@@ -2568,6 +2609,7 @@ class FlowComponent extends DCLogic {
   sp(name) { return this.data().specials.find((x) => x.name === name) || null; }
   nt(name) { return this.data().normals.find((x) => x.name === name) || null; }
   name(p) { return this.data().names[p] || p; }
+  cap(r) { return r.cap || 4; }
   roomN(r) { if (r.members) return r.members.length; const ps = []; r.party.forEach((x) => { if (x.who && ps.indexOf(x.who) < 0) ps.push(x.who); }); return ps.length; }
   fmt(x) { return String(Math.round(x * 100) / 100); }
   openBooks() { const out = []; this.data().scripts.forEach((b, i) => { if (!b.locked) out.push(i); }); return out; }
@@ -2702,7 +2744,7 @@ class FlowComponent extends DCLogic {
 
   // ---- 書房設定：共寫篇章分房間條件、劇本和難度、故事卡三步，個人書頁沒有房間條件；建房後在書房按「書房設定」也照同樣的順序走 ----
   startSetup(mode, pick) {
-    const room = { script: 0, diff: 1, cards: [], name: '我的隊伍', pass: '', secs: 15, code: 'H3K9QD' };
+    const room = { script: 0, diff: 1, cards: [], name: '我的隊伍', pass: '', secs: 15, code: 'H3K9QD', cap: 4, mid: true, watch: true, hide: false, vote: 15 };
     this.go(mode === 'coop' ? 'cond' : 'setup', { mode: mode, role: 'host', host: 'me', draft: room, setupFrom: 'new', slotPick: pick || null, room: null, seats: null, players: [], ready: {}, msg: '', cardsDraft: null, watch: null });
   }
   editSetup() { const st = this.cur(); this.go(st.mode === 'coop' ? 'cond' : 'setup', { draft: Object.assign({}, st.room, { cards: st.room.cards.slice() }), setupFrom: 'room', cardsDraft: null }); }
@@ -2754,6 +2796,11 @@ class FlowComponent extends DCLogic {
     if (a.secs !== b.secs) out.push('個人掉落 ' + b.secs + ' 秒');
     if (a.name !== b.name) out.push('房間名稱');
     if (a.pass !== b.pass) out.push(b.pass ? '密碼' : '拿掉密碼');
+    if (a.hide !== b.hide) out.push(b.hide ? '不公開' : '公開');
+    if (a.cap !== b.cap) out.push('人數上限 ' + b.cap + ' 人');
+    if (a.mid !== b.mid) out.push(b.mid ? '開放中途加入' : '不開放中途加入');
+    if (a.watch !== b.watch) out.push(b.watch ? '開放觀戰' : '不開放觀戰');
+    if (a.vote !== b.vote) out.push('投票和推派 ' + b.vote + ' 秒');
     return out;
   }
   // the last step's button: 建立房間（共寫篇章）, 進書房（個人書頁）, or 完成 when changing the settings from the 書房
@@ -2805,12 +2852,18 @@ class FlowComponent extends DCLogic {
     const code = this.cur().lib.code;
     if (code.length < 6) { this.flash('房間代碼是 6 碼'); return; }
     const r = this.data().rooms.find((x) => x.code === code);
-    if (!r) { this.flash('找不到這個房間（草圖只有列表上的房間，例：K7P2QX）'); return; }
+    if (!r) { this.flash('找不到這個房間（草圖只有列表上的房間，和不公開的 W3QY7P）'); return; }
     this.tapRoom(r);
   }
+  // 12/17 冒險中的房間照房主的設定：中途加入、觀戰都關掉就進不去；不開放觀戰的房間，沒有空的角色也進不去
+  liveFree(r) { return r.mid !== false && r.party.some((x) => !x.who) && this.roomN(r) < this.cap(r); }
   tapRoom(r) {
-    if (r.state === 'live') { this.put({ dlg: { kind: 'spectate', room: r.id } }); return; }
-    if (this.roomN(r) >= 4) { this.flash('「' + r.name + '」人滿了（4／4）'); return; }
+    if (r.state === 'live') {
+      if (r.watch === false && r.mid === false) { this.flash('「' + r.name + '」不開放中途加入和觀戰'); return; }
+      if (r.watch === false && !this.liveFree(r)) { this.flash('「' + r.name + '」不開放觀戰，現在也沒有空的角色'); return; }
+      this.put({ dlg: { kind: 'spectate', room: r.id } }); return;
+    }
+    if (this.roomN(r) >= this.cap(r)) { this.flash('「' + r.name + '」人滿了（' + this.roomN(r) + '／' + this.cap(r) + '）'); return; }
     if (r.priv) { this.put({ dlg: { kind: 'pass', room: r.id, val: '' } }); return; }
     this.enterGuest(r);
   }
@@ -2830,22 +2883,22 @@ class FlowComponent extends DCLogic {
     const B = this.data().scripts[r.script];
     this.go('room', {
       mode: 'coop', role: 'guest', host: r.members[0].who, seats: seats, players: r.members.map((m) => m.who).concat(['me']), ready: ready, hostChanged: false, invited: [], watch: null,
-      room: { script: r.script, diff: r.diff, cards: r.cards.slice(), name: r.name, pass: r.priv ? '（有密碼）' : '', secs: 15, code: r.code },
+      room: { script: r.script, diff: r.diff, cards: r.cards.slice(), name: r.name, pass: r.priv ? '（有密碼）' : '', secs: 15, code: r.code, cap: this.cap(r), mid: true, watch: true, hide: !!r.hide, vote: 15 },
       msg: '你加入了「' + r.name + '」（自動坐進 P' + (me + 1) + '）' + (B.locked ? '：〈' + B.name + '〉你還沒解鎖，跟著房主玩' : ''), toast: ''
     });
     this.after(1000, () => this.say(r.members[0].who, '你好'));
   }
 
-  // ---- 12/17 冒險中加入、觀戰：共寫篇章一律可以中途加入。加入後先觀戰（看得到故事和戰鬥，不能投票、操作），
-  // 房主在事件之間（不在戰鬥播放中）把空的角色分給你；沒有空的角色就一直觀戰。 ----
+  // ---- 12/17 冒險中加入、觀戰：加入後先觀戰（看得到故事和戰鬥，不能投票、操作），房主在事件之間（不在戰鬥播放中）把空的角色分給你；
+  // 沒有空的角色就一直觀戰。房主在房間條件可以關掉中途加入（只能觀戰，角色不分給觀戰的人）或觀戰（有空的角色才能進來，進來先等房主分）。 ----
   enterWatch(r) {
     this.stopAll();
-    const free = r.party.findIndex((x) => !x.who);
+    const free = this.liveFree(r) ? r.party.findIndex((x) => !x.who) : -1;
     this.go('watch', {
       mode: 'coop', role: 'watch', host: r.party[0].who, seats: null, players: [], ready: {}, panel: null, info: null,
-      room: { script: r.script, diff: r.diff, cards: r.cards.slice(), name: r.name, pass: '', secs: 15, code: r.code },
+      room: { script: r.script, diff: r.diff, cards: r.cards.slice(), name: r.name, pass: '', secs: 15, code: r.code, cap: this.cap(r), mid: r.mid !== false, watch: r.watch !== false, hide: false, vote: r.vote || 15 },
       watch: { room: r.id, phase: 'event', mine: null, free: free },
-      msg: '你加入了「' + r.name + '」：先觀戰', toast: ''
+      msg: '你加入了「' + r.name + '」：' + (r.watch === false ? '等房主分角色' : (r.mid === false ? '這個房間只能觀戰' : '先觀戰')), toast: ''
     });
     // the sketch's timeline: this event, then a battle (being played: nothing can be handed out), then the next event, where the host hands out the free character
     this.after(2600, () => this.watchPhase('battle'));
@@ -2896,10 +2949,12 @@ class FlowComponent extends DCLogic {
   fakeJoin(p) {
     const st = this.cur(); if (!st.seats || st.scr === 'loading' || st.players.indexOf(p) >= 0) return;
     const i = st.seats.findIndex((s) => s === null);
+    if (st.room && st.players.length >= (st.room.cap || 4)) { this.flash(this.name(p) + '想加入，但人數已到上限（' + (st.room.cap || 4) + ' 人）'); return; }
     if (i < 0) { this.flash(this.name(p) + '想加入，但沒有空位了'); return; }
     const seats = st.seats.slice(); seats[i] = { who: p, ch: null, kit: null, extra: false };
     const ready = Object.assign({}, st.ready); ready[p] = false;
-    this.put({ seats: seats, players: st.players.concat([p]), ready: ready, msg: this.name(p) + ' 加入了（自動坐進 P' + (i + 1) + '）' });
+    const how = st.invited.indexOf(p) >= 0 ? '' : (st.room && st.room.hide ? '用房間代碼' : '');
+    this.put({ seats: seats, players: st.players.concat([p]), ready: ready, msg: this.name(p) + ' ' + how + '加入了（自動坐進 P' + (i + 1) + '）' });
     this.after(900, () => this.say(p, '你好'));
     this.fakeFill(p, 2600);
   }
@@ -3071,6 +3126,7 @@ class FlowComponent extends DCLogic {
     const st = this.cur();
     if (st.players.indexOf(p) >= 0) { this.flash(this.name(p) + '已經在書房裡了'); return; }
     if (st.invited.indexOf(p) >= 0) { this.flash('已經邀請過' + this.name(p) + '了'); return; }
+    if (st.players.length >= (st.room.cap || 4)) { this.flash('人數已到上限（' + (st.room.cap || 4) + ' 人）'); return; }
     if (!st.seats.some((s) => s === null)) { this.flash('沒有空位了'); return; }
     this.put({ invited: st.invited.concat([p]), dlg: null });
     this.flash('邀請了' + this.name(p) + '（被邀請的人不用輸入密碼）');
@@ -3297,7 +3353,7 @@ class FlowComponent extends DCLogic {
       const coop = st.mode === 'coop'; const host = st.host === 'me';
       if (st.role === 'watch') {
         const mine = st.watch.mine !== null;
-        v.dlgTitle = mine ? '離開冒險？' : '離開觀戰？';
+        v.dlgTitle = mine ? '離開冒險？' : (st.room.watch === false ? '不等了？' : '離開觀戰？');
         v.dlgLines = [this.line(mine ? '你操作的角色留在隊伍裡，由房主再分給別人（分之前暫由房主操作）。' : '回到書館。', true), this.line(mine ? '回到書館。進度存在房主那邊。' : '觀戰不佔你的存檔欄位。')];
       } else {
         v.dlgTitle = '離開書房？';
@@ -3312,7 +3368,10 @@ class FlowComponent extends DCLogic {
       if (s) v.dlgOpts.push(this.opt({ label: '收回這個位置', sub: '空出 P' + (i + 1) + '，這個位置不出戰', c: '#9B2C2C', bd: '#9B2C2C', click: () => this.dropSeat(i) }));
     } else if (g.kind === 'invite') {
       v.dlgTitle = '邀請好友';
-      v.dlgLines = [this.line('房間代碼 ' + st.room.code + '：在書館輸入代碼就能加入。', true), this.line('被主動邀請進來的人不用輸入密碼。Steam 好友邀請、分享連結、QR Code 原型不做。')];
+      const R = st.room;
+      v.dlgLines = [this.line('房間代碼 ' + R.code + '：在書館輸入代碼就能加入。' + (R.hide ? '這個房間不公開，書館不會列出來。' : ''), true),
+        this.line('人數上限 ' + (R.cap || 4) + ' 人（現在 ' + st.players.length + ' 人）・' + (R.mid === false ? '不開放' : '開放') + '中途加入・' + (R.watch === false ? '不開放' : '開放') + '觀戰'),
+        this.line('被主動邀請進來的人不用輸入密碼。Steam 好友邀請、分享連結、QR Code 原型不做。')];
       v.dlgOpts = D.friends.map((f) => {
         if (f.head) return this.head(f.head);
         const inRoom = st.players.indexOf(f.who) >= 0; const asked = st.invited.indexOf(f.who) >= 0;
@@ -3364,14 +3423,21 @@ class FlowComponent extends DCLogic {
         this.line('草圖沒畫讀取後的書房。')];
       v.dlgHasActs = true; v.dlgActs = [act('知道了', close, 'main')];
     } else if (g.kind === 'spectate') {
-      const r = D.rooms.find((x) => x.id === g.room); const B = D.scripts[r.script]; const free = r.party.some((x) => !x.who);
+      const r = D.rooms.find((x) => x.id === g.room); const B = D.scripts[r.script]; const open = r.party.some((x) => !x.who); const free = this.liveFree(r);
+      const noWatch = r.watch === false; const noMid = r.mid === false;
       v.dlgTitle = '加入冒險中的隊伍？';
-      v.dlgLines = [
-        this.line('「' + r.name + '」正在冒險：〈' + B.name + '〉' + r.chapter + '・' + this.roomN(r) + ' 人', true),
-        this.line('加入後先觀戰：看得到故事和戰鬥，不能投票、不能操作。房主在事件之間（不在戰鬥播放中）把角色分給你。'),
-        this.line(free ? '這一隊有 1 個角色原本的人離開了，現在暫由房主操作。' : '這一隊 4 個角色都有人操作：沒有空的角色，加入後會一直觀戰。', true, free ? '#1D6A72' : '#9B2C2C')
-      ];
-      v.dlgHasActs = true; v.dlgActs = [act('取消', close), act('加入觀戰', () => this.enterWatch(r), 'main')];
+      v.dlgLines = [this.line('「' + r.name + '」正在冒險：〈' + B.name + '〉' + r.chapter + '・' + this.roomN(r) + '／' + this.cap(r) + ' 人', true)];
+      if (noMid) {
+        v.dlgLines.push(this.line('這個房間不開放中途加入：只能觀戰，看得到故事和戰鬥，不能投票、不能操作。'));
+        v.dlgLines.push(this.line(open ? '有 1 個角色原本的人離開了，由房主操作，不會分給觀戰的人。' : '4 個角色都有人操作。', true, '#9B2C2C'));
+      } else if (noWatch) {
+        v.dlgLines.push(this.line('這個房間不開放觀戰：有空的角色才能進來。進來後先等房主在事件之間（不在戰鬥播放中）把角色分給你，等的時候看得到畫面，不能投票、不能操作。'));
+        v.dlgLines.push(this.line('這一隊有 1 個角色原本的人離開了，現在暫由房主操作。', true, '#1D6A72'));
+      } else {
+        v.dlgLines.push(this.line('加入後先觀戰：看得到故事和戰鬥，不能投票、不能操作。房主在事件之間（不在戰鬥播放中）把角色分給你。'));
+        v.dlgLines.push(this.line(free ? '這一隊有 1 個角色原本的人離開了，現在暫由房主操作。' : (open ? '有 1 個角色暫由房主操作，但人數已到上限，加入後會一直觀戰。' : '這一隊 4 個角色都有人操作：沒有空的角色，加入後會一直觀戰。'), true, free ? '#1D6A72' : '#9B2C2C'));
+      }
+      v.dlgHasActs = true; v.dlgActs = [act('取消', close), act(noWatch ? '加入' : '加入觀戰', () => this.enterWatch(r), 'main')];
     }
     return v;
   }
@@ -3444,12 +3510,26 @@ class FlowComponent extends DCLogic {
   editNote() { return '最後按「完成」時有改到設定，全員（含房主）的準備都會取消。'; }
 
   // 房間條件（只有共寫篇章；個人書頁跳過這一步）
+  sw(on, click) { return { on: on ? 'true' : 'false', bg: on ? '#1D6A72' : '#B9AD9C', knob: on ? 25 : 3, txt: on ? '開' : '關', txtC: on ? '#1D6A72' : '#8C7F6E', click: click }; }
+  capStep(k) {
+    const st = this.cur(); const d = st.draft; const min = st.setupFrom === 'room' ? Math.max(2, st.players.length) : 2;
+    const v = d.cap + k;
+    if (v > 4) { this.flash('最多 4 人'); return; }
+    if (v < min) { this.flash(min > 2 ? '書房裡現在有 ' + st.players.length + ' 人，上限不能比這少' : '最少 2 人'); return; }
+    this.setDraft({ cap: v });
+  }
   condVals(st) {
     const d = st.draft;
     return {
       roomName: d.name, nameInput: (e) => this.setDraft({ name: String((e && e.target && e.target.value) || '').slice(0, 12) }),
       roomPass: d.pass, passInput: (e) => this.setDraft({ pass: String((e && e.target && e.target.value) || '').slice(0, 8) }),
       secs: d.secs, secsMinus: () => this.setDraft({ secs: Math.max(5, d.secs - 5) }), secsPlus: () => this.setDraft({ secs: Math.min(60, d.secs + 5) }),
+      // 12/17 房間條件多的五項：人數上限 2～4 人（從書房改時不能少於書房裡現在的人數）、開放中途加入、開放觀戰、不公開、投票和推派的秒數（預設 15 秒，5～30 秒，每按一次加減 5 秒）
+      cap: d.cap, capMinus: () => this.capStep(-1), capPlus: () => this.capStep(1),
+      vote: d.vote, voteMinus: () => this.setDraft({ vote: Math.max(5, d.vote - 5) }), votePlus: () => this.setDraft({ vote: Math.min(30, d.vote + 5) }),
+      hideSw: this.sw(d.hide, () => this.setDraft({ hide: !d.hide })),
+      midSw: this.sw(d.mid, () => this.setDraft({ mid: !d.mid })),
+      watchSw: this.sw(d.watch, () => this.setDraft({ watch: !d.watch })),
       condEdit: st.setupFrom === 'room', condEditNote: this.editNote(),
       condIntro: st.setupFrom === 'room' ? '改完照順序按「下一步」，到故事卡按「完成」才會改；中途按返回回到書房就不改。' : '建立隊伍後先設定房間條件，接著選劇本和難度，再夾故事卡，然後建立房間。個人書頁沒有這一步。',
       condBack: () => this.setupBack(), condNext: () => this.condNext()
@@ -3626,24 +3706,27 @@ class FlowComponent extends DCLogic {
       };
     });
     const vote = (t) => ({ t: t, dis: mine === null ? 'true' : 'false', bd: mine === null ? '#D9CFBF' : '#1D6A72', bg: mine === null ? '#F4EEE2' : '#FFFFFF', c: mine === null ? '#A89A86' : '#2A2420',
-      click: () => this.flash(mine === null ? '觀戰中不能投票：房主把角色分給你之後才能投' : '草圖到這裡為止：投票在冒險畫面') });
+      click: () => this.flash(mine === null ? (r.watch === false ? '還沒分到角色不能投票：房主把角色分給你之後才能投' : '觀戰中不能投票：房主把角色分給你之後才能投') : '草圖到這裡為止：投票在冒險畫面') });
     let wsTitle; let wsText; let wsBg; let wsBd; let wsC;
     if (mine !== null) {
       const ch = this.presetChar(r.party[mine].ch);
       wsTitle = '你操作 P' + (mine + 1) + '・' + ch.name; wsBg = '#DCEBEC'; wsBd = '#1D6A72'; wsC = '#134A50';
       wsText = '從這個事件起可以投票、檢定，戰鬥前的整備也輪到你。角色和憶痕是接手原本的樣子，不能換角色。';
-    } else {
+    } else if (r.mid === false) {
       wsTitle = '你在觀戰'; wsBg = '#FFFDF8'; wsBd = '#C98A2E'; wsC = '#7A4510';
+      wsText = '這個房間不開放中途加入：只能觀戰。原本的人離開的角色由房主操作，不會分給觀戰的人。';
+    } else {
+      wsTitle = r.watch === false ? '等房主分角色' : '你在觀戰'; wsBg = '#FFFDF8'; wsBd = '#C98A2E'; wsC = '#7A4510';
       wsText = w.free >= 0
-        ? (battle ? '戰鬥播放中，房主不能分配角色；回到事件之間，房主才能把 P' + (w.free + 1) + ' 分給你。' : '房主會在事件之間（不在戰鬥播放中）把角色分給你。這一隊的 P' + (w.free + 1) + ' 原本的人離開了，現在暫由房主（' + hostName + '）操作。')
+        ? (battle ? '戰鬥播放中，房主不能分配角色；回到事件之間，房主才能把 P' + (w.free + 1) + ' 分給你。' : (r.watch === false ? '這個房間不開放觀戰：你是來接手空的角色的，等的時候看得到畫面。' : '') + '房主會在事件之間（不在戰鬥播放中）把角色分給你。這一隊的 P' + (w.free + 1) + ' 原本的人離開了，現在暫由房主（' + hostName + '）操作。')
         : '這一隊 4 個角色都有人操作：沒有空的角色就一直觀戰，等有人離開、房主把角色分給你。';
     }
     return {
       watchMsg: st.msg || '—', plates: plates,
       stKicker: battle ? '戰鬥' : '〈' + B.name + '〉' + r.chapter + '・事件', stTitle: battle ? '戰鬥播放中' : r.event,
-      stText: battle ? '觀戰的人也看得到戰鬥（演出和加速照一般的規則）。' : '（冒險畫面還沒畫：這裡是故事捲軸，觀戰的人看得到全部的內容。）',
+      stText: battle ? (r.watch === false ? '等分角色的人' : '觀戰的人') + '也看得到戰鬥（演出和加速照一般的規則）。' : '（冒險畫面還沒畫：這裡是故事捲軸，' + (r.watch === false ? '等分角色的人' : '觀戰的人') + '看得到全部的內容。）',
       stBattle: battle, stVote: !battle, votes: r.choices.map(vote),
-      voteNote: mine === null ? '觀戰中不能投票' : '投一票（倒數 20 秒）', voteC: mine === null ? '#8C7F6E' : '#1D6A72',
+      voteNote: mine === null ? (r.watch === false ? '分到角色後才能投票' : '觀戰中不能投票') : '投一票（倒數 ' + (r.vote || 15) + ' 秒）', voteC: mine === null ? '#8C7F6E' : '#1D6A72',
       wsTitle: wsTitle, wsText: wsText, wsBg: wsBg, wsBd: wsBd, wsC: wsC,
       watchChat: () => this.put({ dlg: { kind: 'chat' } }), watchLeave: () => this.put({ dlg: { kind: 'leave' } })
     };
@@ -3668,7 +3751,7 @@ class FlowComponent extends DCLogic {
     if (S === 'blank') { ht = blank[0]; hs = '還沒做'; hb = () => this.go('title'); hbl = '大廳'; hba = '回到大廳'; }
     if (S === 'lib') { ht = '書館'; hs = '線上大廳'; hc = '共寫篇章'; hcb = '#7A4510'; hb = () => this.go('mode'); hbl = '模式'; hba = '回到選模式'; }
     if (S === 'cond' || S === 'setup' || S === 'cards') { ht = '書房設定'; hs = this.stepLabel(st); hc = coop ? '共寫篇章' : '個人書頁'; hcb = coop ? '#7A4510' : '#1D6A72'; hb = () => this.setupBack(); hbl = '返回'; hba = this.backAria(st); }
-    if (S === 'watch') { const mine = st.watch.mine !== null; ht = mine ? '冒險中' : '觀戰中'; hs = st.room.name; hc = '共寫篇章'; hcb = '#7A4510'; }
+    if (S === 'watch') { const mine = st.watch.mine !== null; ht = mine ? '冒險中' : (st.room.watch === false ? '等房主分角色' : '觀戰中'); hs = st.room.name; hc = '共寫篇章'; hcb = '#7A4510'; }
     if (S === 'room') { ht = '書房'; hs = coop ? st.room.name : '隊伍大廳'; hc = coop ? '代碼 ' + st.room.code : '個人書頁'; hcb = coop ? '#7A4510' : '#1D6A72'; }
     if (S === 'info') { ht = '角色資訊'; hc = 'P' + (st.info.seat + 1) + '・你操作'; hcb = D.seatColors[st.info.seat]; hb = () => this.infoBack(); hbl = '書房'; hba = '回書房（沒按下一步就不換角色）'; }
     Object.assign(v, { hdrTitle: ht, hdrSub: hs, hdrChip: hc, hdrChipBg: hcb, hdrHasBack: !!hb, hdrBack: hb || (() => {}), hdrBackLabel: hbl, hdrBackAria: hba });
@@ -3691,7 +3774,8 @@ class FlowComponent extends DCLogic {
       const L = st.lib; const open = []; D.scripts.forEach((b, i) => { if (!b.hidden) open.push(i); });
       const chip = (label, on, click, aria) => ({ label: label, click: click, aria: aria, bd: on ? '#1D6A72' : '#8C7F6E', bg: on ? '#DCEBEC' : '#FFFDF8', c: '#2A2420' });
       const fBook = L.fScript ? open[L.fScript - 1] : null;
-      const list = D.rooms.filter((r) => (L.showPriv || !r.priv) && (L.showLive || r.state !== 'live') && (fBook === null || r.script === fBook) && (!L.fDiff || r.diff === L.fDiff - 1) && (!L.fSeat || this.roomN(r) < 4));
+      // 12/17 不公開的房間不列出來；人數算到各房間的上限
+      const list = D.rooms.filter((r) => !r.hide && (L.showPriv || !r.priv) && (L.showLive || r.state !== 'live') && (fBook === null || r.script === fBook) && (!L.fDiff || r.diff === L.fDiff - 1) && (!L.fSeat || this.roomN(r) < this.cap(r)));
       Object.assign(v, {
         libCode: L.code, codeInput: (e) => this.codeInput(e), codeJoin: () => this.codeJoin(),
         codeKey: (e) => { if (e && e.nativeEvent && e.nativeEvent.key === 'Enter') this.codeJoin(); },
@@ -3707,13 +3791,14 @@ class FlowComponent extends DCLogic {
         privOn: L.showPriv ? 'true' : 'false', privBox: L.showPriv ? '#1D6A72' : '#FFFDF8', privMark: L.showPriv ? '✓' : '',
         togglePriv: () => this.setLib({ showPriv: !L.showPriv }),
         rooms: list.map((r) => {
-          const n = this.roomN(r); const live = r.state === 'live'; const B = D.scripts[r.script];
+          const n = this.roomN(r); const cap = this.cap(r); const live = r.state === 'live'; const B = D.scripts[r.script]; const full = !live && n >= cap;
           const cardTxt = r.cards.length ? '故事卡 ' + r.cards.length + ' 張' : '沒夾故事卡';
+          const st = live ? (r.watch === false ? (r.mid === false ? '冒險中・不開放加入' : '冒險中・不開放觀戰') : (r.mid === false ? '冒險中・只能觀戰' : '冒險中・加入後先觀戰')) : (full ? '人滿了' : '等待中');
           return {
-            name: r.name, priv: r.priv, n: n, color: B.color,
+            name: r.name, priv: r.priv, n: n, cap: cap, color: B.color, nC: full ? '#9B2C2C' : '#2A2420',
             sub: B.name + (B.locked ? '（你沒解鎖，可跟著玩）' : '') + '・' + D.diffs[r.diff].name + '・' + cardTxt,
-            st: live ? '冒險中・加入後先觀戰' : '等待中', stBg: live ? '#F1DADA' : '#DCEBEC', stC: live ? '#9B2C2C' : '#1D6A72', bg: live ? '#F7F1E6' : '#FFFDF8',
-            aria: r.name + '，' + (r.priv ? '私人房，' : '') + B.name + (B.locked ? '（你還沒解鎖，可以跟著房主玩）' : '') + '，' + D.diffs[r.diff].name + '，' + cardTxt + '，' + n + ' 人，' + (live ? '冒險中，加入後先觀戰' : '等待中，點一下加入'),
+            st: st, stBg: live ? '#F1DADA' : (full ? '#E4D9C6' : '#DCEBEC'), stC: live ? '#9B2C2C' : (full ? '#5E544B' : '#1D6A72'), bg: live ? '#F7F1E6' : '#FFFDF8',
+            aria: r.name + '，' + (r.priv ? '私人房，' : '') + B.name + (B.locked ? '（你還沒解鎖，可以跟著房主玩）' : '') + '，' + D.diffs[r.diff].name + '，' + cardTxt + '，' + n + '／' + cap + ' 人，' + (live ? st.replace('・', '，') : (full ? '人滿了' : '等待中，點一下加入')),
             click: () => this.tapRoom(r)
           };
         }),

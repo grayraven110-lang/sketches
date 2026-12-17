@@ -965,23 +965,10 @@ class Component extends DCLogic {
 
   autoArrange() {
     if (this._block) return;
-    const st = this.cur(); const D = this.db(); const IT = D.items; const c = D.c;
+    const st = this.cur();
     const p = this.autoPlan(st);
-    const nm = (id) => IT[id].tname || IT[id].name;
-    const cnt = {}; const names = [];
-    p.added.forEach((id) => { if (!cnt[id]) names.push(id); cnt[id] = (cnt[id] || 0) + 1; });
-    names.sort((a, b) => (IT[b].cost - IT[a].cost) || (IT[b].g - IT[a].g));
-    const parts = [];
-    if (p.added.length) parts.push('擺進' + names.map((id) => nm(id) + (cnt[id] > 1 ? ' ×' + cnt[id] : '')).join('、') + (p.pts ? '（' + p.pts + ' 點）' : '（免費）'));
-    const host = p.oathOn ? p.inst.find((x) => x.uid === p.oathOn) : null;
-    if (host && p.oathOn !== st.oathOn) parts.push((p.moved ? '誓約換貼到' : '誓約貼在') + nm(host.id) + '上（' + D.G[IT[host.id].g] + '：' + this.fxNow(IT[host.id].g) + '）');
-    if (!host) parts.push(c.pool.concat(c.ex ? [c.ex] : []).some((id) => IT[id].tags.indexOf(c.oath.tag) >= 0) ? '帶「' + c.oath.tag + '」的物資點數不夠或放不下，誓約貼不上' : '池子裡沒有帶「' + c.oath.tag + '」的物資，誓約貼不上');
-    const lf = p.left - p.pts;
-    if (lf > 0) parts.push('還剩 ' + lf + ' 點：剩下的物資點數不夠或放不下');
-    let msg;
-    if (!p.added.length && p.oathOn === st.oathOn) msg = '自動配置：沒有能再補的了' + (host ? '，誓約也已經貼在' + nm(host.id) + '上' : '') + (lf > 0 ? '（還剩 ' + lf + ' 點，剩下的物資點數不夠或放不下）' : '（點數用完了）') + '；已經擺好的不會動';
-    else msg = '自動配置：' + parts.join('；');
-    this.put({ inst: p.inst, n: p.n, oathOn: p.oathOn, lock: null, detail: null, preAsk: null, preBad: null, warned: false, drag: null, msg: msg });
+    // 12/17: after pressing it the page only says 「配置完成」 (what went where shows on the board)
+    this.put({ inst: p.inst, n: p.n, oathOn: p.oathOn, lock: null, detail: null, preAsk: null, preBad: null, warned: false, drag: null, msg: '配置完成' });
     this.later(6000);
   }
 

@@ -54,7 +54,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div></div>
 </div>
 <div class="frame" id="frame"><div class="phone" id="phone"><div class="host" id="flow"></div><div class="host" id="items" hidden></div></div></div>
-<p class="note">出發的整個流程：從大廳（標題畫面）畫到讀取畫面。大廳的「繼續旅途」打開存檔列表：個人書頁和共寫篇章的存檔欄位分開，各 3 格（格數是舉例），共寫篇章的存檔只在房主那邊；欄位滿了還要開新的旅途，草圖先做成選一格覆蓋（還沒定）。「隨機旅途」抽劇本、故事卡和角色（預設角色和自訂角色都會抽到），按「出發」直接開始，初始物資由程式照「自動配置」的挑法配好：從最好的 5 組裡隨機選一組（5 組是舉例）。右上角的記憶碎片和下面一排的回憶、圖鑑、選項先放空頁；背包、紀錄是旅途中才能用。「新旅途」選個人書頁或共寫篇章，書房設定分三步：房間條件（只有共寫篇章）、劇本和難度、故事卡（故事卡就是支線）。大廳、劇本書架、故事卡、角色資訊照介面示意圖①～③的內容畫，樣子跟初始物資配置頁一樣；規則照現在的企劃文件。共寫篇章的書友都是假的示意，會自己加入、選角色、配置、準備。書房裡還沒選角色的位置，點卡片直接進角色資訊，選好再接初始物資配置；選好角色之後點卡片，才會出現角色資訊、初始物資配置兩個選項。初始物資配置就是<a href="../initial-items/">另一份草圖</a>的方案 D：第一次進來從 0 開始，配置好（按過「完成」）的角色再進來照上次的樣子；誓約那一排右邊的「預設」可以存、讀憶痕，帳號共用，免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的），條件不合會整組讀不了、列出缺少什麼；初始物資池那一排左邊的「自動配置」按一下就挑好物資、擺進憶痕、貼好誓約，旁邊是「重設」，最下面那排只有「完成」（回書房或角色資訊用左上角的返回）。右上角的怪物圖示點開看角色數和敵人強度。劇本、故事卡、房間、存檔、角色的名字、數字和特質都是舉例。</p>
+<p class="note">出發的整個流程：從大廳（標題畫面）畫到讀取畫面。大廳只有右上角的齒輪（選項，先放空頁）、「繼續旅途」和「新旅途」。「繼續旅途」打開存檔列表：個人書頁和共寫篇章是兩個分頁，各 5 格，共寫篇章的存檔只在房主那邊；欄位滿了還要開新的旅途，先選一格覆蓋，到書房按「啟程」才真的蓋掉。「新旅途」選個人書頁或共寫篇章，書房設定分三步：房間條件（只有共寫篇章）、劇本和難度、故事卡（故事卡就是支線）；第一步按返回回到大廳。「劇本和難度」那一步有「隨機旅途」：抽劇本和故事卡（0～3 張），難度用那一頁選的，跳過故事卡直接進書房（共寫篇章先建立房間），角色和初始物資照一般的方式選。難度也影響獎勵（困難多、簡單少，倍率還沒定）。書館列出等待中和冒險中的隊伍，劇本自己還沒解鎖的房間也能加入；冒險中的隊伍加入後先觀戰，房主在事件之間把空的角色分給你（「週末團」會分到 P4，「速攻」沒有空的角色，只能一直觀戰）。大廳、劇本書架、故事卡、角色資訊照介面示意圖①～③的內容畫，樣子跟初始物資配置頁一樣；規則照現在的企劃文件。預設角色一開始全部都能選。共寫篇章的書友都是假的示意，會自己加入、選角色、配置、準備。書房裡還沒選角色的位置，點卡片直接進角色資訊，選好再接初始物資配置；選好角色之後點卡片，才會出現角色資訊、初始物資配置兩個選項。初始物資配置就是<a href="../initial-items/">另一份草圖</a>的方案 D：第一次進來從 0 開始，配置好（按過「完成」）的角色再進來照上次的樣子；誓約那一排右邊的「預設」可以存、讀憶痕，帳號共用，免費帳號 1 格、VIP 帳號 10 格（預設裡面的切換是草圖用的），條件不合會整組讀不了、列出缺少什麼；初始物資池那一排左邊的「自動配置」按一下就挑好物資、擺進憶痕、貼好誓約，只顯示「配置完成」，旁邊是「重設」，最下面那排只有「完成」（回書房或角色資訊用左上角的返回）。右上角的怪物圖示點開看角色數和敵人強度。劇本、故事卡、房間、存檔、角色的名字、數字和特質都是舉例。</p>
 </div>
 <template id="tpl-flow">
 <div class="fl" style="position:relative;width:390px;height:844px;overflow:hidden;background:#EFE7D8;font-family:'Noto Sans TC',sans-serif;color:#2A2420">
@@ -62,7 +62,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <sc-if value="{{isTitle}}">
 <div data-k="title" style="position:absolute;left:0;top:0;width:390px;height:844px;box-sizing:border-box;background:#EFE7D8;color:#2A2420;display:flex;flex-direction:column;overflow:hidden">
 <div style="position:relative;flex-grow:1;min-height:0;display:flex;flex-direction:column;align-items:center">
-<button type="button" aria-label="{{fragAria}}" onClick="{{openFrag}}" style="position:absolute;top:10px;right:12px;z-index:2;display:flex;align-items:center;gap:3px;height:34px;box-sizing:border-box;padding:0 10px 0 6px;border:1px solid #CBBFAE;border-radius:17px;background:rgba(255,253,248,.94);color:#2A2420;font:inherit;cursor:pointer"><img src="{{img.frag}}" alt="" width="22" height="22" style="display:block"><span style="font-size:14px;font-weight:700">{{shards}}</span></button>
+<button type="button" aria-label="選項" onClick="{{openOptions}}" style="position:absolute;top:8px;right:10px;z-index:2;width:44px;height:44px;box-sizing:border-box;padding:0;border:1px solid #CBBFAE;border-radius:50%;background:rgba(255,253,248,.94);cursor:pointer;display:flex;align-items:center;justify-content:center"><img src="{{gearImg}}" alt="" width="28" height="28" style="display:block"></button>
 <div role="img" aria-label="主視覺：營火（佔位）" style="width:100%;height:280px;flex-shrink:0;background:url({{img.backdrop}}) center 40% / cover no-repeat;mask-image:linear-gradient(180deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent)"></div>
 <h1 style="margin:-36px 0 0;font-family:'Noto Serif TC',serif;font-size:30px;font-weight:900;letter-spacing:8px;color:#2A2420;text-shadow:0 0 6px #EFE7D8,0 0 14px #EFE7D8">（遊戲名稱）</h1>
 <p style="margin:6px 0 0;font-family:Cinzel,serif;font-size:12px;letter-spacing:4px;color:#7A4510">WORKING TITLE</p>
@@ -76,43 +76,11 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </button>
 </sc-if>
 <button type="button" onClick="{{newTrip}}" style="width:100%;height:52px;border:0;border-radius:10px;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:4px">新旅途</button>
-<button type="button" onClick="{{toRandom}}" style="width:100%;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #76599A;border-radius:10px;background:#F4EEF8;color:#4A3466;font:inherit;font-size:16px;font-weight:700;letter-spacing:4px;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r="1.4" fill="currentColor"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle><circle cx="16" cy="8" r="1.4" fill="currentColor"></circle><circle cx="8" cy="16" r="1.4" fill="currentColor"></circle></svg>隨機旅途</button>
 </div>
 <sc-if value="{{tModal}}">
 <div style="position:absolute;left:0;top:0;right:0;bottom:0;z-index:5;background:rgba(42,36,32,0.45);display:flex;align-items:center;justify-content:center;padding:0 16px">
 <section role="dialog" aria-modal="true" aria-label="{{tLabel}}" style="width:100%;max-height:760px;overflow-y:auto;box-sizing:border-box;background:#FFFDF8;border-radius:16px;padding:12px 14px 14px;position:relative;box-shadow:0 10px 28px rgba(42,36,32,0.3)">
 <button type="button" aria-label="關閉" onClick="{{tClose}}" style="position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:#5E544B;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>
-<sc-if value="{{tRandom}}">
-<h2 style="margin:6px 0 2px;text-align:center;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;letter-spacing:4px">隨機旅途</h2>
-<p style="margin:0 0 10px;text-align:center;font-size:11px;color:#5E544B">劇本、故事卡和角色，都從你已經解鎖的裡面抽</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-<div style="padding:8px;border:1px solid #D9CFBF;background:#FFFFFF;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px">
-<span style="font-size:10px;letter-spacing:2px;color:#8C7F6E">劇本</span>
-<img src="{{rnd.bookImg}}" alt="" width="54" height="64" style="display:block;object-fit:contain">
-<span style="font-size:14px;font-weight:700">{{rnd.book}}</span>
-<span style="font-size:10px;color:#5E544B;text-align:center">{{rnd.cards}}</span>
-</div>
-<div style="padding:8px;border:1px solid #D9CFBF;background:#FFFFFF;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px">
-<span style="font-size:10px;letter-spacing:2px;color:#8C7F6E">角色・{{rnd.kind}}</span>
-<img src="{{rnd.charImg}}" alt="" width="54" height="64" style="display:block;object-fit:contain">
-<span style="font-size:14px;font-weight:700">{{rnd.char}}</span>
-<span style="font-size:10px;color:#5E544B">{{rnd.normals}}</span>
-<span style="display:flex;align-items:center;gap:3px;padding:0 7px;border-radius:10px;background:linear-gradient(180deg,#8E6BB3,#76599A);font-size:10px;color:#FFFFFF"><svg width="12" height="12" viewBox="0 0 24 24" fill="#e6c8ff" stroke="#fff" stroke-width=".8" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"></path></svg>{{rnd.special}}</span>
-</div>
-</div>
-<button type="button" onClick="{{reroll}}" style="margin-top:8px;width:100%;height:42px;display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;border:1px solid #76599A;border-radius:10px;background:#F4EEF8;color:#4A3466;font:inherit;font-size:15px;font-weight:700;letter-spacing:4px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r="1.4" fill="currentColor"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle><circle cx="16" cy="8" r="1.4" fill="currentColor"></circle><circle cx="8" cy="16" r="1.4" fill="currentColor"></circle></svg>重抽</button>
-<div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
-<span style="font-size:10px;letter-spacing:2px;color:#8C7F6E">難度</span>
-<div role="group" aria-label="難度" style="display:flex;gap:6px">
-<sc-for list="{{rnd.diffs}}" as="d">
-<button type="button" aria-pressed="{{d.on}}" onClick="{{d.click}}" style="flex:1;height:46px;box-sizing:border-box;border-radius:4px;border:{{d.bd}};background:{{d.bg}};color:{{d.c}};font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer"><b style="font-size:14px">{{d.name}}</b><span style="font-family:'Noto Sans TC',sans-serif;font-size:10px">{{d.sub}}</span></button>
-</sc-for>
-</div>
-</div>
-<sc-for list="{{rnd.notes}}" as="n"><p style="margin:8px 0 0;text-align:center;font-size:11px;line-height:1.6;color:{{n.c}}">{{n.t}}</p></sc-for>
-<button type="button" onClick="{{rndGo}}" style="margin-top:12px;width:100%;height:50px;border:0;border-radius:10px;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:6px">出發</button>
-<button type="button" onClick="{{tClose}}" style="margin-top:8px;width:100%;height:46px;border:1px solid #8C7F6E;border-radius:10px;background:transparent;color:#2A2420;font:inherit;font-size:15px;font-weight:700;cursor:pointer">返回</button>
-</sc-if>
 <sc-if value="{{tQuit}}">
 <h2 style="margin:6px 0 4px;text-align:center;font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;letter-spacing:4px">旅途結束</h2>
 <p style="margin:0;text-align:center;font-size:12px;color:#5E544B">{{quitText}}</p>
@@ -154,31 +122,34 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <span aria-hidden="true" style="width:64px;height:64px;flex-shrink:0;border-radius:12px;background:#F3D9A4;color:#7A4510;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5h-6.5z"></path><path d="M21.5 5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5h6.5z"></path></svg></span>
 <span style="display:flex;flex-direction:column;gap:3px;line-height:1.5"><b style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;letter-spacing:3px">共寫篇章</b><span style="font-size:13px">線上 1～4 人合作</span><span style="font-size:12px;color:#5E544B">先到書館找書友、輸入房間代碼，或自己開房</span><span style="font-size:12px;font-weight:700;color:{{coopSlotC}}">{{coopSlots}}</span></span>
 </button>
-<p style="margin:0;font-size:12px;line-height:1.7;color:#5E544B">個人書頁和共寫篇章的存檔欄位分開，各 3 格（格數是舉例）。共寫篇章的存檔只在房主那邊，加入別人的房間不佔你的欄位。欄位滿了還要開新的，草圖先做成選一格覆蓋（還沒定）。</p>
+<p style="margin:0;font-size:12px;line-height:1.7;color:#5E544B">個人書頁和共寫篇章的存檔欄位分開，各 5 格。共寫篇章的存檔只在房主那邊，加入別人的房間不佔你的欄位。欄位滿了還要開新的，先選一格覆蓋，到書房按「啟程」才真的蓋掉。</p>
+<p style="margin:0;font-size:12px;line-height:1.7;color:#5E544B">想玩隨機旅途：選了模式之後，在「劇本和難度」那一步按「隨機旅途」。</p>
 <p style="margin:0;font-size:12px;line-height:1.7;color:#8C7F6E">共寫篇章的書友在草圖裡都是假的示意：會自己加入、選角色、準備。</p>
 </div>
 </sc-if>
 
 <sc-if value="{{isSaves}}">
 <div data-k="saves" style="position:absolute;left:0;top:52px;width:390px;height:792px;box-sizing:border-box;background:#EFE7D8;color:#2A2420">
-<div class="scr" style="position:absolute;left:0;top:0;width:390px;height:792px;overflow-y:auto;box-sizing:border-box;padding:14px 14px 24px;display:flex;flex-direction:column;gap:8px">
-<sc-for list="{{saveGroups}}" as="g">
-<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:6px"><h2 style="margin:0;font-size:15px;font-weight:700;letter-spacing:1px">{{g.title}}</h2><span style="font-size:12px;font-weight:700;color:#5E544B">{{g.count}}</span></div>
-<p style="margin:0;font-size:11px;line-height:1.55;color:#5E544B">{{g.note}}</p>
-<sc-for list="{{g.slots}}" as="s">
+<div role="tablist" aria-label="存檔分組" style="position:absolute;left:0;top:0;width:390px;height:54px;box-sizing:border-box;padding:10px 12px 0;display:flex;gap:6px;border-bottom:1px solid #CBBFAE">
+<sc-for list="{{saveTabs}}" as="t">
+<button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.click}}" style="flex:1;height:44px;margin-bottom:-1px;box-sizing:border-box;border-radius:10px 10px 0 0;border:1px solid {{t.bd}};border-bottom:0;background:{{t.bg}};color:{{t.c}};font:inherit;font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">{{t.label}}<span style="font-size:11px;font-weight:700;letter-spacing:0;padding:1px 7px;border-radius:999px;background:{{t.cBg}};color:{{t.cC}}">{{t.count}}</span></button>
+</sc-for>
+</div>
+<div class="scr" role="tabpanel" aria-label="{{saveTabLabel}}" style="position:absolute;left:0;top:54px;width:390px;height:738px;overflow-y:auto;box-sizing:border-box;padding:12px 14px 24px;display:flex;flex-direction:column;gap:8px;background:#FFFDF8">
+<p style="margin:0 0 2px;font-size:11px;line-height:1.55;color:#5E544B">{{saveNote}}</p>
+<sc-for list="{{saveSlots}}" as="s">
 <sc-if value="{{s.filled}}">
-<button type="button" aria-label="{{s.aria}}" onClick="{{s.click}}" style="display:flex;align-items:center;gap:10px;min-height:72px;box-sizing:border-box;padding:8px 10px 8px 8px;border:1px solid #CBBFAE;border-radius:12px;background:#FFFDF8;color:#2A2420;font:inherit;text-align:left;cursor:pointer">
+<button type="button" aria-label="{{s.aria}}" onClick="{{s.click}}" style="flex-shrink:0;display:flex;align-items:center;gap:10px;min-height:72px;box-sizing:border-box;padding:8px 10px 8px 8px;border:1px solid #CBBFAE;border-radius:12px;background:#FFFFFF;color:#2A2420;font:inherit;text-align:left;cursor:pointer">
 <span style="width:54px;height:54px;flex-shrink:0;box-sizing:border-box;border-radius:10px;border:1px solid #D9CFBF;overflow:hidden;background:#F7F1E6"><img src="{{s.img}}" alt="" width="54" height="54" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></span>
 <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.45"><span style="display:flex;align-items:center;gap:6px;min-width:0"><b style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{s.title}}</b><span style="flex-shrink:0;font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;background:{{s.tagBg}};color:{{s.tagC}}">{{s.tag}}</span></span><span style="font-size:12px;color:#5E544B">{{s.sub}}</span><span style="font-size:11px;color:#8C7F6E">{{s.when}}</span></span>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;color:#8C7F6E"><polyline points="9 6 15 12 9 18"></polyline></svg>
 </button>
 </sc-if>
 <sc-if value="{{s.empty}}">
-<div style="min-height:52px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px dashed #B9AC98;border-radius:12px;background:#F4EEE2;font-size:12px;color:#8C7F6E">{{s.label}}</div>
+<div style="flex-shrink:0;min-height:72px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px dashed #B9AC98;border-radius:12px;background:#F4EEE2;font-size:12px;color:#8C7F6E">{{s.label}}</div>
 </sc-if>
 </sc-for>
-</sc-for>
-<p style="margin:10px 0 0;font-size:11px;line-height:1.6;color:#8C7F6E">個人書頁和共寫篇章的存檔欄位分開。各 3 格是舉例，格數和滿了怎麼辦還沒定；草圖先做成：欄位滿了還要開新的旅途時，先選一格覆蓋，覆蓋前會再確認一次。存檔的劇本、章節、角色和時間都是舉例。</p>
+<p style="margin:10px 0 0;font-size:11px;line-height:1.6;color:#8C7F6E">個人書頁和共寫篇章的存檔欄位分開，各 5 格。欄位滿了還要開新的旅途，先選一格覆蓋，覆蓋前會再確認一次。存檔的劇本、章節、角色和時間都是舉例。</p>
 </div>
 </div>
 </sc-if>
@@ -188,7 +159,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <span aria-hidden="true" style="width:84px;height:84px;box-sizing:border-box;border-radius:20px;border:1px dashed #B9AC98;background:#F4EEE2;display:flex;align-items:center;justify-content:center"><img src="{{blankImg}}" alt="" width="52" height="52" style="display:block;opacity:.8"></span>
 <h2 style="margin:4px 0 0;font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;letter-spacing:2px">{{blankTitle}}</h2>
 <p style="margin:0;font-size:13px;line-height:1.7;color:#5E544B">{{blankText}}</p>
-<p style="margin:0;font-size:11px;line-height:1.6;color:#8C7F6E">記憶碎片點了打開什麼還沒定，先放空頁。</p>
+<p style="margin:0;font-size:11px;line-height:1.6;color:#8C7F6E">{{blankNote}}</p>
 <button type="button" onClick="{{blankBack}}" style="margin-top:8px;width:200px;height:46px;border:1px solid #8C7F6E;border-radius:10px;background:transparent;color:#2A2420;font:inherit;font-size:15px;font-weight:700;cursor:pointer">回到大廳</button>
 </div>
 </sc-if>
@@ -303,12 +274,15 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <h3 style="margin:0;font-size:13px;letter-spacing:2px;color:#2A2420">難度</h3>
 <div style="display:flex;gap:8px">
 <sc-for list="{{diffs}}" as="d">
-<button type="button" aria-pressed="{{d.on}}" onClick="{{d.click}}" style="flex:1;height:54px;box-sizing:border-box;border-radius:4px;border:{{d.bd}};background:{{d.bg}};color:{{d.c}};font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer"><b style="font-size:15px">{{d.name}}</b><span style="font-family:'Noto Sans TC',sans-serif;font-size:11px">{{d.sub}}</span></button>
+<button type="button" aria-pressed="{{d.on}}" onClick="{{d.click}}" style="flex:1;height:62px;box-sizing:border-box;border-radius:4px;border:{{d.bd}};background:{{d.bg}};color:{{d.c}};font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;line-height:1.35"><b style="font-size:15px">{{d.name}}</b><span style="font-family:'Noto Sans TC',sans-serif;font-size:11px">{{d.sub}}</span><span style="font-family:'Noto Sans TC',sans-serif;font-size:11px">{{d.rw}}</span></button>
 </sc-for>
 </div>
 </div>
+<sc-if value="{{canRandom}}">
+<button type="button" onClick="{{randomTrip}}" style="flex-shrink:0;min-height:56px;display:flex;align-items:center;gap:10px;box-sizing:border-box;padding:6px 12px;border:1px solid #76599A;border-radius:10px;background:#F4EEF8;color:#4A3466;font:inherit;text-align:left;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r="1.4" fill="currentColor"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle><circle cx="16" cy="8" r="1.4" fill="currentColor"></circle><circle cx="8" cy="16" r="1.4" fill="currentColor"></circle></svg><span style="display:flex;flex-direction:column;gap:1px;line-height:1.4"><b style="font-size:16px;letter-spacing:3px">隨機旅途</b><span style="font-size:11px;color:#5E4A7A">{{randomSub}}</span></span></button>
+</sc-if>
 <sc-if value="{{setupEdit}}"><p style="margin:0;font-size:12px;line-height:1.5;font-weight:700;color:#9B2C2C">{{setupEditNote}}</p></sc-if>
-<p style="margin:0;font-size:11px;line-height:1.6;color:#8C7F6E">介面示意圖叫「故事書」，企劃文件定的用詞是「劇本」。劇本的名字、圖、難度星數和推薦特質是舉例。</p>
+<p style="margin:0;font-size:11px;line-height:1.6;color:#8C7F6E">難度也影響獎勵：困難給得多、簡單給得少（多多少還沒定）。介面示意圖叫「故事書」，企劃文件定的用詞是「劇本」。劇本的名字、圖、難度星數和推薦特質是舉例。</p>
 </div>
 <div style="position:absolute;left:0;top:720px;width:390px;height:72px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#2A2420">
 <button type="button" onClick="{{setupBack}}" style="height:48px;padding:0 18px;border:1px solid #8C7F6E;border-radius:10px;background:transparent;color:#F6F0E4;font:inherit;font-size:15px;font-weight:700;cursor:pointer">返回</button>
@@ -445,6 +419,54 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </div>
 </sc-if>
 
+<sc-if value="{{isWatch}}">
+<div data-k="watch" style="position:absolute;left:0;top:52px;width:390px;height:792px;background:#EFE7D8;color:#2A2420">
+<div style="position:absolute;left:0;top:0;width:390px;height:28px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:8px;background:#E4D9C6;font-size:12px" role="status">
+<b style="flex-shrink:0;color:#7A4510">系統</b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{watchMsg}}</span>
+</div>
+<div style="position:absolute;left:0;top:36px;width:390px;box-sizing:border-box;padding:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<sc-for list="{{plates}}" as="p">
+<div role="group" aria-label="{{p.aria}}" style="display:flex;align-items:center;gap:6px;height:62px;box-sizing:border-box;padding:4px 6px 4px 4px;border-radius:10px;border:{{p.bd}};background:{{p.bg}}">
+<span style="width:22px;align-self:stretch;flex-shrink:0;border-radius:6px;background:{{p.color}};color:#FFFFFF;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center">{{p.seat}}</span>
+<span aria-hidden="true" style="width:38px;height:38px;flex-shrink:0;box-sizing:border-box;border-radius:50%;border:2px solid #8a6d3b;background:#2a2016;overflow:hidden"><img src="{{p.img}}" alt="" width="34" height="34" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.2">
+<span style="display:flex;align-items:baseline;gap:4px;min-width:0"><b style="font-size:13px;white-space:nowrap">{{p.name}}</b><span style="font-size:10px;font-weight:700;color:{{p.whoC}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.who}}</span></span>
+<span aria-hidden="true" style="display:flex;gap:3px"><sc-for list="{{p.hp}}" as="o"><span style="width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:1.5px solid {{o.bd}};background:{{o.bg}}"></span></sc-for></span>
+<span aria-hidden="true" style="display:flex;gap:3px"><sc-for list="{{p.san}}" as="o"><span style="width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:1.5px solid {{o.bd}};background:{{o.bg}}"></span></sc-for></span>
+</span>
+</div>
+</sc-for>
+</div>
+<p style="position:absolute;left:12px;top:172px;width:366px;margin:0;display:flex;align-items:center;gap:10px;font-size:11px;color:#5E544B"><span style="display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="width:9px;height:9px;border-radius:50%;background:#B4472E"></span>生命珠</span><span style="display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="width:9px;height:9px;border-radius:50%;background:#3E6FB0"></span>理智珠</span><span style="color:#8C7F6E">（隊友名牌；數字是舉例）</span></p>
+<section aria-label="{{stTitle}}" style="position:absolute;left:12px;top:198px;width:366px;height:300px;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid #D9CFBF;background:#FFFDF8;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;letter-spacing:2px;color:#8C7F6E">{{stKicker}}</span>
+<h2 style="margin:0;font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;letter-spacing:2px">{{stTitle}}</h2>
+<p style="margin:0;font-size:12px;line-height:1.7;color:#5E544B">{{stText}}</p>
+<sc-if value="{{stBattle}}">
+<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:18px">
+<svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4A3A2E" d="M4.5 21v-8.5a7.5 7.5 0 0 1 15 0V21l-2.6-2.1-2.4 2.1-2.5-2.1-2.5 2.1-2.4-2.1z"></path><path fill="#4A3A2E" d="M7 7.6L4.6 3.2l4.3 2.9zM17 7.6l2.4-4.4-4.3 2.9z"></path><circle cx="9.3" cy="12.2" r="1.5" fill="#FFFDF8"></circle><circle cx="14.7" cy="12.2" r="1.5" fill="#FFFDF8"></circle></svg>
+<span aria-hidden="true" style="width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:4px solid #E4D9C6;border-top-color:#9B2C2C;animation:fl-spin 1.1s linear infinite"></span>
+</div>
+</sc-if>
+<sc-if value="{{stVote}}">
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:700;color:{{voteC}}">{{voteNote}}</span>
+<sc-for list="{{votes}}" as="o"><button type="button" aria-disabled="{{o.dis}}" onClick="{{o.click}}" style="height:44px;box-sizing:border-box;border-radius:10px;border:1px solid {{o.bd}};background:{{o.bg}};color:{{o.c}};font:inherit;font-size:14px;font-weight:700;cursor:pointer">{{o.t}}</button></sc-for>
+</div>
+</sc-if>
+</section>
+<div role="status" style="position:absolute;left:12px;top:510px;width:366px;box-sizing:border-box;padding:12px 14px;border-radius:14px;background:{{wsBg}};border:2px solid {{wsBd}};display:flex;flex-direction:column;gap:4px">
+<b style="font-size:15px;color:{{wsC}}">{{wsTitle}}</b>
+<span style="font-size:12px;line-height:1.65;color:#2A2420">{{wsText}}</span>
+</div>
+<p style="position:absolute;left:12px;top:656px;width:366px;margin:0;font-size:11px;line-height:1.6;color:#8C7F6E">冒險畫面還沒畫，這裡只畫觀戰和分到角色前後要看得到的東西。名牌、事件和選項都是舉例。</p>
+<div style="position:absolute;left:0;top:720px;width:390px;height:72px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;gap:6px;background:#2A2420">
+<button type="button" aria-label="定型文和表情" onClick="{{watchChat}}" style="height:58px;flex:1;min-width:0;box-sizing:border-box;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"></path><path d="M8 10h8M8 13h5"></path></svg><span style="font-size:12px;font-weight:700">定型文</span></button>
+<button type="button" aria-label="離開：回到書館" onClick="{{watchLeave}}" style="height:58px;flex:1;min-width:0;box-sizing:border-box;border-radius:10px;border:1px solid #8C7F6E;background:transparent;color:#F6F0E4;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5"></path><path d="M14 8l-4 4 4 4M10 12h10"></path></svg><span style="font-size:12px;font-weight:700">離開</span></button>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{isInfo}}">
 <div data-k="info" style="position:absolute;left:0;top:52px;width:390px;height:792px;box-sizing:border-box;background-color:#EFE7D8;color:#2A2420;font-family:'Noto Sans TC',sans-serif;display:flex;flex-direction:column;overflow:hidden">
 <div role="tablist" aria-label="角色種類" style="flex-shrink:0;display:flex;padding:10px 12px 0">
@@ -564,8 +586,6 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 </sc-if>
 <div style="height:82px;flex-shrink:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 12px;background:#2A2420">
 <sc-if value="{{iActNext}}"><button type="button" aria-disabled="{{iNextDis}}" onClick="{{infoNext}}" style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background-color:{{iNextBg}};color:{{iNextC}};font:inherit;font-size:16px;font-weight:700;cursor:pointer">下一步：初始物資配置</button><sc-if value="{{iHasWhy}}"><span style="font-size:11px;color:#D9CDB8">{{iWhy}}</span></sc-if></sc-if>
-<sc-if value="{{iActBuy}}"><button type="button" onClick="{{unlockChar}}" style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;background-color:#76599A;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer">解鎖角色<img src="{{img.frag}}" alt="記憶碎片" width="24" height="24" style="display:block"><span style="font-family:Cinzel,serif">×{{iCost}}</span></button><span style="font-size:11px;color:#D9CDB8">要不要解鎖還沒定，碎片數是舉例</span></sc-if>
-<sc-if value="{{iActNo}}"><button type="button" aria-disabled="true" onClick="{{iNoWhy}}" style="width:100%;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed #8C7F6E;background:transparent;border-radius:10px;color:#B9AC98;font:inherit;cursor:pointer"><span style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700">解鎖角色<img src="{{img.frag}}" alt="記憶碎片" width="20" height="20" style="display:block;filter:grayscale(1);opacity:.5"><span style="font-family:Cinzel,serif">×{{iCost}}</span></span><span style="font-size:11px;color:#A89A86">{{iNoText}}</span></button></sc-if>
 </div>
 </div>
 </sc-if>
@@ -1607,23 +1627,10 @@ class ItemsComponent extends DCLogic {
 
   autoArrange() {
     if (this._block) return;
-    const st = this.cur(); const D = this.db(); const IT = D.items; const c = D.c;
+    const st = this.cur();
     const p = this.autoPlan(st);
-    const nm = (id) => IT[id].tname || IT[id].name;
-    const cnt = {}; const names = [];
-    p.added.forEach((id) => { if (!cnt[id]) names.push(id); cnt[id] = (cnt[id] || 0) + 1; });
-    names.sort((a, b) => (IT[b].cost - IT[a].cost) || (IT[b].g - IT[a].g));
-    const parts = [];
-    if (p.added.length) parts.push('擺進' + names.map((id) => nm(id) + (cnt[id] > 1 ? ' ×' + cnt[id] : '')).join('、') + (p.pts ? '（' + p.pts + ' 點）' : '（免費）'));
-    const host = p.oathOn ? p.inst.find((x) => x.uid === p.oathOn) : null;
-    if (host && p.oathOn !== st.oathOn) parts.push((p.moved ? '誓約換貼到' : '誓約貼在') + nm(host.id) + '上（' + D.G[IT[host.id].g] + '：' + this.fxNow(IT[host.id].g) + '）');
-    if (!host) parts.push(c.pool.concat(c.ex ? [c.ex] : []).some((id) => IT[id].tags.indexOf(c.oath.tag) >= 0) ? '帶「' + c.oath.tag + '」的物資點數不夠或放不下，誓約貼不上' : '池子裡沒有帶「' + c.oath.tag + '」的物資，誓約貼不上');
-    const lf = p.left - p.pts;
-    if (lf > 0) parts.push('還剩 ' + lf + ' 點：剩下的物資點數不夠或放不下');
-    let msg;
-    if (!p.added.length && p.oathOn === st.oathOn) msg = '自動配置：沒有能再補的了' + (host ? '，誓約也已經貼在' + nm(host.id) + '上' : '') + (lf > 0 ? '（還剩 ' + lf + ' 點，剩下的物資點數不夠或放不下）' : '（點數用完了）') + '；已經擺好的不會動';
-    else msg = '自動配置：' + parts.join('；');
-    this.put({ inst: p.inst, n: p.n, oathOn: p.oathOn, lock: null, detail: null, preAsk: null, preBad: null, warned: false, drag: null, msg: msg });
+    // 12/17: after pressing it the page only says 「配置完成」 (what went where shows on the board)
+    this.put({ inst: p.inst, n: p.n, oathOn: p.oathOn, lock: null, detail: null, preAsk: null, preBad: null, warned: false, drag: null, msg: '配置完成' });
     this.later(6000);
   }
 
@@ -2445,6 +2452,7 @@ var FLOW_IMG = {
 };
 // Departure-flow sketch (2026-12-14; answers 43–59, plus the 10/29 interface mock-ups ①～③ for the look; 2026-12-15: 書房設定 in steps):
 // 大廳 → 選模式 → 書館 → 書房設定（房間條件 → 劇本和難度 → 故事卡；個人書頁沒有房間條件）→ 書房 → 角色資訊 → 初始物資配置 → 讀取畫面.
+// 12/17: 隨機旅途 is a button on the 劇本和難度 step (it draws the 劇本 and story cards and goes straight to the 書房); 冒險中的隊伍 can be joined to watch.
 // Every name, number, picture and room here is an example. The 書友 in 共寫篇章 are fake: they join, pick, arrange and get ready by themselves.
 class FlowComponent extends DCLogic {
   data() {
@@ -2454,7 +2462,7 @@ class FlowComponent extends DCLogic {
       { name: '霧沼的魔女', vol: 'VOLUME I', art: 'witch', leather: 'linear-gradient(160deg,#3a5a42,#1e3226)', trim: '#c9a45c', glow: '#5a8a6a', color: '#2F6B4A', locked: false, ends: '2 / 5', stars: '★★☆', tags: ['斥候', '夜行者'], hook: '霧沼深處傳來鐘聲，村裡的孩子一個接一個不見了。' },
       { name: '灰燼修道院', vol: 'VOLUME II', art: 'hood', leather: 'linear-gradient(160deg,#6a2f1e,#3a170e)', trim: '#d9b56a', glow: '#a8582a', color: '#8A3C22', locked: false, ends: '0 / 4', stars: '★★★', tags: ['守夜人', '急救兵'], hook: '燒毀的修道院每到午夜，燭火就會重新亮起。' },
       { name: '沉鐘之城', vol: 'VOLUME III', art: 'erin', leather: 'linear-gradient(160deg,#2a3a5a,#141c30)', trim: '#8a96aa', glow: '#3a4a6a', color: '#2F4B7A', locked: true, ends: '', stars: '', tags: [], hook: '通關〈灰燼修道院〉後解鎖。' },
-      { name: '？？？', vol: 'VOLUME IV', art: 'avatar', leather: 'linear-gradient(160deg,#2e2238,#140e1a)', trim: '#7a6a8a', glow: '#3a2a4a', color: '#4A3A5A', locked: true, ends: '', stars: '', tags: [], hook: '多周目後才會揭曉。' }
+      { name: '？？？', vol: 'VOLUME IV', hidden: true, art: 'avatar', leather: 'linear-gradient(160deg,#2e2238,#140e1a)', trim: '#7a6a8a', glow: '#3a2a4a', color: '#4A3A5A', locked: true, ends: '', stars: '', tags: [], hook: '多周目後才會揭曉。' }
     ];
     // 故事卡就是支線：前 4 張照示意圖的例子，後 3 張照 05 的例子（kind 只記例子出自哪裡）；鎖住的 6 張是示意圖的解鎖條件
     const cards = [
@@ -2472,10 +2480,11 @@ class FlowComponent extends DCLogic {
       { locked: true, hint: '通關〈沉鐘之城〉' },
       { locked: true, hint: '？？？' }
     ];
+    // 難度也影響獎勵：困難給得多、簡單給得少（倍率還沒定）
     const diffs = [
-      { name: '簡單', mul: 0.8, sub: '敵人 ×0.8' },
-      { name: '原版', mul: 1, sub: '不變' },
-      { name: '困難', mul: 1.2, sub: '敵人 ×1.2' }
+      { name: '簡單', mul: 0.8, sub: '敵人 ×0.8', rw: '獎勵較少' },
+      { name: '原版', mul: 1, sub: '不變', rw: '獎勵不變' },
+      { name: '困難', mul: 1.2, sub: '敵人 ×1.2', rw: '獎勵較多' }
     ];
     // 特質一覽的特殊特質和斬殺/誓約的誓約一覽（都還是提案）
     const specials = [
@@ -2506,13 +2515,13 @@ class FlowComponent extends DCLogic {
     const looks = [{ img: 'erin', name: '立繪 1' }, { img: 'avatar', name: '立繪 2' }, { img: 'hood', name: '立繪 3' }, { img: 'witch', name: '立繪 4' }];
     // 預設角色：名字和介紹照示意圖，屬性照 02 的原型暫定數值（順序：力量、敏捷、體質、智力、感知、魅力，總和 12），
     // 特殊、普通特質由企劃從特質一覽配好（第 68 題 A），這裡配的是舉例。items 是初始物資配置那份草圖裡同一個特殊特質的角色（專屬傳說物資跟著它）。
+    // 12/17: 原型的預設角色全部一開始就能選（角色解鎖跟局外成長、營利一起再談），示意圖那張「多周目後才揭曉」的角色先拿掉
     const presets = {
-      erin: { kind: 'preset', key: 'erin', name: '艾琳', init: '艾', look: 0, items: 'warrior', cost: 0, attrs: [4, 3, 2, 1, 1, 1], special: '巨劍士', normal: ['軍械匠', '快手'], stars: '5／5', bio: '失去騎士團的劍士，帶著一枚來歷不明的戒指走進霧沼。' },
-      sera: { kind: 'preset', key: 'sera', name: '賽拉', init: '賽', look: 1, items: 'mage', cost: 0, attrs: [0, 1, 2, 3, 4, 2], special: '術士', normal: ['急救兵', '守夜人'], stars: '5／5', bio: '被聖堂派往邊境的年輕祭司，相信每盞燭火都有人守候。' },
-      grey: { kind: 'preset', key: 'grey', name: '葛雷', init: '葛', look: 2, items: null, cost: 5, attrs: [2, 5, 1, 1, 2, 1], special: '源術工程師', normal: ['斥候', '夜行者'], stars: '', bio: '在霧沼長大的獵人，比任何人都熟悉這片濕地的聲音。' },
-      unknown: { kind: 'preset', key: 'unknown', name: '？？？', init: '？', look: 1, items: null, cost: 8, hidden: true, attrs: [1, 2, 1, 4, 1, 3], special: null, normal: [], stars: '', bio: '多周目後才會揭曉的角色。' }
+      erin: { kind: 'preset', key: 'erin', name: '艾琳', init: '艾', look: 0, items: 'warrior', attrs: [4, 3, 2, 1, 1, 1], special: '巨劍士', normal: ['軍械匠', '快手'], stars: '5／5', bio: '失去騎士團的劍士，帶著一枚來歷不明的戒指走進霧沼。' },
+      sera: { kind: 'preset', key: 'sera', name: '賽拉', init: '賽', look: 1, items: 'mage', attrs: [0, 1, 2, 3, 4, 2], special: '術士', normal: ['急救兵', '守夜人'], stars: '5／5', bio: '被聖堂派往邊境的年輕祭司，相信每盞燭火都有人守候。' },
+      grey: { kind: 'preset', key: 'grey', name: '葛雷', init: '葛', look: 2, items: null, attrs: [2, 5, 1, 1, 2, 1], special: '源術工程師', normal: ['斥候', '夜行者'], stars: '', bio: '在霧沼長大的獵人，比任何人都熟悉這片濕地的聲音。' }
     };
-    const presetOrder = ['erin', 'sera', 'grey', 'unknown'];
+    const presetOrder = ['erin', 'sera', 'grey'];
     const customs0 = [{ id: 'c1', name: '流浪商人', look: 2, attrs: [1, 2, 2, 2, 2, 3], special: '商人', normal: ['談判者', '野炊廚師'] }];
     const attrNames = ['力量', '敏捷', '體質', '智力', '感知', '魅力'];
     const attrImg = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
@@ -2520,20 +2529,25 @@ class FlowComponent extends DCLogic {
     const attrInfo = [
       { check: '用來解決蠻力能解決的事：推開堵住洞口的巨石、扳彎牢籠的鐵欄、一拳打碎生鏽的鋼門。傳說力量臻至極境的人，能劈開山脊，讓河流改道。', mock: '提高所有非法術「武器」造成的傷害。' },
       { check: '用在需要身手與反應的時刻：趁守衛換班溜過走廊、攀上濕滑的崖壁、從落下的閘門底下翻滾而過。傳說敏捷登峰的人能踩著雨滴前進，箭矢離弦前就已不在原地。', mock: '縮短「武器」與「道具」的冷卻時間。' },
-      { check: '用在考驗身體極限的時刻：在暴風雪中跋涉、硬吞下來路不明的藥水、撐過毒沼的瘴氣。傳說體魄如鐵的人能在龍焰中站立，睡一晚便傷癒如初。', mock: '提高生命點上限，每 3 點多 1 點生命。' },
+      { check: '用在考驗身體極限的時刻：在暴風雪中跋涉、硬吞下來路不明的藥水、撐過毒沼的瘴氣。傳說體魄如鐵的人能在龍焰中站立，睡一晚便傷癒如初。', mock: '提高生命點上限，每 3 點多 1 點生命。', cap: '體質也決定生命上限（怎麼算還沒定）。' },
       { check: '用在需要知識與推理的難題：解讀褪色的古文、拆開精巧的機關、看穿咒文裡的破綻。傳說智慧通天的術士，只憑言語就能改寫星辰的軌跡。', mock: '提高「法術」的傷害，並縮短法術的冷卻時間。' },
-      { check: '用在察覺與直覺：聽見牆後的呼吸聲、發現草叢裡的捕獸夾、看穿笑臉背後的謊言。傳說感知敏銳到極點的人，能聽見亡者的低語，預見明日的風暴。', mock: '提高理智點上限，每 3 點多 1 點理智。' },
+      { check: '用在察覺與直覺：聽見牆後的呼吸聲、發現草叢裡的捕獸夾、看穿笑臉背後的謊言。傳說感知敏銳到極點的人，能聽見亡者的低語，預見明日的風暴。', mock: '提高理智點上限，每 3 點多 1 點理智。', cap: '感知也決定理智上限（怎麼算還沒定）。' },
       { check: '用在與人打交道：說服守門人放行、跟奸商殺價、讓憤怒的群眾冷靜下來。傳說魅力無雙的人，一句話就能讓敵軍倒戈，讓國王屈膝。', mock: '提高夥伴卡的數量上限，每 3 點多 1 張。' }
     ];
-    const names = { me: '你', a: '書友A', b: '書友B', c: '書友C', d: '書友D', e: '書友E', f: '書友F', g: '書友G' };
+    const names = { me: '你', a: '書友A', b: '書友B', c: '書友C', d: '書友D', e: '書友E', f: '書友F', g: '書友G', h: '書友H', j: '書友J', k: '書友K', m: '書友M', n: '書友N', q: '書友Q', r: '書友R', s: '書友S' };
     const seatColors = ['#B4572E', '#2F6DB5', '#2E8B57', '#76599A'];
     // 房間代碼不用 0、O、1、I、L
     const rooms = [
       { id: 'r1', name: '一起慢慢玩', script: 0, diff: 1, cards: [0, 2], state: 'wait', priv: false, code: 'K7P2QX', members: [{ who: 'c', ch: 'erin' }, { who: 'd', ch: 'sera' }] },
       { id: 'r2', name: '新手歡迎', script: 1, diff: 0, cards: [4], state: 'wait', priv: false, code: 'M4TR8W', members: [{ who: 'c', ch: 'sera' }] },
       { id: 'r3', name: '朋友限定', script: 0, diff: 2, cards: [], state: 'wait', priv: true, code: 'Q9ZX3N', members: [{ who: 'c', ch: 'erin' }, { who: 'd', ch: 'sera' }, { who: 'g', ch: 'erin' }] },
-      { id: 'r4', name: '速攻', script: 1, diff: 1, cards: [1], state: 'live', priv: false, code: 'R5GH2V', n: 4 },
-      { id: 'r5', name: '週末團', script: 0, diff: 1, cards: [5, 6], state: 'live', priv: false, code: 'T6WJ9C', n: 3 }
+      // 冒險中的隊伍：party 是 4 個角色和操作的人。who 是 null 的角色，原本的人離開了，暫由房主操作，房主可以分給中途加入的人
+      { id: 'r4', name: '速攻', script: 1, diff: 1, cards: [1], state: 'live', priv: false, code: 'R5GH2V', chapter: '第三章', event: '燭火下的告解室', choices: ['推開告解室的門', '先在外面聽'],
+        party: [{ who: 'h', ch: 'erin' }, { who: 'h', ch: 'sera' }, { who: 'j', ch: 'grey' }, { who: 'k', ch: 'erin' }] },
+      { id: 'r5', name: '週末團', script: 0, diff: 1, cards: [5, 6], state: 'live', priv: false, code: 'T6WJ9C', chapter: '第二章', event: '霧中的渡口', choices: ['搭渡船過河', '沿著河岸繞路'],
+        party: [{ who: 'm', ch: 'sera' }, { who: 'n', ch: 'erin' }, { who: 'q', ch: 'grey' }, { who: null, ch: 'erin', left: 'r' }] },
+      // 劇本自己還沒解鎖的房間也能加入，跟著房主玩
+      { id: 'r6', name: '沉鐘探險', script: 2, diff: 1, cards: [], state: 'wait', priv: false, code: 'V8NB4K', members: [{ who: 's', ch: 'sera' }] }
     ];
     const phrases = ['設定改了，請確認', '我準備好了', '等我一下', '要出發囉', '你好', '謝謝'];
     const emoji = ['😀', '👍', '🙏', '⏳', '🎉', '❓'];
@@ -2546,16 +2560,20 @@ class FlowComponent extends DCLogic {
   }
 
   img() { return (typeof FLOW_IMG !== 'undefined') ? FLOW_IMG : {}; }
+  // the 大廳's gear (選項): 8 teeth round a disc
+  gearImg() {
+    const teeth = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => '<rect x="10.3" y="1.6" width="3.4" height="4.6" rx="0.9" transform="rotate(' + a + ' 12 12)"/>').join('');
+    return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48"><g fill="#4A3A2E">' + teeth + '<circle cx="12" cy="12" r="7.2"/></g><circle cx="12" cy="12" r="3.1" fill="#FFFDF8"/></svg>');
+  }
   sp(name) { return this.data().specials.find((x) => x.name === name) || null; }
   nt(name) { return this.data().normals.find((x) => x.name === name) || null; }
   name(p) { return this.data().names[p] || p; }
-  roomN(r) { return r.members ? r.members.length : r.n; }
+  roomN(r) { if (r.members) return r.members.length; const ps = []; r.party.forEach((x) => { if (x.who && ps.indexOf(x.who) < 0) ps.push(x.who); }); return ps.length; }
   fmt(x) { return String(Math.round(x * 100) / 100); }
   openBooks() { const out = []; this.data().scripts.forEach((b, i) => { if (!b.locked) out.push(i); }); return out; }
   openCards() { const out = []; this.data().cards.forEach((c, i) => { if (!c.locked) out.push(i); }); return out; }
   cardNames(list) { const D = this.data(); return (list || []).map((k) => D.cards[k].name); }
   lookImg(look) { const L = this.data().looks[look]; return this.img()[L ? L.img : 'avatar']; }
-  isLocked(key) { const P = this.data().presets[key]; return !!P && P.cost > 0 && this.cur().unlocked.indexOf(key) < 0; }
   enemy(n, diff) {
     const k = Math.max(0, n - 1); const mul = this.data().diffs[diff].mul; const hp = 1 + 0.8 * k;
     return { hp: hp, arm: 1 + 0.15 * k, res: 12 * k, mul: mul, tot: hp * mul };
@@ -2565,16 +2583,15 @@ class FlowComponent extends DCLogic {
   fresh(keep) {
     const D = this.data();
     return {
-      ok: true, scr: 'title', mode: null, role: null, host: null, room: null, draft: null, setupFrom: null, fromRandom: false,
+      ok: true, scr: 'title', mode: null, role: null, host: null, room: null, draft: null, setupFrom: null, watch: null, savesTab: null,
       seats: null, players: [], ready: {}, msg: '', toast: '', bubble: null, panel: null, dlg: null,
       lib: { code: '', bad: false, fScript: 0, fDiff: 0, fSeat: 0, showLive: true, showPriv: false },
       info: null, load: 0, itemsSeat: null, itemsFrom: null, hostChanged: false, invited: [],
-      tph: null, rnd: null, rndDiff: 1, quit: null, pk: null, ai: null, cardsDraft: null, slotPick: null, curSave: null, cont: null, blank: null,
+      tph: null, quit: null, pk: null, ai: null, cardsDraft: null, slotPick: null, curSave: null, cont: null, blank: null,
       // 帳號裡的東西：換場景、從頭再看都留著
       rolls: keep ? keep.rolls : 0,
       shards: keep ? keep.shards : 6,
-      unlocked: keep ? keep.unlocked.slice() : [],
-      // 存檔欄位：個人書頁和共寫篇章分開（第 105 題 B），各 3 格是舉例；共寫篇章的存檔只在房主那邊（12）
+      // 存檔欄位：個人書頁和共寫篇章分開（第 105 題 B），各 5 格；共寫篇章的存檔只在房主那邊（12）
       saves: keep ? keep.saves : this.saves0(),
       customs: keep ? keep.customs : D.customs0.map((c) => Object.assign({}, c, { attrs: c.attrs.slice(), normal: c.normal.slice() })),
       nextCustom: keep ? keep.nextCustom : 2,
@@ -2588,11 +2605,11 @@ class FlowComponent extends DCLogic {
       solo: [
         { book: 0, chapter: '第三章', who: '艾琳', img: 'erin', n: 1, p: 1, mates: [], when: '昨天 23:40', seq: 3 },
         { book: 1, chapter: '第一章', who: '流浪商人', img: 'hood', n: 2, p: 1, mates: [], when: '3 天前', seq: 1 },
-        null
+        null, null, null
       ],
       coop: [
         { book: 1, chapter: '第二章', who: '賽拉', img: 'avatar', n: 3, p: 3, mates: ['書友C', '書友D'], when: '上週六', seq: 2 },
-        null, null
+        null, null, null, null
       ]
     };
   }
@@ -2647,13 +2664,12 @@ class FlowComponent extends DCLogic {
 
   // ---- 大廳 ----
   newTrip() { this.go('mode'); }
-  // 開新的旅途先看存檔欄位：有空格就用空格；滿了先選一格覆蓋（草圖的做法，還沒定），真的覆蓋是在啟程（隨機旅途是按「出發」）的時候
+  // 開新的旅途先看存檔欄位：有空格就用空格；滿了先選一格覆蓋，真的覆蓋是在書房按「啟程」的時候
   pickSolo() { if (this.hasFree('solo')) this.startSetup('solo'); else this.put({ dlg: { kind: 'ow', g: 'solo', then: 'solo', sel: null } }); }
   newRoom() { if (this.hasFree('coop')) this.startSetup('coop'); else this.put({ dlg: { kind: 'ow', g: 'coop', then: 'coop', sel: null } }); }
   owGo(g, k, then) {
-    const pick = { g: g, k: k };
     this.put({ dlg: null });
-    if (then === 'random') this.rndGo(pick); else this.startSetup(then === 'coop' ? 'coop' : 'solo', pick);
+    this.startSetup(then === 'coop' ? 'coop' : 'solo', { g: g, k: k });
   }
   openSave(g, k) {
     if (g === 'coop') { this.put({ dlg: { kind: 'coopSave', k: k } }); return; }
@@ -2661,39 +2677,18 @@ class FlowComponent extends DCLogic {
     this.go('loading', { mode: 'solo', role: 'host', host: 'me', cont: { g: g, k: k }, curSave: { g: g, k: k }, room: null, seats: null, players: [], ready: {}, load: 0, bubble: null, msg: '', toast: '' });
     this.tickLoad();
   }
-  // 大廳右上角的記憶碎片點了先放空頁（大廳下面那排 12/17 拿掉了）
+  // 大廳右上角的齒輪打開選項（設定），先放空頁
   openBlank(key) { this.go('blank', { blank: key }); }
+  // 隨機旅途：從已解鎖的劇本抽一本，故事卡從已解鎖的抽 0～3 張（第一次固定抽〈灰燼修道院〉和兩張，測試和截圖用）
   roll() {
-    const st = this.cur(); const D = this.data();
+    const st = this.cur();
     const n = st.rolls; this.put({ rolls: n + 1 });
-    if (!n) return { book: 1, cards: [2, 3], who: 'p:sera' };
+    if (!n) return { book: 1, cards: [2, 3] };
     const pick = (xs) => xs[Math.floor(Math.random() * xs.length)];
     const pool = this.openCards(); const cards = [];
     const want = Math.floor(Math.random() * 4);
     while (cards.length < want) { const c = pick(pool); if (cards.indexOf(c) < 0) cards.push(c); }
-    // 第 104 題 B：已解鎖的預設角色和自訂角色都抽得到
-    const chars = D.presetOrder.filter((k) => !D.presets[k].hidden && !this.isLocked(k)).map((k) => 'p:' + k).concat(st.customs.map((c) => 'c:' + c.id));
-    return { book: pick(this.openBooks()), cards: cards, who: pick(chars) };
-  }
-  rndChar(who) {
-    const st = this.cur();
-    if (who.indexOf('c:') === 0) { const c = st.customs.find((x) => x.id === who.slice(2)); if (c) return this.customChar(c); }
-    return this.presetChar(who.indexOf('p:') === 0 ? who.slice(2) : 'erin');
-  }
-  // 隨機旅途的視窗可以切換難度（打開時是原版），也可以按「重抽」；重抽時難度不變
-  toRandom() { const r = this.roll(); this.put({ rnd: r, rndDiff: 1, tph: 'random' }); }
-  reroll() { this.put({ rnd: this.roll() }); }
-  // 第 61、104 題 B：按「出發」直接開始，不進書房；初始物資由程式自動配（shell 的 makeAutoKit：照「自動配置」的挑法，從最好的 5 組裡隨機選一組，第 109 題 A）
-  rndGo(pick) {
-    const st = this.cur(); const r = st.rnd; if (!r) return;
-    if (!pick && !this.hasFree('solo')) { this.put({ dlg: { kind: 'ow', g: 'solo', then: 'random', sel: null } }); return; }
-    this.stopAll();
-    const ch = this.rndChar(r.who);
-    const kit = this.makeAutoKit ? this.makeAutoKit(ch) : null;
-    const room = { script: r.book, diff: st.rndDiff == null ? 1 : st.rndDiff, cards: r.cards.slice(), name: '我的隊伍', pass: '', secs: 15, code: 'H3K9QD' };
-    this.put({ tph: null, dlg: null, mode: 'solo', role: 'host', host: 'me', room: room, draft: null, setupFrom: 'random', fromRandom: true, slotPick: pick || null,
-      seats: [{ who: 'me', ch: ch, kit: kit, extra: false }, null, null, null], players: ['me'], ready: {}, msg: '', bubble: null, info: null });
-    this.startLoading();
+    return { book: pick(this.openBooks()), cards: cards };
   }
   quitTrip() {
     const st = this.cur(); const cs = st.curSave; const s = cs ? st.saves[cs.g][cs.k] : null;
@@ -2708,7 +2703,7 @@ class FlowComponent extends DCLogic {
   // ---- 書房設定：共寫篇章分房間條件、劇本和難度、故事卡三步，個人書頁沒有房間條件；建房後在書房按「書房設定」也照同樣的順序走 ----
   startSetup(mode, pick) {
     const room = { script: 0, diff: 1, cards: [], name: '我的隊伍', pass: '', secs: 15, code: 'H3K9QD' };
-    this.go(mode === 'coop' ? 'cond' : 'setup', { mode: mode, role: 'host', host: 'me', draft: room, setupFrom: 'new', fromRandom: false, slotPick: pick || null, room: null, seats: null, players: [], ready: {}, msg: '', cardsDraft: null });
+    this.go(mode === 'coop' ? 'cond' : 'setup', { mode: mode, role: 'host', host: 'me', draft: room, setupFrom: 'new', slotPick: pick || null, room: null, seats: null, players: [], ready: {}, msg: '', cardsDraft: null, watch: null });
   }
   editSetup() { const st = this.cur(); this.go(st.mode === 'coop' ? 'cond' : 'setup', { draft: Object.assign({}, st.room, { cards: st.room.cards.slice() }), setupFrom: 'room', cardsDraft: null }); }
   setDraft(p) { const st = this.cur(); this.put({ draft: Object.assign({}, st.draft, p) }); }
@@ -2719,18 +2714,18 @@ class FlowComponent extends DCLogic {
     const names = { cond: '房間條件', setup: '劇本和難度', cards: '故事卡' };
     return (st.setupFrom === 'room' ? '修改・' : '') + names[st.scr] + '（' + (k + 1) + '／' + steps.length + '）';
   }
-  // 返回: one step back, keeping what was picked; on the first step it leaves the 書房設定 and nothing changes
+  // 返回: one step back, keeping what was picked; on the first step it leaves the 書房設定 for the 大廳 (12/17) and nothing is kept
   setupBack() {
     const st = this.cur(); const steps = this.setupSteps(st); const k = steps.indexOf(st.scr);
     if (k > 0) { this.go(steps[k - 1], { cardsDraft: null }); return; }
     if (st.setupFrom === 'room') { this.go('room', { draft: null }); this.flash('沒有改設定'); return; }
-    this.go(st.mode === 'coop' ? 'lib' : 'mode', { draft: null });
+    this.go('title', { draft: null, mode: null, role: null, host: null, slotPick: null, cardsDraft: null });
   }
   backAria(st) {
     const k = this.setupSteps(st).indexOf(st.scr);
     if (k > 0) return '回到上一步（選好的會留著）';
     if (st.setupFrom === 'room') return '回書房（沒按完成就不改）';
-    return st.mode === 'coop' ? '回書館' : '回到選模式';
+    return '回到大廳';
   }
   condNext() {
     const st = this.cur();
@@ -2741,6 +2736,15 @@ class FlowComponent extends DCLogic {
     const st = this.cur(); const B = this.data().scripts[st.draft.script];
     if (B.locked) { this.flash('〈' + B.name + '〉還沒解鎖：' + B.hook); return; }
     this.go('cards', { cardsDraft: { focus: -1, full: false } });
+  }
+  // 12/17 隨機旅途：在「劇本和難度」這一步按（個人書頁是第一步，共寫篇章接在房間條件後面）。抽劇本和故事卡，難度用這一頁選的，
+  // 跳過故事卡直接進書房（共寫篇章先建立房間）；角色和初始物資照一般的方式在書房選。從書房改設定時不出現。
+  randomTrip() {
+    const st = this.cur(); if (st.setupFrom === 'room') return;
+    const r = this.roll();
+    const room = Object.assign({}, st.draft, { script: r.book, cards: r.cards.slice(), random: true });
+    this.go('creating', { room: room, draft: null, cardsDraft: null });
+    this.after(1200, () => this.roomCreated(null));
   }
   diffRoom(a, b) {
     const D = this.data(); const out = [];
@@ -2757,6 +2761,8 @@ class FlowComponent extends DCLogic {
     const st = this.cur(); const d = st.draft; const room = Object.assign({}, d, { cards: d.cards.slice() });
     if (st.setupFrom === 'room') {
       const ch = this.diffRoom(st.room, d);
+      // a random trip whose 劇本 or story cards were changed by hand is not random any more
+      if (st.room.random && (d.script !== st.room.script || d.cards.join(',') !== st.room.cards.join(','))) room.random = false;
       this.go('room', { room: room, draft: null, cardsDraft: null });
       if (!ch.length) { this.flash('設定沒有改'); return; }
       if (st.mode === 'coop') this.resetReady('房主改了設定（' + ch.join('、') + '）');
@@ -2768,8 +2774,9 @@ class FlowComponent extends DCLogic {
   }
   roomCreated(ch) {
     const st = this.cur(); if (st.scr !== 'creating') return;
-    const coop = st.mode === 'coop';
-    const msg = coop ? '房間已建立（代碼 ' + st.room.code + '）' : '書房準備好了：個人書頁只有你';
+    const coop = st.mode === 'coop'; const R = st.room;
+    const drawn = R.random ? '隨機旅途：抽到〈' + this.data().scripts[R.script].name + '〉，' + (R.cards.length ? '故事卡 ' + this.cardNames(R.cards).join('、') : '沒有故事卡') : '';
+    const msg = drawn ? drawn + (coop ? '（代碼 ' + R.code + '）' : '') : (coop ? '房間已建立（代碼 ' + R.code + '）' : '書房準備好了：個人書頁只有你');
     this.go('room', { seats: [{ who: 'me', ch: ch || null, kit: null, extra: false }, null, null, null], players: ['me'], ready: { me: false }, host: 'me', role: 'host', hostChanged: false, invited: [], msg: msg });
     if (coop) this.after(2600, () => this.fakeJoin('a'));
   }
@@ -2803,6 +2810,7 @@ class FlowComponent extends DCLogic {
   }
   tapRoom(r) {
     if (r.state === 'live') { this.put({ dlg: { kind: 'spectate', room: r.id } }); return; }
+    if (this.roomN(r) >= 4) { this.flash('「' + r.name + '」人滿了（4／4）'); return; }
     if (r.priv) { this.put({ dlg: { kind: 'pass', room: r.id, val: '' } }); return; }
     this.enterGuest(r);
   }
@@ -2819,12 +2827,40 @@ class FlowComponent extends DCLogic {
     seats[me] = { who: 'me', ch: null, kit: null, extra: false };
     const ready = { me: false };
     r.members.forEach((m) => { ready[m.who] = true; });
+    const B = this.data().scripts[r.script];
     this.go('room', {
-      mode: 'coop', role: 'guest', host: r.members[0].who, seats: seats, players: r.members.map((m) => m.who).concat(['me']), ready: ready, hostChanged: false, invited: [], fromRandom: false,
+      mode: 'coop', role: 'guest', host: r.members[0].who, seats: seats, players: r.members.map((m) => m.who).concat(['me']), ready: ready, hostChanged: false, invited: [], watch: null,
       room: { script: r.script, diff: r.diff, cards: r.cards.slice(), name: r.name, pass: r.priv ? '（有密碼）' : '', secs: 15, code: r.code },
-      msg: '你加入了「' + r.name + '」（自動坐進 P' + (me + 1) + '）', toast: ''
+      msg: '你加入了「' + r.name + '」（自動坐進 P' + (me + 1) + '）' + (B.locked ? '：〈' + B.name + '〉你還沒解鎖，跟著房主玩' : ''), toast: ''
     });
     this.after(1000, () => this.say(r.members[0].who, '你好'));
+  }
+
+  // ---- 12/17 冒險中加入、觀戰：共寫篇章一律可以中途加入。加入後先觀戰（看得到故事和戰鬥，不能投票、操作），
+  // 房主在事件之間（不在戰鬥播放中）把空的角色分給你；沒有空的角色就一直觀戰。 ----
+  enterWatch(r) {
+    this.stopAll();
+    const free = r.party.findIndex((x) => !x.who);
+    this.go('watch', {
+      mode: 'coop', role: 'watch', host: r.party[0].who, seats: null, players: [], ready: {}, panel: null, info: null,
+      room: { script: r.script, diff: r.diff, cards: r.cards.slice(), name: r.name, pass: '', secs: 15, code: r.code },
+      watch: { room: r.id, phase: 'event', mine: null, free: free },
+      msg: '你加入了「' + r.name + '」：先觀戰', toast: ''
+    });
+    // the sketch's timeline: this event, then a battle (being played: nothing can be handed out), then the next event, where the host hands out the free character
+    this.after(2600, () => this.watchPhase('battle'));
+    this.after(6000, () => this.watchPhase('event'));
+    if (free >= 0) this.after(7400, () => this.watchGet());
+  }
+  watchPhase(ph) {
+    const st = this.cur(); if (st.scr !== 'watch') return;
+    this.put({ watch: Object.assign({}, st.watch, { phase: ph }), msg: ph === 'battle' ? '戰鬥開始：播放中房主不能分配角色' : '戰鬥結束，回到故事' });
+  }
+  watchGet() {
+    const st = this.cur(); if (st.scr !== 'watch' || st.watch.free < 0 || st.watch.phase !== 'event') return;
+    const r = this.data().rooms.find((x) => x.id === st.watch.room); const i = st.watch.free; const ch = this.presetChar(r.party[i].ch);
+    this.put({ watch: Object.assign({}, st.watch, { mine: i }), msg: this.name(r.party[0].who) + '（房主）把 P' + (i + 1) + '・' + ch.name + ' 分給你了' });
+    this.flash('你現在操作 P' + (i + 1) + '・' + ch.name + '：可以投票、檢定了');
   }
 
   // ---- characters ----
@@ -2917,7 +2953,7 @@ class FlowComponent extends DCLogic {
   shiftScript(dx) {
     const st = this.cur(); const D = this.data(); const open = this.openBooks();
     const k = open.indexOf(st.room.script); const nk = open[((k < 0 ? 0 : k) + dx + open.length) % open.length];
-    const room = Object.assign({}, st.room, { script: nk });
+    const room = Object.assign({}, st.room, { script: nk, random: false });
     this.put({ room: room });
     if (st.mode === 'coop') this.resetReady('房主換了劇本（' + D.scripts[nk].name + '）');
     else this.put({ msg: '換了劇本：' + D.scripts[nk].name });
@@ -3042,12 +3078,13 @@ class FlowComponent extends DCLogic {
   }
   leave() {
     const st = this.cur(); this.stopAll();
-    const base = { seats: null, players: [], ready: {}, room: null, host: null, role: null, bubble: null, msg: '', info: null };
+    const base = { seats: null, players: [], ready: {}, room: null, host: null, role: null, bubble: null, msg: '', info: null, watch: null };
+    if (st.role === 'watch') { this.go('lib', base); this.flash('你離開了觀戰'); return; }
     if (st.mode === 'coop') {
       this.go('lib', base);
       this.flash(st.host === 'me' ? '你離開了書房：房間解散，其他人回書館並看到「房主已離開房間」' : '你離開了書房，你的位置空出來了');
     } else {
-      this.go(st.fromRandom ? 'title' : 'mode', Object.assign(base, { fromRandom: false }));
+      this.go('mode', base);
       this.flash('離開了書房（書房不存檔）');
     }
   }
@@ -3103,7 +3140,7 @@ class FlowComponent extends DCLogic {
     a[k] = nv; this.editDraft({ attrs: a });
   }
   infoWhy(d) {
-    if (d.kind !== 'custom') return this.isLocked(d.key) ? '先解鎖這個角色' : '';
+    if (d.kind !== 'custom') return '';
     if (!String(d.name || '').trim()) return '先取個名字';
     const sum = d.attrs.reduce((s, x) => s + x, 0);
     if (sum !== 12) return '六屬性還有 ' + (12 - sum) + ' 點沒分配（總和要是 12）';
@@ -3143,14 +3180,6 @@ class FlowComponent extends DCLogic {
     const changed = !s.ch || this.sig(s.ch) !== this.sig(this.draftChar(inf.draft));
     this.go('room', { info: null });
     if (changed) this.flash(s.ch ? '角色沒有換：要換就在角色資訊按「下一步」' : '還沒選角色：選好按「下一步」才算');
-  }
-  unlockChar() {
-    const st = this.cur(); const key = st.info.draft.key; const P = this.data().presets[key];
-    if (!P || !this.isLocked(key) || P.hidden) return;
-    if (st.shards < P.cost) { this.flash('記憶碎片不夠：還差 ' + (P.cost - st.shards)); return; }
-    this.put({ shards: st.shards - P.cost, unlocked: st.unlocked.concat([key]) });
-    this.setInfo({ draft: this.draftOf('p:' + key), openTag: null });
-    this.flash('解鎖了' + P.name + '（花了 ' + P.cost + ' 個記憶碎片，還剩 ' + (st.shards - P.cost) + '）');
   }
   openPk(kind, slot) {
     if (this.cur().info.draft.kind !== 'custom') { this.flash('預設角色只能看：特質是預先設定好的'); return; }
@@ -3266,8 +3295,14 @@ class FlowComponent extends DCLogic {
     const sel = (on) => ({ pressed: on ? 'true' : 'false', bd: on ? '#1D6A72' : '#CBBFAE', bg: on ? '#DCEBEC' : '#FFFFFF' });
     if (g.kind === 'leave') {
       const coop = st.mode === 'coop'; const host = st.host === 'me';
-      v.dlgTitle = '離開書房？';
-      v.dlgLines = [this.line(coop ? (host ? '你是房主：離開房間會解散，其他人回書館並看到「房主已離開房間」。' : '離開後你的位置會空出來。') : (st.fromRandom ? '回到大廳。' : '回到選模式。'), true), this.line('書房不存檔。')];
+      if (st.role === 'watch') {
+        const mine = st.watch.mine !== null;
+        v.dlgTitle = mine ? '離開冒險？' : '離開觀戰？';
+        v.dlgLines = [this.line(mine ? '你操作的角色留在隊伍裡，由房主再分給別人（分之前暫由房主操作）。' : '回到書館。', true), this.line(mine ? '回到書館。進度存在房主那邊。' : '觀戰不佔你的存檔欄位。')];
+      } else {
+        v.dlgTitle = '離開書房？';
+        v.dlgLines = [this.line(coop ? (host ? '你是房主：離開房間會解散，其他人回書館並看到「房主已離開房間」。' : '離開後你的位置會空出來。') : '回到選模式。', true), this.line('書房不存檔。')];
+      }
       v.dlgHasActs = true; v.dlgActs = [act('留下', close), act('離開', () => this.leave(), 'danger')];
     } else if (g.kind === 'assign') {
       const i = g.seat; const s = st.seats[i];
@@ -3294,7 +3329,7 @@ class FlowComponent extends DCLogic {
       v.dlgTitle = '角色數和敵人強度';
       v.dlgLines = [
         this.line('現在 ' + n + ' 個角色：敵人體力 ×' + this.fmt(E.hp) + '、護甲 ×' + this.fmt(E.arm) + '、抗性 +' + E.res + '%。', true),
-        this.line('難度' + df.name + (df.mul === 1 ? '：不變。' : '：體力、護甲、造成的傷害再 ×' + df.mul + '（跟人數倍率相乘），體力合計 ×' + this.fmt(E.tot) + '。')),
+        this.line('難度' + df.name + (df.mul === 1 ? '：不變。' : '：體力、護甲、造成的傷害再 ×' + df.mul + '（跟人數倍率相乘），體力合計 ×' + this.fmt(E.tot) + '；' + df.rw + '。')),
         this.line('角色越多敵人越強；多操作的角色、瀕死與失控的角色都算。公式見 09 的人數縮放：體力 ×(1＋0.8×(n−1))、護甲 ×(1＋0.15×(n−1))、抗性 ＋12%×(n−1)（最多 75%）；n 是開戰時參戰的角色數，戰鬥中不重算。'),
         this.line('讀取畫面會再提示一次。')
       ];
@@ -3310,14 +3345,14 @@ class FlowComponent extends DCLogic {
       const G = g.g === 'coop' ? '共寫篇章' : '個人書頁'; const list = st.saves[g.g];
       if (g.sel === null || g.sel === undefined) {
         v.dlgTitle = '存檔欄位滿了';
-        v.dlgLines = [this.line(G + '的 ' + list.length + ' 格都有存檔。要開新的旅途，先選一格覆蓋。', true), this.line('格數和滿了怎麼辦還沒定，草圖先這樣做；選了之後還會再確認一次。')];
+        v.dlgLines = [this.line(G + '的 ' + list.length + ' 格都有存檔。要開新的旅途，先選一格覆蓋。', true), this.line('選了之後還會再確認一次。')];
         v.dlgOpts = list.map((s, k) => this.opt({ label: '第 ' + (k + 1) + ' 格：' + this.saveTitle(s), sub: this.saveWho(g.g, s) + '・' + s.when, click: () => this.put({ dlg: Object.assign({}, g, { sel: k }) }) }));
         v.dlgHasActs = true; v.dlgActs = [act('返回', close)];
       } else {
         const k = g.sel; const s = list[k];
         v.dlgTitle = '覆蓋第 ' + (k + 1) + ' 格？';
         v.dlgLines = [this.line(this.saveTitle(s) + '・' + this.saveWho(g.g, s) + '的進度會被新的旅途蓋掉，蓋掉就沒了。', true, '#9B2C2C'),
-          this.line(g.then === 'random' ? '隨機旅途按「出發」就開始，這格馬上換成新的旅途。' : '到書房按「啟程」時才會覆蓋；在那之前回到大廳，這格還在。')];
+          this.line('到書房按「啟程」時才會覆蓋；在那之前回到大廳，這格還在。')];
         v.dlgHasActs = true; v.dlgActs = [act('換一格', () => this.put({ dlg: Object.assign({}, g, { sel: null }) })), act('覆蓋這格', () => this.owGo(g.g, k, g.then), 'danger')];
       }
       v.dlgTop = 150;
@@ -3329,62 +3364,53 @@ class FlowComponent extends DCLogic {
         this.line('草圖沒畫讀取後的書房。')];
       v.dlgHasActs = true; v.dlgActs = [act('知道了', close, 'main')];
     } else if (g.kind === 'spectate') {
-      const r = D.rooms.find((x) => x.id === g.room);
-      v.dlgTitle = '冒險中的隊伍';
-      v.dlgLines = [this.line('「' + r.name + '」正在冒險：共寫篇章一律可以中途加入，加入後先觀戰，房主在事件之間（不在戰鬥播放中）把角色分給你。', true), this.line('草圖沒畫冒險中的畫面。篩選的「冒險中」可以把這類隊伍拿掉。')];
-      v.dlgHasActs = true; v.dlgActs = [act('知道了', close, 'main')];
+      const r = D.rooms.find((x) => x.id === g.room); const B = D.scripts[r.script]; const free = r.party.some((x) => !x.who);
+      v.dlgTitle = '加入冒險中的隊伍？';
+      v.dlgLines = [
+        this.line('「' + r.name + '」正在冒險：〈' + B.name + '〉' + r.chapter + '・' + this.roomN(r) + ' 人', true),
+        this.line('加入後先觀戰：看得到故事和戰鬥，不能投票、不能操作。房主在事件之間（不在戰鬥播放中）把角色分給你。'),
+        this.line(free ? '這一隊有 1 個角色原本的人離開了，現在暫由房主操作。' : '這一隊 4 個角色都有人操作：沒有空的角色，加入後會一直觀戰。', true, free ? '#1D6A72' : '#9B2C2C')
+      ];
+      v.dlgHasActs = true; v.dlgActs = [act('取消', close), act('加入觀戰', () => this.enterWatch(r), 'main')];
     }
     return v;
   }
 
   titleVals(st) {
-    const D = this.data(); const IMG = this.img(); const L = this.latestSave(st); const cnt = this.saveCount(st);
-    const v = {
-      fragAria: '記憶碎片 ' + st.shards + '，點一下打開', shards: st.shards, openFrag: () => this.openBlank('frag'),
+    const IMG = this.img(); const L = this.latestSave(st); const cnt = this.saveCount(st);
+    return {
+      openOptions: () => this.openBlank('options'), gearImg: this.gearImg(),
       hasSave: !!L, saveAria: L ? '繼續旅途：一共 ' + cnt + ' 個存檔，最近的是' + this.saveTitle(L.s) + '・' + L.s.who : '', saveImg: L ? IMG[L.s.img] : '',
       saveText: L ? this.saveTitle(L.s) + '・' + L.s.who + (L.g === 'coop' ? '（共寫篇章）' : '') : '', saveCount: cnt + ' 個存檔',
-      continueTrip: () => this.go('saves'),
-      newTrip: () => this.newTrip(), toRandom: () => this.toRandom(),
-      tModal: !!st.tph && !st.dlg, tRandom: st.tph === 'random', tQuit: st.tph === 'quit', tLabel: st.tph === 'quit' ? '旅途結束' : '隨機旅途',
-      tClose: () => this.put({ tph: null }), rndGo: () => this.rndGo(), reroll: () => this.reroll(),
-      quitText: st.quit ? st.quit.text : '', quitN: st.quit ? st.quit.n : 0, quitSlot: st.quit ? st.quit.slot : '',
-      rnd: null
+      continueTrip: () => this.go('saves', { savesTab: L ? L.g : 'solo' }),
+      newTrip: () => this.newTrip(),
+      tModal: st.tph === 'quit' && !st.dlg, tQuit: st.tph === 'quit', tLabel: '旅途結束',
+      tClose: () => this.put({ tph: null }),
+      quitText: st.quit ? st.quit.text : '', quitN: st.quit ? st.quit.n : 0, quitSlot: st.quit ? st.quit.slot : ''
     };
-    if (st.tph === 'random' && st.rnd) {
-      const r = st.rnd; const B = D.scripts[r.book]; const ch = this.rndChar(r.who);
-      const notes = [];
-      if (!this.hasFree('solo')) notes.push({ t: '個人書頁的存檔欄位滿了：按「出發」會先請你選一格覆蓋。', c: '#9B2C2C' });
-      notes.push({ t: '按「出發」直接開始，不進書房。隊伍只有這 1 個角色；初始物資由程式照「自動配置」的挑法配好，擺進憶痕，誓約貼在能貼的物資上。', c: '#5E544B' });
-      notes.push({ t: '隨機旅途也存在個人書頁的存檔欄位（草圖的做法）。', c: '#8C7F6E' });
-      v.rnd = {
-        book: B.name, bookImg: IMG[B.art], cards: r.cards.length ? '夾入故事卡 ' + r.cards.length + ' 張' : '不夾故事卡',
-        char: ch.name, kind: ch.kind === 'preset' ? '預設角色' : '自訂角色', charImg: this.lookImg(ch.look), normals: ch.normal.join('・'), special: ch.special, notes: notes,
-        diffs: D.diffs.map((x, i) => { const on = i === (st.rndDiff == null ? 1 : st.rndDiff); return { name: x.name, sub: x.sub, on: on ? 'true' : 'false', bd: on ? '2px solid #1D6A72' : '1px solid #CBBFAE', bg: on ? '#DCEBEC' : '#FFFDF8', c: on ? '#134A50' : '#5E544B', click: () => this.put({ rndDiff: i }) }; })
-      };
-    }
-    return v;
   }
 
-  // 繼續旅途：存檔欄位分兩組（第 105 題 B）
+  // 繼續旅途：存檔欄位分兩組（第 105 題 B），各 5 格，做成兩個分頁（打開時在最近那個存檔的分頁）
   savesVals(st) {
-    const IMG = this.img();
-    const group = (g, title, note) => {
-      const list = st.saves[g];
-      return {
-        title: title, count: list.filter((s) => s).length + '／' + list.length + ' 格', note: note,
-        slots: list.map((s, k) => (s ? {
-          filled: true, empty: false, img: IMG[s.img], title: this.saveTitle(s), tag: g === 'coop' ? '共寫篇章・' + s.p + ' 人' : '個人書頁',
-          tagBg: g === 'coop' ? '#F3D9A4' : '#DCEBEC', tagC: g === 'coop' ? '#7A4510' : '#134A50',
-          sub: g === 'coop' ? s.who + '（你）・' + (s.mates.length ? s.mates.join('、') : '只有你') : s.who + (s.n > 1 ? ' 等 ' + s.n + ' 個角色' : ''),
-          when: '第 ' + (k + 1) + ' 格・' + s.when, aria: title + '第 ' + (k + 1) + ' 格：' + this.saveTitle(s) + '，' + this.saveWho(g, s) + '，' + s.when + (g === 'coop' ? '，點一下看讀取方式' : '，點一下繼續'),
-          click: () => this.openSave(g, k)
-        } : { filled: false, empty: true, label: '第 ' + (k + 1) + ' 格・空' }))
-      };
+    const IMG = this.img(); const g = st.savesTab || 'solo'; const list = st.saves[g];
+    const title = g === 'coop' ? '共寫篇章' : '個人書頁';
+    const tab = (k, label) => {
+      const on = g === k; const n = st.saves[k].filter((s) => s).length;
+      return { label: label, count: n + '／' + st.saves[k].length, sel: on ? 'true' : 'false', click: () => this.put({ savesTab: k }),
+        bd: on ? '#CBBFAE' : 'transparent', bg: on ? '#FFFDF8' : 'transparent', c: on ? '#2A2420' : '#5E544B',
+        cBg: on ? (k === 'coop' ? '#F3D9A4' : '#DCEBEC') : '#E4D9C6', cC: on ? (k === 'coop' ? '#7A4510' : '#134A50') : '#5E544B' };
     };
-    return { saveGroups: [
-      group('solo', '個人書頁', '點一下從上次停下的地方繼續。隨機旅途也存在這裡。'),
-      group('coop', '共寫篇章（你當房主的）', '共寫篇章的存檔只在房主那邊；加入別人房間玩的進度，存在那位房主那邊。')
-    ] };
+    return {
+      saveTabs: [tab('solo', '個人書頁'), tab('coop', '共寫篇章')], saveTabLabel: title + '的存檔',
+      saveNote: g === 'coop' ? '你當房主的共寫篇章。存檔只在房主那邊；加入別人房間玩的進度，存在那位房主那邊。點存檔看讀取方式。' : '點一下從上次停下的地方繼續。',
+      saveSlots: list.map((s, k) => (s ? {
+        filled: true, empty: false, img: IMG[s.img], title: this.saveTitle(s), tag: g === 'coop' ? '共寫篇章・' + s.p + ' 人' : '個人書頁',
+        tagBg: g === 'coop' ? '#F3D9A4' : '#DCEBEC', tagC: g === 'coop' ? '#7A4510' : '#134A50',
+        sub: g === 'coop' ? s.who + '（你）・' + (s.mates.length ? s.mates.join('、') : '只有你') : s.who + (s.n > 1 ? ' 等 ' + s.n + ' 個角色' : ''),
+        when: '第 ' + (k + 1) + ' 格・' + s.when, aria: title + '第 ' + (k + 1) + ' 格：' + this.saveTitle(s) + '，' + this.saveWho(g, s) + '，' + s.when + (g === 'coop' ? '，點一下看讀取方式' : '，點一下繼續'),
+        click: () => this.openSave(g, k)
+      } : { filled: false, empty: true, label: '第 ' + (k + 1) + ' 格・空' }))
+    };
   }
 
   setupVals(st) {
@@ -3406,7 +3432,9 @@ class FlowComponent extends DCLogic {
       bookPrev: () => this.pickBook(sel - 1), bookNext: () => this.pickBook(sel + 1),
       dots: D.scripts.map((b, i) => ({ w: i === sel ? 18 : 6, c: i === sel ? '#1D6A72' : '#CBBFAE' })),
       bk: { name: B.locked ? B.name + '（未解鎖）' : B.name, hook: B.hook, open: !B.locked, closed: B.locked, stars: B.stars, ends: B.ends, tags: B.tags.join('、'), titleColor: B.locked ? '#8C7F6E' : '#2A2420' },
-      diffs: D.diffs.map((x, i) => ({ name: x.name, sub: x.sub, on: i === d.diff ? 'true' : 'false', bd: i === d.diff ? '2px solid #1D6A72' : '1px solid #CBBFAE', bg: i === d.diff ? '#DCEBEC' : '#FFFDF8', c: i === d.diff ? '#134A50' : '#5E544B', click: () => this.setDraft({ diff: i }) })),
+      diffs: D.diffs.map((x, i) => ({ name: x.name, sub: x.sub, rw: x.rw, on: i === d.diff ? 'true' : 'false', bd: i === d.diff ? '2px solid #1D6A72' : '1px solid #CBBFAE', bg: i === d.diff ? '#DCEBEC' : '#FFFDF8', c: i === d.diff ? '#134A50' : '#5E544B', click: () => this.setDraft({ diff: i }) })),
+      canRandom: !edit, randomTrip: () => this.randomTrip(),
+      randomSub: '抽劇本和故事卡（0～3 張），難度用上面選的，直接' + (coop ? '建立房間' : '進書房'),
       setupEdit: edit && coop, setupEditNote: this.editNote(),
       setupBack: () => this.setupBack(), setupNext: () => this.setupNext(),
       setupOkDis: B.locked ? 'true' : 'false', setupOkBg: B.locked ? '#5E544B' : '#1D6A72', setupOkC: B.locked ? '#B9AC98' : '#FFFFFF',
@@ -3482,36 +3510,26 @@ class FlowComponent extends DCLogic {
     const v = { iTabs: [tabBtn('preset', '預設角色'), tabBtn('custom', '自訂角色')], iTabPreset: inf.tab === 'preset', iTabCustom: inf.tab === 'custom' };
     const SP = d.special ? this.sp(d.special) : null;
     if (inf.tab === 'preset') {
-      const P = D.presets[d.key]; const hid = !!P.hidden; const lockedP = this.isLocked(d.key);
+      const P = D.presets[d.key];
+      // 12/17: every preset character can be picked from the start (unlocking comes later, with the 局外成長 and 營利 plans)
       v.roster = D.presetOrder.map((k) => {
-        const Q = D.presets[k]; const on = inf.sel === 'p:' + k; const lk = this.isLocked(k);
+        const Q = D.presets[k]; const on = inf.sel === 'p:' + k;
         return {
-          sel: on ? 'true' : 'false', aria: Q.name + (lk ? '（未解鎖）' : '') + (on ? '，選取中' : ''), pick: () => this.selCard('p:' + k),
-          border: on ? '3px solid #1D6A72' : (lk ? '1px dashed #B9AC98' : '1px solid #CBBFAE'), img: this.lookImg(Q.look),
-          filter: Q.hidden ? 'brightness(0) opacity(.6)' : (lk ? 'brightness(.35) grayscale(1)' : 'none'),
-          fg: lk ? '#CBBFAE' : '#FFFFFF', short: Q.name, locked: lk
+          sel: on ? 'true' : 'false', aria: Q.name + (on ? '，選取中' : ''), pick: () => this.selCard('p:' + k),
+          border: on ? '3px solid #1D6A72' : '1px solid #CBBFAE', img: this.lookImg(Q.look), filter: 'none', fg: '#FFFFFF', short: Q.name, locked: false
         };
       });
       v.p = {
-        img: this.lookImg(P.look), filter: hid ? 'brightness(0) opacity(.55)' : (lockedP ? 'grayscale(.8) brightness(.6)' : 'none'),
-        name: P.name + (lockedP && !hid ? '（未解鎖）' : ''), bio: P.bio,
-        tags: hid ? [this.chip('h', 'hidden', '？？？', '解鎖後揭曉。', true)] : this.traitChips(d, true),
-        attrNote: hid ? '解鎖後揭曉' : '02 的原型數值（總和 12，之後再調）',
+        img: this.lookImg(P.look), filter: 'none', name: P.name, bio: P.bio, tags: this.traitChips(d, true),
+        attrNote: '02 的原型數值（總和 12，之後再調）',
         stats: D.attrNames.map((k, j) => ({
-          aria: k + ' ' + (hid ? '？' : d.attrs[j]) + '，點一下看說明', open: hid ? () => this.flash('解鎖後揭曉') : () => this.openAi(j, d.attrs[j]),
-          icon: IMG[D.attrImg[j]], k: k, v: hid ? '?' : d.attrs[j],
-          cells: [0, 1, 2, 3, 4].map((q) => ({ bg: !hid && q < d.attrs[j] ? '#C98A2E' : '#EFE7D8' }))
+          aria: k + ' ' + d.attrs[j] + '，點一下看說明', open: () => this.openAi(j, d.attrs[j]),
+          icon: IMG[D.attrImg[j]], k: k, v: d.attrs[j],
+          cells: [0, 1, 2, 3, 4].map((q) => ({ bg: q < d.attrs[j] ? '#C98A2E' : '#EFE7D8' }))
         })),
-        oath: SP ? SP.oath.name : '？？？', oathFx: SP ? '能貼在帶「' + SP.oath.tag + '」的物資上；' + SP.oathFx : '解鎖後揭曉',
-        foot: hid ? '企劃文件叫「未命名」的預設角色；示意圖寫多周目後才會揭曉。'
-          : '名字、介紹照示意圖，立繪是佔位圖。預設角色的特殊、普通特質由企劃從特質一覽配好，玩家不能改；這裡配的是舉例。點特質看說明、點屬性看屬性說明。同一張角色卡可以重複選。'
+        oath: SP.oath.name, oathFx: '能貼在帶「' + SP.oath.tag + '」的物資上；' + SP.oathFx,
+        foot: '名字、介紹照示意圖，立繪是佔位圖。預設角色的特殊、普通特質由企劃從特質一覽配好，玩家不能改；這裡配的是舉例。點特質看說明、點屬性看屬性說明。同一張角色卡可以重複選。原型的預設角色一開始全部都能選。'
       };
-      if (lockedP) {
-        const can = !hid && st.shards >= P.cost;
-        Object.assign(v, { iActNext: false, iActBuy: can, iActNo: !can, iCost: P.cost, unlockChar: () => this.unlockChar(),
-          iNoText: hid ? '多周目後才會揭曉' : '記憶碎片不夠（還差 ' + (P.cost - st.shards) + '）',
-          iNoWhy: () => this.flash(hid ? '這個角色要多周目後才會揭曉（示意圖的例子）' : '記憶碎片不夠：旅途結束時會拿到記憶碎片') });
-      }
     } else {
       const sum = d.attrs.reduce((s, x) => s + x, 0); const left = 12 - sum;
       v.cList = st.customs.map((c) => {
@@ -3548,7 +3566,7 @@ class FlowComponent extends DCLogic {
     }
     if (!('iActNext' in v)) {
       const why = this.infoWhy(d);
-      Object.assign(v, { iActNext: true, iActBuy: false, iActNo: false, iCost: 0, iNextDis: why ? 'true' : 'false', iNextBg: why ? '#5E544B' : '#1D6A72', iNextC: why ? '#B9AC98' : '#FFFFFF', iHasWhy: !!why, iWhy: why, infoNext: () => this.infoNext() });
+      Object.assign(v, { iActNext: true, iNextDis: why ? 'true' : 'false', iNextBg: why ? '#5E544B' : '#1D6A72', iNextC: why ? '#B9AC98' : '#FFFFFF', iHasWhy: !!why, iWhy: why, infoNext: () => this.infoNext() });
     }
     Object.assign(v, {
       iNameInput: (e) => this.editDraft({ name: String((e && e.target && e.target.value) || '').slice(0, 8) }),
@@ -3581,7 +3599,7 @@ class FlowComponent extends DCLogic {
         ai: {
           n: D.attrNames[j], v: st.ai.v, icon: IMG[D.attrImg[j]], rows: [
             { tag: '檢定', text: A.check, bd: '#C98A2E', tc: '#7A4510', c: '#2A2420' },
-            { tag: '效果', text: '屬性用在檢定，也可以讓物資效果隨屬性變強（例：巨劍傷害＋力量 × 3）。見 02。', bd: '#C98A2E', tc: '#7A4510', c: '#2A2420' },
+            { tag: '效果', text: '屬性用在檢定，也可以讓物資效果隨屬性變強（例：巨劍傷害＋力量 × 3）。' + (A.cap || '') + '見 02。', bd: '#C98A2E', tc: '#7A4510', c: '#2A2420' },
             { tag: '示意圖', text: A.mock + '（10 月示意圖寫的效果，舊的 10 點制，還沒定）', bd: '#D9CFBF', tc: '#8C7F6E', c: '#8C7F6E' }
           ]
         }
@@ -3590,25 +3608,67 @@ class FlowComponent extends DCLogic {
     return v;
   }
 
+  // 12/17 觀戰畫面：冒險畫面還沒畫，這裡只畫觀戰和分到角色前後要看得到的東西（名牌、現在的事件或戰鬥、你的狀態）
+  watchVals(st) {
+    const D = this.data(); const w = st.watch; const r = D.rooms.find((x) => x.id === w.room); const B = D.scripts[r.script];
+    const battle = w.phase === 'battle'; const mine = w.mine; const hostName = this.name(r.party[0].who);
+    // 生命珠、理智珠的數字是舉例
+    const hp = [[4, 5], [3, 4], [5, 5], [2, 4]]; const san = [[3, 4], [4, 4], [2, 3], [3, 3]];
+    const orbs = (a, b, c) => Array.from({ length: b }, (_, q) => ({ bg: q < a ? c : 'transparent', bd: c }));
+    const plates = r.party.map((x, i) => {
+      const ch = this.presetChar(x.ch); const me = mine === i;
+      const who = me ? '你' : (x.who ? this.name(x.who) + (i === 0 ? '（房主）' : '') : '暫由房主操作');
+      return {
+        seat: 'P' + (i + 1), color: D.seatColors[i], name: ch.name, img: this.lookImg(ch.look), who: who,
+        whoC: me ? '#1D6A72' : (x.who ? '#5E544B' : '#9B2C2C'), hp: orbs(hp[i][0], hp[i][1], '#B4472E'), san: orbs(san[i][0], san[i][1], '#3E6FB0'),
+        bd: me ? '3px solid ' + D.seatColors[i] : '1px solid #CBBFAE', bg: me ? '#FFFDF8' : '#F7F1E6',
+        aria: 'P' + (i + 1) + '，' + ch.name + '，' + (me ? '你操作' : (x.who ? this.name(x.who) + '操作' : '原本的人離開了，暫由房主操作')) + '，生命 ' + hp[i][0] + '／' + hp[i][1] + '，理智 ' + san[i][0] + '／' + san[i][1]
+      };
+    });
+    const vote = (t) => ({ t: t, dis: mine === null ? 'true' : 'false', bd: mine === null ? '#D9CFBF' : '#1D6A72', bg: mine === null ? '#F4EEE2' : '#FFFFFF', c: mine === null ? '#A89A86' : '#2A2420',
+      click: () => this.flash(mine === null ? '觀戰中不能投票：房主把角色分給你之後才能投' : '草圖到這裡為止：投票在冒險畫面') });
+    let wsTitle; let wsText; let wsBg; let wsBd; let wsC;
+    if (mine !== null) {
+      const ch = this.presetChar(r.party[mine].ch);
+      wsTitle = '你操作 P' + (mine + 1) + '・' + ch.name; wsBg = '#DCEBEC'; wsBd = '#1D6A72'; wsC = '#134A50';
+      wsText = '從這個事件起可以投票、檢定，戰鬥前的整備也輪到你。角色和憶痕是接手原本的樣子，不能換角色。';
+    } else {
+      wsTitle = '你在觀戰'; wsBg = '#FFFDF8'; wsBd = '#C98A2E'; wsC = '#7A4510';
+      wsText = w.free >= 0
+        ? (battle ? '戰鬥播放中，房主不能分配角色；回到事件之間，房主才能把 P' + (w.free + 1) + ' 分給你。' : '房主會在事件之間（不在戰鬥播放中）把角色分給你。這一隊的 P' + (w.free + 1) + ' 原本的人離開了，現在暫由房主（' + hostName + '）操作。')
+        : '這一隊 4 個角色都有人操作：沒有空的角色就一直觀戰，等有人離開、房主把角色分給你。';
+    }
+    return {
+      watchMsg: st.msg || '—', plates: plates,
+      stKicker: battle ? '戰鬥' : '〈' + B.name + '〉' + r.chapter + '・事件', stTitle: battle ? '戰鬥播放中' : r.event,
+      stText: battle ? '觀戰的人也看得到戰鬥（演出和加速照一般的規則）。' : '（冒險畫面還沒畫：這裡是故事捲軸，觀戰的人看得到全部的內容。）',
+      stBattle: battle, stVote: !battle, votes: r.choices.map(vote),
+      voteNote: mine === null ? '觀戰中不能投票' : '投一票（倒數 20 秒）', voteC: mine === null ? '#8C7F6E' : '#1D6A72',
+      wsTitle: wsTitle, wsText: wsText, wsBg: wsBg, wsBd: wsBd, wsC: wsC,
+      watchChat: () => this.put({ dlg: { kind: 'chat' } }), watchLeave: () => this.put({ dlg: { kind: 'leave' } })
+    };
+  }
+
   renderVals() {
     const st = this.cur(); const D = this.data(); const S = st.scr; const coop = st.mode === 'coop'; const IMG0 = this.img();
     const v = {
       img: this.img(),
-      isTitle: S === 'title', isMode: S === 'mode', isSaves: S === 'saves', isBlank: S === 'blank', isLib: S === 'lib', isCond: S === 'cond', isSetup: S === 'setup', isCards: S === 'cards', isCreating: S === 'creating', isRoom: S === 'room', isInfo: S === 'info', isLoading: S === 'loading',
-      hasHdr: ['mode', 'saves', 'blank', 'lib', 'cond', 'setup', 'cards', 'room', 'info'].indexOf(S) >= 0,
+      isTitle: S === 'title', isMode: S === 'mode', isSaves: S === 'saves', isBlank: S === 'blank', isLib: S === 'lib', isCond: S === 'cond', isSetup: S === 'setup', isCards: S === 'cards', isCreating: S === 'creating', isRoom: S === 'room', isInfo: S === 'info', isLoading: S === 'loading', isWatch: S === 'watch',
+      hasHdr: ['mode', 'saves', 'blank', 'lib', 'cond', 'setup', 'cards', 'room', 'info', 'watch'].indexOf(S) >= 0,
       pickSolo: () => this.pickSolo(),
       pickCoop: () => this.go('lib', { mode: 'coop' }),
-      toast: st.toast, hasToast: !!st.toast && S !== 'items', toastTop: S === 'room' ? 604 : (S === 'title' ? 330 : (S === 'mode' ? 700 : 650)),
+      toast: st.toast, hasToast: !!st.toast && S !== 'items', toastTop: S === 'watch' ? 676 : S === 'room' ? 604 : (S === 'title' ? 330 : (S === 'mode' ? 700 : 650)),
       showPanel: false, showDlg: false, pkOpen: false, aiOpen: false
     };
     // header
     let ht = ''; let hs = ''; let hc = ''; let hcb = 'transparent'; let hb = null; let hbl = ''; let hba = '';
-    const blank = S === 'blank' ? ({ frag: ['記憶碎片', 'frag', '記憶碎片（局外資源，旅途結束時拿到）的頁面還沒做。'] }[st.blank] || ['（空頁）', 'frag', '']) : null;
+    const blank = S === 'blank' ? ({ options: ['選項', 'gear', '設定（閱讀與戰鬥、聲音與觸感、其他）和改暱稱。從大廳打開時，沒有旅途中才有的「本次旅途」那一區。', '選項的頁面還沒做，先放空頁。'] }[st.blank] || ['（空頁）', 'gear', '', '']) : null;
     if (S === 'mode') { ht = '選擇模式'; hs = '新旅途'; hb = () => this.go('title'); hbl = '大廳'; hba = '回到大廳'; }
     if (S === 'saves') { ht = '繼續旅途'; hs = '選一個存檔'; hb = () => this.go('title'); hbl = '大廳'; hba = '回到大廳'; }
     if (S === 'blank') { ht = blank[0]; hs = '還沒做'; hb = () => this.go('title'); hbl = '大廳'; hba = '回到大廳'; }
     if (S === 'lib') { ht = '書館'; hs = '線上大廳'; hc = '共寫篇章'; hcb = '#7A4510'; hb = () => this.go('mode'); hbl = '模式'; hba = '回到選模式'; }
     if (S === 'cond' || S === 'setup' || S === 'cards') { ht = '書房設定'; hs = this.stepLabel(st); hc = coop ? '共寫篇章' : '個人書頁'; hcb = coop ? '#7A4510' : '#1D6A72'; hb = () => this.setupBack(); hbl = '返回'; hba = this.backAria(st); }
+    if (S === 'watch') { const mine = st.watch.mine !== null; ht = mine ? '冒險中' : '觀戰中'; hs = st.room.name; hc = '共寫篇章'; hcb = '#7A4510'; }
     if (S === 'room') { ht = '書房'; hs = coop ? st.room.name : '隊伍大廳'; hc = coop ? '代碼 ' + st.room.code : '個人書頁'; hcb = coop ? '#7A4510' : '#1D6A72'; }
     if (S === 'info') { ht = '角色資訊'; hc = 'P' + (st.info.seat + 1) + '・你操作'; hcb = D.seatColors[st.info.seat]; hb = () => this.infoBack(); hbl = '書房'; hba = '回書房（沒按下一步就不換角色）'; }
     Object.assign(v, { hdrTitle: ht, hdrSub: hs, hdrChip: hc, hdrChipBg: hcb, hdrHasBack: !!hb, hdrBack: hb || (() => {}), hdrBackLabel: hbl, hdrBackAria: hba });
@@ -3623,10 +3683,12 @@ class FlowComponent extends DCLogic {
       });
     }
     if (S === 'saves') Object.assign(v, this.savesVals(st));
-    if (S === 'blank') Object.assign(v, { blankTitle: blank[0], blankImg: IMG0[blank[1]], blankText: blank[2], blankBack: () => this.go('title') });
+    if (S === 'blank') Object.assign(v, { blankTitle: blank[0], blankImg: blank[1] === 'gear' ? this.gearImg() : IMG0[blank[1]], blankText: blank[2], blankNote: blank[3], blankBack: () => this.go('title') });
+    if (S === 'watch') Object.assign(v, this.watchVals(st));
 
     if (S === 'lib') {
-      const L = st.lib; const open = this.openBooks();
+      // 12/17: the 劇本 filter goes through every 劇本 (rooms with a 劇本 you have not unlocked can be joined too), not the hidden one
+      const L = st.lib; const open = []; D.scripts.forEach((b, i) => { if (!b.hidden) open.push(i); });
       const chip = (label, on, click, aria) => ({ label: label, click: click, aria: aria, bd: on ? '#1D6A72' : '#8C7F6E', bg: on ? '#DCEBEC' : '#FFFDF8', c: '#2A2420' });
       const fBook = L.fScript ? open[L.fScript - 1] : null;
       const list = D.rooms.filter((r) => (L.showPriv || !r.priv) && (L.showLive || r.state !== 'live') && (fBook === null || r.script === fBook) && (!L.fDiff || r.diff === L.fDiff - 1) && (!L.fSeat || this.roomN(r) < 4));
@@ -3649,9 +3711,9 @@ class FlowComponent extends DCLogic {
           const cardTxt = r.cards.length ? '故事卡 ' + r.cards.length + ' 張' : '沒夾故事卡';
           return {
             name: r.name, priv: r.priv, n: n, color: B.color,
-            sub: B.name + '・' + D.diffs[r.diff].name + '・' + cardTxt,
+            sub: B.name + (B.locked ? '（你沒解鎖，可跟著玩）' : '') + '・' + D.diffs[r.diff].name + '・' + cardTxt,
             st: live ? '冒險中・加入後先觀戰' : '等待中', stBg: live ? '#F1DADA' : '#DCEBEC', stC: live ? '#9B2C2C' : '#1D6A72', bg: live ? '#F7F1E6' : '#FFFDF8',
-            aria: r.name + '，' + (r.priv ? '私人房，' : '') + B.name + '，' + D.diffs[r.diff].name + '，' + cardTxt + '，' + n + ' 人，' + (live ? '冒險中，加入後先觀戰' : '等待中，點一下加入'),
+            aria: r.name + '，' + (r.priv ? '私人房，' : '') + B.name + (B.locked ? '（你還沒解鎖，可以跟著房主玩）' : '') + '，' + D.diffs[r.diff].name + '，' + cardTxt + '，' + n + ' 人，' + (live ? '冒險中，加入後先觀戰' : '等待中，點一下加入'),
             click: () => this.tapRoom(r)
           };
         }),
@@ -3669,7 +3731,7 @@ class FlowComponent extends DCLogic {
         roomMsg: st.msg || '—', canArrow: host, noArrow: !host,
         prevScript: () => this.shiftScript(-1), nextScript: () => this.shiftScript(1),
         roomScript: D.scripts[R.script].name, scriptC: D.scripts[R.script].color,
-        roomSub: D.diffs[R.diff].name + '・' + (R.cards.length ? '故事卡 ' + R.cards.length + ' 張' : '沒夾故事卡') + (coop ? '・個人掉落 ' + R.secs + ' 秒' : ''),
+        roomSub: (R.random ? '隨機旅途・' : '') + D.diffs[R.diff].name + '・' + (R.cards.length ? '故事卡 ' + R.cards.length + ' 張' : '沒夾故事卡') + (coop ? '・個人掉落 ' + R.secs + ' 秒' : ''),
         // 12/15: the chip shows only a monster and a !, the numbers are in the dialog
         enemyAria: '敵人強度（角色數和難度），點開看詳細',
         openEnemy: () => this.put({ dlg: { kind: 'enemy' } }),
@@ -3712,25 +3774,17 @@ class FlowComponent extends DCLogic {
     } else if (S === 'loading') {
       const R = st.room; const chs = []; st.seats.forEach((s, i) => { if (s && s.ch) chs.push([s, i]); });
       const n = chs.length; const E = this.enemy(n, R.diff); const df = D.diffs[R.diff];
-      const kit = st.fromRandom && chs.length ? chs[0][0].kit : null;
       Object.assign(v, {
-        ldBg: 'linear-gradient(180deg,#2A2420 0%,#2A2420 45%,' + D.scripts[R.script].color + ' 140%)', ldTop: kit ? 70 : 118, ldKicker: st.fromRandom ? '隨機旅途・讀取中' : '讀取中',
+        ldBg: 'linear-gradient(180deg,#2A2420 0%,#2A2420 45%,' + D.scripts[R.script].color + ' 140%)', ldTop: 118, ldKicker: R.random ? '隨機旅途・讀取中' : '讀取中',
         ldScript: D.scripts[R.script].name,
         ldSub: '難度' + df.name + '・' + (R.cards.length ? '故事卡 ' + this.cardNames(R.cards).join('、') : '沒夾故事卡') + '・' + (coop ? '共寫篇章' : '個人書頁'),
         ldParty: chs.map((x) => ({ seat: 'P' + (x[1] + 1), name: x[0].ch.name + (coop ? '（' + this.name(x[0].who) + '）' : ''), color: D.seatColors[x[1]] })),
-        ldHasKit: !!kit, ldKitTitle: '初始物資：程式自動配好了',
-        ldKit: kit ? [
-          { t: '憶痕：' + kit.grid + ' Lv' + kit.lv + '・剩 ' + kit.left + ' 點' },
-          { t: '憶痕裡：' + (kit.board.length ? kit.board.join('、') : '沒有') },
-          { t: '背包：' + (kit.bag.length ? kit.bag.join('、') : '沒有') },
-          { t: kit.oath ? '誓約：貼在' + kit.oath + '（' + kit.grade + '）' : '誓約：沒有能貼的物資，留在誓約那排' }
-        ] : [],
-        ldKitNote: '配法：照「自動配置」的挑法，從最好的 5 組裡隨機選一組，每次不一樣（5 組是舉例）。',
-        ldHasEnemy: true, ldEnemyTop: kit ? 12 : 22,
+        ldHasKit: false, ldKitTitle: '', ldKit: [], ldKitNote: '',
+        ldHasEnemy: true, ldEnemyTop: 22,
         ldEnemy1: '角色 ' + n + ' 個：角色越多，敵人越強',
         ldEnemy2: '敵人體力 ×' + this.fmt(E.hp) + '、護甲 ×' + this.fmt(E.arm) + '、抗性 +' + E.res + '%（人數）',
-        ldEnemy3: '難度' + df.name + (df.mul === 1 ? '：不變' : '：體力、護甲、造成的傷害再 ×' + df.mul),
-        ldBarTop: kit ? 22 : 34, ldEndTop: kit ? 14 : 26, ldEnd: '草圖到這裡為止：接下來開始冒險',
+        ldEnemy3: '難度' + df.name + (df.mul === 1 ? '：不變' : '：體力、護甲、造成的傷害再 ×' + df.mul + '；' + df.rw),
+        ldBarTop: 34, ldEndTop: 26, ldEnd: '草圖到這裡為止：接下來開始冒險',
         ldPct: st.load, ldDone: st.load >= 100, again: () => this.jump('start'),
         ldQuit: st.load >= 100 && !coop, quitTrip: () => this.quitTrip()
       });
@@ -3771,28 +3825,6 @@ class FlowComponent extends DCLogic {
       vipOut(v) { flow.put({ vip: v }); }
     }
     itemsApp.use(new SeatItems());
-  };
-  // 第 104 題 B、第 109 題 A：隨機旅途的初始物資由程式照「自動配置」的挑法配，從最好的 5 組裡隨機選一組（5 組是舉例）。
-  // An empty 無名憶痕 with the character's 快手／挑夫 cells; the 初始物資配置 page's autoPlan(st, { top: 5 }) picks and places.
-  flow.makeAutoKit = function (ch, rand) {
-    class AutoItems extends ItemsComponent {
-      who() { return (ch.kind === 'preset' && ch.items) || 'custom'; }
-      lay() { return 'D'; }
-      openFirst() { return null; }
-      traits() { var t = []; if (ch.normal.indexOf('快手') >= 0) t.push('quick'); if (ch.normal.indexOf('挑夫') >= 0) t.push('porter'); return t; }
-      charOf(chars, pool) { return flow.itemsChar(chars, pool, 0, ch); }
-      restoreFrom() { return null; }
-      presetsIn() { return null; }
-      vipIn() { return false; }
-    }
-    var k = new AutoItems();
-    var st = k.initial(false);
-    st.inst = []; st.n = 1; st.oathOn = null;
-    var p = k.autoPlan(st, { top: 5, rand: rand });
-    st.inst = p.inst; st.n = p.n; st.oathOn = p.oathOn;
-    var sum = k.summary(st);
-    sum.pick = { choice: p.choice, of: p.of };
-    return sum;
   };
   flowApp.use(flow);
   window.__flow = flow;

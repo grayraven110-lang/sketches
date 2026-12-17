@@ -100,6 +100,15 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <span style="display:flex;align-items:center;gap:3px;padding:0 7px;border-radius:10px;background:linear-gradient(180deg,#8E6BB3,#76599A);font-size:10px;color:#FFFFFF"><svg width="12" height="12" viewBox="0 0 24 24" fill="#e6c8ff" stroke="#fff" stroke-width=".8" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z"></path></svg>{{rnd.special}}</span>
 </div>
 </div>
+<button type="button" onClick="{{reroll}}" style="margin-top:8px;width:100%;height:42px;display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;border:1px solid #76599A;border-radius:10px;background:#F4EEF8;color:#4A3466;font:inherit;font-size:15px;font-weight:700;letter-spacing:4px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8" r="1.4" fill="currentColor"></circle><circle cx="16" cy="16" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle><circle cx="16" cy="8" r="1.4" fill="currentColor"></circle><circle cx="8" cy="16" r="1.4" fill="currentColor"></circle></svg>重抽</button>
+<div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:10px;letter-spacing:2px;color:#8C7F6E">難度</span>
+<div role="group" aria-label="難度" style="display:flex;gap:6px">
+<sc-for list="{{rnd.diffs}}" as="d">
+<button type="button" aria-pressed="{{d.on}}" onClick="{{d.click}}" style="flex:1;height:46px;box-sizing:border-box;border-radius:4px;border:{{d.bd}};background:{{d.bg}};color:{{d.c}};font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer"><b style="font-size:14px">{{d.name}}</b><span style="font-family:'Noto Sans TC',sans-serif;font-size:10px">{{d.sub}}</span></button>
+</sc-for>
+</div>
+</div>
 <sc-for list="{{rnd.notes}}" as="n"><p style="margin:8px 0 0;text-align:center;font-size:11px;line-height:1.6;color:{{n.c}}">{{n.t}}</p></sc-for>
 <button type="button" onClick="{{rndGo}}" style="margin-top:12px;width:100%;height:50px;border:0;border-radius:10px;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:6px">出發</button>
 <button type="button" onClick="{{tClose}}" style="margin-top:8px;width:100%;height:46px;border:1px solid #8C7F6E;border-radius:10px;background:transparent;color:#2A2420;font:inherit;font-size:15px;font-weight:700;cursor:pointer">返回</button>
@@ -112,7 +121,7 @@ body{margin:0;background:#D9CFBF;color:#2A2420;font-family:'Noto Sans TC',sans-s
 <span style="display:flex;align-items:center;gap:6px"><img src="{{img.frag}}" alt="" width="40" height="40" style="display:block"><span style="font-family:Cinzel,serif;font-size:28px;font-weight:700;color:#7A4510">×{{quitN}}</span></span>
 <span style="font-size:13px;font-weight:700;letter-spacing:2px">記憶碎片</span>
 </div>
-<p style="margin:6px 0 0;text-align:center;font-size:11px;line-height:1.6;color:#8C7F6E">未滿 100 積分的部分會留到下一次旅途。（數字是舉例）</p>
+<p style="margin:6px 0 0;text-align:center;font-size:11px;line-height:1.6;color:#8C7F6E">（數字是舉例）</p>
 <p style="margin:4px 0 0;text-align:center;font-size:11px;line-height:1.6;color:#8C7F6E">{{quitSlot}}</p>
 <button type="button" onClick="{{tClose}}" style="margin-top:12px;width:100%;height:48px;border:0;border-radius:10px;background:#1D6A72;color:#FFFFFF;font:inherit;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:4px">知道了</button>
 </sc-if>
@@ -2565,7 +2574,7 @@ class FlowComponent extends DCLogic {
       seats: null, players: [], ready: {}, msg: '', toast: '', bubble: null, panel: null, dlg: null,
       lib: { code: '', bad: false, fScript: 0, fDiff: 0, fSeat: 0, showLive: true, showPriv: false },
       info: null, load: 0, itemsSeat: null, itemsFrom: null, hostChanged: false, invited: [],
-      tph: null, rnd: null, quit: null, pk: null, ai: null, cardsDraft: null, slotPick: null, curSave: null, cont: null, blank: null,
+      tph: null, rnd: null, rndDiff: 1, quit: null, pk: null, ai: null, cardsDraft: null, slotPick: null, curSave: null, cont: null, blank: null,
       // 帳號裡的東西：換場景、從頭再看都留著
       rolls: keep ? keep.rolls : 0,
       shards: keep ? keep.shards : 6,
@@ -2676,7 +2685,9 @@ class FlowComponent extends DCLogic {
     if (who.indexOf('c:') === 0) { const c = st.customs.find((x) => x.id === who.slice(2)); if (c) return this.customChar(c); }
     return this.presetChar(who.indexOf('p:') === 0 ? who.slice(2) : 'erin');
   }
-  toRandom() { const r = this.roll(); this.put({ rnd: r, tph: 'random' }); }
+  // 隨機旅途的視窗可以切換難度（打開時是原版），也可以按「重抽」；重抽時難度不變
+  toRandom() { const r = this.roll(); this.put({ rnd: r, rndDiff: 1, tph: 'random' }); }
+  reroll() { this.put({ rnd: this.roll() }); }
   // 第 61、104 題 B：按「出發」直接開始，不進書房；初始物資由程式自動配（shell 的 makeAutoKit：照「自動配置」的挑法，從最好的 5 組裡隨機選一組，第 109 題 A）
   rndGo(pick) {
     const st = this.cur(); const r = st.rnd; if (!r) return;
@@ -2684,7 +2695,7 @@ class FlowComponent extends DCLogic {
     this.stopAll();
     const ch = this.rndChar(r.who);
     const kit = this.makeAutoKit ? this.makeAutoKit(ch) : null;
-    const room = { script: r.book, diff: 1, cards: r.cards.slice(), name: '我的隊伍', pass: '', secs: 15, code: 'H3K9QD' };
+    const room = { script: r.book, diff: st.rndDiff == null ? 1 : st.rndDiff, cards: r.cards.slice(), name: '我的隊伍', pass: '', secs: 15, code: 'H3K9QD' };
     this.put({ tph: null, dlg: null, mode: 'solo', role: 'host', host: 'me', room: room, draft: null, setupFrom: 'random', fromRandom: true, slotPick: pick || null,
       seats: [{ who: 'me', ch: ch, kit: kit, extra: false }, null, null, null], players: ['me'], ready: {}, msg: '', bubble: null, info: null });
     this.startLoading();
@@ -3342,7 +3353,7 @@ class FlowComponent extends DCLogic {
       continueTrip: () => this.go('saves'),
       newTrip: () => this.newTrip(), toRandom: () => this.toRandom(),
       tModal: !!st.tph && !st.dlg, tRandom: st.tph === 'random', tQuit: st.tph === 'quit', tLabel: st.tph === 'quit' ? '旅途結束' : '隨機旅途',
-      tClose: () => this.put({ tph: null }), rndGo: () => this.rndGo(),
+      tClose: () => this.put({ tph: null }), rndGo: () => this.rndGo(), reroll: () => this.reroll(),
       quitText: st.quit ? st.quit.text : '', quitN: st.quit ? st.quit.n : 0, quitSlot: st.quit ? st.quit.slot : '',
       nav: [navOff('背包', IMG.navBag), navOff('紀錄', IMG.navLog), navOn('回憶', IMG.frag, 'memory'), navOn('圖鑑', IMG.navCodex, 'codex'), navOn('選項', IMG.navOpt, 'options')],
       rnd: null
@@ -3351,11 +3362,12 @@ class FlowComponent extends DCLogic {
       const r = st.rnd; const B = D.scripts[r.book]; const ch = this.rndChar(r.who);
       const notes = [];
       if (!this.hasFree('solo')) notes.push({ t: '個人書頁的存檔欄位滿了：按「出發」會先請你選一格覆蓋。', c: '#9B2C2C' });
-      notes.push({ t: '按「出發」直接開始，不進書房。隊伍只有這 1 個角色；初始物資由程式自動配：照點數從初始物資池挑，擺進憶痕，誓約貼在能貼的物資上。', c: '#5E544B' });
+      notes.push({ t: '按「出發」直接開始，不進書房。隊伍只有這 1 個角色；初始物資由程式照「自動配置」的挑法配好，擺進憶痕，誓約貼在能貼的物資上。', c: '#5E544B' });
       notes.push({ t: '隨機旅途也存在個人書頁的存檔欄位（草圖的做法）。', c: '#8C7F6E' });
       v.rnd = {
         book: B.name, bookImg: IMG[B.art], cards: r.cards.length ? '夾入故事卡 ' + r.cards.length + ' 張' : '不夾故事卡',
-        char: ch.name, kind: ch.kind === 'preset' ? '預設角色' : '自訂角色', charImg: this.lookImg(ch.look), normals: ch.normal.join('・'), special: ch.special, notes: notes
+        char: ch.name, kind: ch.kind === 'preset' ? '預設角色' : '自訂角色', charImg: this.lookImg(ch.look), normals: ch.normal.join('・'), special: ch.special, notes: notes,
+        diffs: D.diffs.map((x, i) => { const on = i === (st.rndDiff == null ? 1 : st.rndDiff); return { name: x.name, sub: x.sub, on: on ? 'true' : 'false', bd: on ? '2px solid #1D6A72' : '1px solid #CBBFAE', bg: on ? '#DCEBEC' : '#FFFDF8', c: on ? '#134A50' : '#5E544B', click: () => this.put({ rndDiff: i }) }; })
       };
     }
     return v;

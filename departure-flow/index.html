@@ -1234,7 +1234,7 @@ class ItemsComponent extends DCLogic {
     const SQ = (w, h) => { const a = []; for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) a.push([x, y]); return a; };
     const items = {
       staff: { name: '法杖', short: '法杖', g: 0, tags: ['武器', '近戰', '觸媒'], cost: 0, max: 1, shape: V(3), free: true, fx: '每 3 秒造成 20 物理傷害；攻擊時觸發「術式」效果。', bonus: [{ tag: '術式', pts: [[0, -1], [-1, 0], [1, 0]], fx: '法杖攻擊時觸發蓋到的術式' }] },
-      hammer: { name: '重錘（暫稱）', tname: '重錘', short: '重錘', g: 0, tags: ['武器', '近戰', '重型'], cost: 0, max: 1, shape: V(3), free: true, fx: '巨劍士的誓約配的免費物資，舉例用的新物資：物資清單裡還沒有普通的重型物資，要配哪件還沒定。效果、形狀都還沒定，先畫 1×3。' },
+      hammer: { name: '鏽蝕大劍', short: '鏽劍', g: 0, tags: ['武器', '近戰', '重型'], cost: 0, max: 1, shape: V(3), free: true, fx: '每 3 秒造成 26 物理傷害。巨劍士的誓約配的免費物資；數值是舉例，形狀先畫 1×3。' },
       water: { name: '礦泉水', short: '水', g: 0, tags: [], cost: 1, max: 3, shape: [[0, 0]], fx: '每 5 秒獲得 10 點體力。形狀還沒定，先畫 1 格。' },
       greenherb: { name: '綠色草藥', short: '綠草', g: 0, tags: ['素材'], cost: 1, max: 1, shape: [[0, 0]], fx: '每 4 秒恢復 20 體力。' },
       redherb: { name: '紅色草藥', short: '紅草', g: 0, tags: ['素材'], cost: 2, max: 1, shape: [[0, 0]], fx: '每 4 秒恢復 10 體力；戰鬥外使用：恢復 1 生命。' },
